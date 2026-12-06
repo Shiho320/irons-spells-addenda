@@ -4,7 +4,7 @@
 > 拆解 `parent: "builtin/entity"` 的法杖是怎样从 item JSON、客户端扩展、BEWLR、ModelPart
 > 到最终渲染的。
 >
-> 目标读者：准备把**花环手杖**等普通 3D JSON 法杖切换成代码驱动模型的开发者；
+> 目标读者：准备把普通 3D JSON 法杖切换成代码驱动模型的开发者；
 > 文中以已经完成切换的**末影权杖**作为混合方案实例。
 > 文中的 Java 代码是**可落地的骨架/伪代码**，包名、类名和物品 ID 按本附属的习惯替换即可。
 >
@@ -26,7 +26,7 @@ Iron's 的 Pyrium Staff 是**混合式**实现：
 - **杖头/法球**：`ModelPart` 代码模型，分别用 `entityCutout` 和自定义 energy-swirl render type；
 - **渲染器**：把杖身、杖头、法球叠在一起，并给法球做呼吸动画和全亮发光。
 
-这条路线适合“静态主体 + 动态/发光部件”，也是末影权杖和花环手杖最现实的升级方向。
+这条路线适合“静态主体 + 动态/发光部件”，也是末影权杖采用的升级方向。
 
 另一条常见分支是 **GeckoLib 的 `GeoItem` + `GeoItemRenderer`**：几何和骨骼写在 `.geo.json`，
 动画写在 `.animation.json`，Java 侧只提供一个几乎空的 renderer。Hazennstuff 的**魔女之花法杖**
@@ -294,10 +294,10 @@ LayerDefinition.create(mesh, 32, 32); // textureWidth, textureHeight
 3. **法球要发光/呼吸**，必须每帧改 PoseStack，普通 baked model 做不到；
 4. **三部分要共用同一套手持取景**，所以杖头/法球手动套用杖身模型的 `ItemTransform`。
 
-这也是最适合末影权杖/花环手杖的混合方案：
+这也是末影权杖采用的混合方案：
 
-- 把静态的杖身、藤蔓、木纹保留为 baked JSON 子模型；
-- 把需要动/发光的杖头晶体、末影之眼、花环中心做成 `ModelPart`；
+- 把静态的杖身保留为 baked JSON 子模型；
+- 把需要动/发光的部件（如末影之眼）做成 `ModelPart` 或自定义网格；
 - 用 BEWLR 把两者组合。
 
 ---
@@ -464,9 +464,9 @@ White Lily 的 `white_lily_staff` 也是同样的模式：12 根骨骼、128×12
   所以实际上是静态的。
 - Pyrium 需要显式注册三件事；魔女之花几乎零注册，代价是依赖 GeckoLib 和 Geo 资源格式。
 
-### 3.5.5 对末影权杖/花环手杖的启示
+### 3.5.5 对末影权杖的启示
 
-1. **如果只是静态模型**：普通 3D JSON 仍然最省事；如果模型骨骼层级很复杂（比如花环的 201 个元素），
+1. **如果只是静态模型**：普通 3D JSON 仍然最省事；如果模型骨骼层级很复杂，
    GeckoLib 的 `.geo.json` 反而比手写 `ModelPart` 更适合组织层级，但转换工作量要单独评估。
 2. **如果要动画**：GeckoLib 路线更合适——几何/骨骼/动画都能在 Blockbench 的 GeckoLib 插件里完成，
    Java 侧只需要 `GeoItem` + `GeoItemRenderer` + `getAnimationResource`，不用手写动画数学。
@@ -496,7 +496,7 @@ White Lily 的 `white_lily_staff` 也是同样的模式：12 根骨骼、128×12
 ## 4. 在 addon 里落地的文件结构
 
 > 下面是通用骨架（用 `ModelPart` 演示层注册）；本附属实际的末影权杖使用 **baked body +
-> 自定义 Eye 网格**，没有注册模型层，具体实现见 5.2 节。花环手杖则仍使用 baked body + 晶体网格。
+> 自定义 Eye 网格**，没有注册模型层，具体实现见 5.2 节。
 
 以末影权杖为例，建议新增：
 
@@ -771,7 +771,7 @@ public final class EnderScepterClientSetup {
 
 ---
 
-## 5. 混合方案实例与花环手杖迁移
+## 5. 混合方案实例
 
 ### 5.1 先判断是否真的需要
 
@@ -779,7 +779,6 @@ public final class EnderScepterClientSetup {
 | --- | --- |
 | 只是静态造型，没有动画/发光 | **继续用普通 3D JSON**；代码驱动只会增加复杂度和风险 |
 | 末影之眼要呼吸发光、法球要旋转 | 用 Pyrium 式 BEWLR + 动态部件；末影权杖已按此实现 |
-| 花环中心晶体要脉冲/变色，藤蔓要静态 | 混合：藤蔓/木杖保留 baked JSON，晶体/花心用动态部件 |
 | 要做状态切换（充能/激活/皮肤） | BEWLR 更合适；可以按 `ItemStack` 组件切换模型/贴图 |
 
 ### 5.2 末影权杖：已完成的混合切换
@@ -806,22 +805,9 @@ public final class EnderScepterClientSetup {
    离托座约 0.8 单位；渲染时除以 16 转成 block 单位，`PoseStack.scale(1/16)` 后再画 ±1.5 的立方体。
 
 末影权杖最终没有把 body 也拆成 `ModelPart`：44 个元素用 baked JSON 更省事，只有眼睛需要逐帧
-变换和全亮，正好落在混合方案的分界线上。花环手杖如果以后要做晶体脉冲，可以沿用同样的
-“body baked + 动态部件代码绘制”结构。
+变换和全亮，正好落在混合方案的分界线上。
 
-### 5.3 花环手杖迁移建议
-
-花环手杖是 201 元素、128×128 图集的 Blockbench 模型。把它全部拆成 `ModelPart` 很费劲，
-更现实的是：
-
-- **藤蔓、木杖、花环主体**：保持现有的 baked JSON（作为 `wreath_staff_body.json` / haft 子模型）；
-- **环心晶体、发光花苞**：拆成 1–2 个 `ModelPart`，做脉冲/旋转/发光；
-- 用 BEWLR 把 body 和动态部件组合，保留原来的 `display` 和手部姿态。
-
-如果花环手杖没有动态需求，**不要迁移**：201 元素的普通 JSON 已经能正常渲染，改代码驱动
-只会引入模型层注册、额外模型、GUI 光照等一堆新问题。
-
-### 5.4 迁移检查清单
+### 5.3 迁移检查清单
 
 - [ ] item class 的 `hasCustomRendering()` 返回 `true`（如果继承 Iron's `StaffItem`）
 - [ ] item JSON 的 `parent` 改成 `builtin/entity`，且保留 `display`
@@ -884,7 +870,6 @@ public final class EnderScepterClientSetup {
   Pyrium 就是这种模式，迁移成本比全代码化低，效果比纯 JSON 好。
 
 对末影权杖：已用混合版实现（44 元素 baked body + 代码驱动浮空眼），不需要把 body 也代码化。
-对花环手杖：201 元素主体保留 baked JSON，只把环心晶体/发光花苞拆出来即可。
 
 ---
 
