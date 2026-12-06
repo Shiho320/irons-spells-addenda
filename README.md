@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/<owner>/irons-spells-addenda/releases"><img alt="Release" src="https://img.shields.io/github/v/release/<owner>/irons-spells-addenda?label=release"></a>
+  <a href="https://github.com/Shiho320/irons-spells-addenda/releases"><img alt="Release" src="https://img.shields.io/github/v/release/<owner>/irons-spells-addenda?label=release"></a>
   <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a">
   <img alt="NeoForge" src="https://img.shields.io/badge/NeoForge-21.1.x-f16436">
   <a href="LICENSE"><img alt="Code license" src="https://img.shields.io/badge/code%20license-MIT-blue"></a>
