@@ -13,15 +13,13 @@
 | 项目 | 值 |
 | --- | --- |
 | 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.0.0.jar` |
-| 大小 | 208,520 字节 |
-| SHA-256 | `93f784205ce3b7a18abdb5c0662aaf784641f5cd46f844419ff72e922bb1d493` |
+| 大小 | 208,536 字节 |
+| SHA-256 | `e7f65f10c93ae6e8d507f9112f09184c1279b0fc81175fbfb1829934d219c413` |
 | JAR 条目 | 212 |
-| 构建环境 | JDK 21、Gradle 9.2.1、NeoForge 21.1.265 |
+| 构建环境 | JDK 21.0.3、Gradle 9.2.1、NeoForge 21.1.265 |
 | 目标环境 | Minecraft 1.21.1、NeoForge 21.1.266、Iron's Spells 1.21.1-3.16.3 |
 
-> 1.0.0 发布后，仓库补充了双许可证元数据（`neoforge.mods.toml` 的 `license` 字段），
-> 并从仓库中移除了从 Iron's Spells 提取的参考素材。上表的哈希对应公开发布的 1.0.0 构建；
-> 从当前源码重新构建得到的 jar 哈希会不同。
+> 2026-12-06 基于新的双许可证元数据（`neoforge.mods.toml`）重新构建；上表为本次构建结果。
 
 当前构建包含 0.4.0 的**末影权杖**：`builtin/entity` 外壳、44 元素 baked body、
 代码驱动的 3×3×3 浮空末影之眼（`EnderScepterRenderer` / `EnderScepterEyeModel`，只做上下浮动）
@@ -93,7 +91,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 | 旧显示名 / ID | 铁魔法：补漏 / Iron's Spells: Patch；`irons_spells_patch` |
 | 新显示名 / ID | **铁魔法：补遗 / Iron's Spells: Addenda**；**`irons_spells_addenda`** |
 | 版本 | `1.0.0` |
-| JAR | `build/libs/irons_spells_addenda-1.21.1-1.0.0.jar`；208,520 字节 / 212 条目 / SHA-256 `93f784205ce3b7a18abdb5c0662aaf784641f5cd46f844419ff72e922bb1d493` |
+| JAR | `build/libs/irons_spells_addenda-1.21.1-1.0.0.jar`；208,536 字节 / 212 条目 / SHA-256 `e7f65f10c93ae6e8d507f9112f09184c1279b0fc81175fbfb1829934d219c413` |
 | 改名范围 | `assets/irons_spells_addenda`、`data/irons_spells_addenda`、物品/配方/进度/战利品修饰符/标签/语言键、Java 主类 `IronsSpellsAddenda`、生成器与校验器 |
 | 不变 | Java 包 `com.ironpatch.ironsspells`、mod 数值/配方材料/模型/行为 |
 | 兼容性 | **breaking rename**：旧 `irons_spells_patch:*` 物品/命令在 1.0.0 中失效；旧存档物品会变成 invalid item |
@@ -113,7 +111,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
   - `wreath` 等旧物品在新命名空间下仍正常。
 - 旧测试世界里的 `irons_spells_patch:*` 物品会报 invalid item，这是重命名后的预期结果；
   正式发布建议使用新世界，或用 1.0.0 的 ID 重新获取物品。
-- BEWLR 的客户端目视验收仍未做，见「客户端与渲染限制」。
+- 1.0.0 发布时 BEWLR 的客户端目视验收尚未完成；后续已完成，见「客户端与渲染」。
 
 ## 0.4.3 三把 AI 娘化彩蛋法杖（历史）
 
@@ -152,7 +150,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
   前后对照见 [ai_staff_gui_compare.png](preview/ai_staff_gui_compare.png)；
 - 三把杖都是一把主手 `StaffItem` + 一个全亮动态部件，body 完全静态；
 - 三把杖都没有进度/成就，也不加入任何 `school_staves/*` 标签；
-- 以上为静态/构建校验；BEWLR 的客户端目视验收仍待做（见「客户端与渲染限制」）。
+- 以上为 0.4.3 当时的静态/构建校验；BEWLR 的客户端目视验收已在 2026-12-06 完成（见「客户端与渲染」）。
 
 ## 0.4.2 八学派收藏成就
 
@@ -207,7 +205,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 
 - 新版美术已接入：无名魔典使用 Iron's 书本模板 + 64×64 皮肤；魔典法杖是打开的书 +
   混合 BEWLR（shell + body + 代码驱动书页/符文/链条）。
-- 尚未做客户端目视验收：BEWLR 书页/符文/链条动画、GUI/手持光照和附魔光效需进游戏确认。
+- 0.4.0 发布时尚未做客户端目视验收；BEWLR 书页/符文/链条动画、GUI/手持光照和附魔光效已在 2026-12-06 完成目视确认。
 - 0.4.1 的唤魔者魔典配方、雕纹书架/讲台已实现；皇冠线仍待做。
 
 ## 0.3.2 模型验收（历史）
@@ -272,7 +270,10 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - 旧测试世界里有一个已改名的 `irons_spells_addenda:ender_staff` 物品引用，服务端只记录一条
   `Tried to load invalid item` 警告；这是旧存档残留，和 0.4.3 新增内容无关。
 
-## 客户端与渲染限制
+## 客户端与渲染
+
+> 2026-12-06 更新：混合 BEWLR 法杖（花环 / 落樱、末影权杖、魔典法杖、三把 AI 杖）
+> 已完成游戏内目视验收；下面的条目是 1.0.0 发布时的待验收记录。
 
 - **0.4.3 三把 AI 杖 BEWLR 未在游戏客户端目视实测**：当前只完成 body/贴图/槽位专项校验、
   离线预览和开发服务器 RCON 注册检查；蓝宝石呼吸、紫晶摆动、四角星浮动与

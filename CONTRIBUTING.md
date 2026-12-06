@@ -58,6 +58,24 @@
 - `latest.log` 或 `crash-report`；
 - 复现步骤与预期行为。
 
+## 维护者：提交与推送
+
+仓库带了一个一键推送脚本 `push.ps1`：
+
+```powershell
+# 只检查会提交哪些文件，不实际提交/推送
+.\push.ps1 -DryRun
+
+# 提交并推送到 origin/main（origin 已配置时）
+.\push.ps1 -Message "chore: ..."
+
+# 首次建库：创建 Private 仓库并推送
+.\push.ps1 -Repo <你的用户名>/irons-spells-addenda -CreateRepo
+```
+
+脚本默认使用 Private 仓库；加 `-Public` 可改为公开。它会拒绝 `build/`、`run/`、`.work/`、
+`libs/*.jar`、`docs/ai_chan_ref/`、从 Iron's 提取的素材和 50 MB 以上的文件。
+
 ## 许可证
 
 - 代码与数据：MIT，见 [LICENSE](LICENSE)；
