@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spells_addenda:holy_cross",
+    "irons_spells_addenda:wreath_staff",
+    "irons_spells_addenda:sakura_wreath_staff",
+    "irons_spells_addenda:ender_scepter",
+    "irons_spells_addenda:evocation_staff",
+    "irons_spells_addenda:deepseek_staff",
+    "irons_spells_addenda:gpt_staff",
+    "irons_spells_addenda:gemini_staff"
+  ]
+}

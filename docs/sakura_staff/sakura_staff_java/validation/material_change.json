@@ -1,0 +1,38 @@
+{
+  "work_type": "Wreath vines reuse the existing tender twig material",
+  "target_elements": 50,
+  "changed_material_faces": 285,
+  "target_disabled_faces_preserved": 15,
+  "all_element_properties_unchanged_except_target_texture_references": true,
+  "numeric_uv_unchanged": true,
+  "groups_outliner_display_unchanged": true,
+  "non_target_elements_unchanged": 151,
+  "both_texture_pixels_and_metadata_unchanged": true,
+  "fixed_native_views_alpha_identical": {
+    "back": true,
+    "bottom": true,
+    "front": true,
+    "left": true,
+    "oblique": true,
+    "right": true,
+    "top": true
+  },
+  "editor_components": 201,
+  "export_components": 201,
+  "export_declared_faces": 1186,
+  "textures": 2,
+  "texture_pixels_total": 32768,
+  "texture_frame_size": [
+    128,
+    128
+  ],
+  "frames_per_texture": 1,
+  "animation_dependencies": [],
+  "inverted_shells": 0,
+  "client_test": "not run",
+  "preview_batches_and_client_fps": "not measured",
+  "notes": [
+    "No new texture or geometry; existing tender twig texture reused.",
+    "Legacy profile is a limited inherited-rotation structural check, not full Minecraft 1.21.1 certification."
+  ]
+}

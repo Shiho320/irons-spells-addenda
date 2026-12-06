@@ -1,0 +1,23 @@
+{
+  "parent": "irons_spells_addenda:holy_cross_melee",
+  "display": {
+    "icon": {
+      "id": "irons_spellbooks:holy_rune"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.holy_cross_divine_smite.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.holy_cross_divine_smite.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "smite": {
+      "trigger": "irons_spells_addenda:divine_smite_80"
+    }
+  }
+}

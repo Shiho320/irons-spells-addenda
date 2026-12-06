@@ -1,0 +1,17 @@
+from pathlib import Path
+import os
+import subprocess
+import sys
+
+here = Path(__file__).resolve().parent
+root = here.parents[2]
+gradle = Path('C:/Users/15489/.gradle')
+bin_dir = gradle / 'jdks/jdk-21.0.12.1+1/bin'
+client = gradle / 'caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar'
+deps = (root / 'build/moddev/clientLegacyClasspath.txt').read_text('utf-8').splitlines()
+# Exclude patched NeoForge classes, native archives and optional Log4j backends.
+deps = [p for p in deps if 'modules-2' in p and '-natives-' not in p and 'log4j-slf4j2-impl' not in p]
+classpath = os.pathsep.join([str(here), str(client), *deps])
+subprocess.run([bin_dir / 'javac.exe', '-d', here, here / 'VanillaModelCheck.java'], check=True)
+model = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / 'src/main/resources/assets/irons_spells_patch/models/item/wreath_staff_body.json'
+subprocess.run([bin_dir / 'java.exe', '-cp', classpath, 'checks.VanillaModelCheck', model], check=True, cwd=here)

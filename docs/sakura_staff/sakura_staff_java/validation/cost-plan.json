@@ -1,0 +1,13 @@
+{
+  "target": "Minecraft Java 1.21.1 static item; inherited geometry",
+  "scope": "50 existing wreath vine elements reuse the existing tender twig material; no geometry, UV or bitmap edits",
+  "budgets": {
+    "components": 201,
+    "declared_faces": 1186,
+    "textures": 2,
+    "texture_pixels": 32768,
+    "inverted_components": 0,
+    "partial_alpha_textures": 0
+  },
+  "lanes": []
+}

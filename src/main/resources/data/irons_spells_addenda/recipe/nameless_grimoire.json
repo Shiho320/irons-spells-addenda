@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "EBE",
+    "LGK"
+  ],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "E": { "item": "minecraft:emerald" },
+    "B": { "item": "minecraft:enchanted_book" },
+    "K": { "item": "minecraft:ink_sac" }
+  },
+  "result": {
+    "id": "irons_spells_addenda:nameless_grimoire",
+    "count": 1
+  }
+}

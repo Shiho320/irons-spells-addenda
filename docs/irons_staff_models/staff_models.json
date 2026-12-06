@@ -1,0 +1,986 @@
+{
+  "source": "Iron's Spells 'n Spellbooks 1.21.1-3.16.3",
+  "note": "Extracted for modelling reference only; do not redistribute as addon assets.",
+  "code_driven_guide": "code_driven_staff_models.md",
+  "staff_tag": "data/irons_spellbooks/tags/item/staff.json",
+  "models": [
+    {
+      "id": "artificer_cane",
+      "name_en": "Artificer's Cane",
+      "name_zh": "匠师之杖",
+      "in_staff_tag": true,
+      "model": "models/artificer_cane.json",
+      "textures": [
+        "textures/artificer_cane.png"
+      ],
+      "texture_png_sizes": {
+        "artificer_cane": [
+          32,
+          32
+        ]
+      },
+      "elements": 6,
+      "declared_texture_size": [
+        32,
+        32
+      ],
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            -13,
+            128,
+            65
+          ],
+          "translation": [
+            0.75,
+            0.5,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            1.75,
+            -0.75
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          6.5,
+          -15,
+          6.5
+        ],
+        "max": [
+          9.5,
+          24,
+          9.5
+        ]
+      },
+      "preview": true,
+      "note": "细杖身 + 金色杖头，末影权杖的合成基底。"
+    },
+    {
+      "id": "blood_staff",
+      "name_en": "The Blood Staff",
+      "name_zh": "猩红神杖",
+      "in_staff_tag": true,
+      "model": "models/blood_staff.json",
+      "textures": [
+        "textures/blood_staff.png"
+      ],
+      "texture_png_sizes": {
+        "blood_staff": [
+          32,
+          32
+        ]
+      },
+      "elements": 10,
+      "declared_texture_size": null,
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            -13,
+            128,
+            65
+          ],
+          "translation": [
+            0.75,
+            0.5,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            1.75,
+            -0.75
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          3,
+          -9,
+          5
+        ],
+        "max": [
+          13,
+          23,
+          13
+        ]
+      },
+      "preview": true,
+      "note": "10 个元素，大量零厚度平面；贴图 32×32 但未声明 texture_size，UV 0–16 按整张图使用。"
+    },
+    {
+      "id": "graybeard_staff",
+      "name_en": "Graybeard Staff",
+      "name_zh": "长者手杖",
+      "in_staff_tag": true,
+      "model": "models/graybeard_staff.json",
+      "textures": [
+        "textures/graybeard_staff.png"
+      ],
+      "texture_png_sizes": {
+        "graybeard_staff": [
+          32,
+          32
+        ]
+      },
+      "elements": 7,
+      "declared_texture_size": [
+        32,
+        32
+      ],
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            -13,
+            128,
+            65
+          ],
+          "translation": [
+            0.75,
+            0.5,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            1.75,
+            -0.75
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          5,
+          -15,
+          3
+        ],
+        "max": [
+          11,
+          25,
+          11
+        ]
+      },
+      "preview": true,
+      "note": "最基础的法杖；1px 细杖身 + 顶端晶体，适合作为比例基准。"
+    },
+    {
+      "id": "ice_staff",
+      "name_en": "Ice Staff",
+      "name_zh": "冰霜魔杖",
+      "in_staff_tag": true,
+      "model": "models/ice_staff.json",
+      "textures": [
+        "textures/ice_staff.png"
+      ],
+      "texture_png_sizes": {
+        "ice_staff": [
+          32,
+          32
+        ]
+      },
+      "elements": 7,
+      "declared_texture_size": [
+        32,
+        32
+      ],
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            -13,
+            128,
+            65
+          ],
+          "translation": [
+            0.75,
+            0.5,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            1.75,
+            -0.75
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          5,
+          -16,
+          5
+        ],
+        "max": [
+          11,
+          24,
+          11
+        ]
+      },
+      "preview": true,
+      "note": "冰晶杖头 + 交叉护手，编号 0.3.0 花环手杖沿用它的手部 display。"
+    },
+    {
+      "id": "lightning_rod",
+      "name_en": "Rod o' Lightning",
+      "name_zh": "雷霆之杖",
+      "in_staff_tag": true,
+      "model": "models/lightning_rod.json",
+      "textures": [
+        "textures/lightning_rod.png"
+      ],
+      "texture_png_sizes": {
+        "lightning_rod": [
+          32,
+          32
+        ]
+      },
+      "elements": 3,
+      "declared_texture_size": [
+        32,
+        32
+      ],
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            -13,
+            128,
+            65
+          ],
+          "translation": [
+            2.75,
+            2.75,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            1.75,
+            -0.75
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          6.5,
+          -16,
+          6.5
+        ],
+        "max": [
+          9.5,
+          20,
+          9.5
+        ]
+      },
+      "preview": true,
+      "note": "只有 3 个元素；避雷针/闪电主题的极简法杖。"
+    },
+    {
+      "id": "pyrium_staff",
+      "name_en": "Pyrium Staff",
+      "name_zh": "炽金魔杖",
+      "in_staff_tag": true,
+      "model": "models/pyrium_staff.json",
+      "textures": [
+        "textures/pyrium_staff_head.png",
+        "textures/pyrium_staff_orb.png"
+      ],
+      "texture_png_sizes": {
+        "pyrium_staff_head": [
+          32,
+          32
+        ],
+        "pyrium_staff_orb": [
+          16,
+          16
+        ]
+      },
+      "elements": 0,
+      "declared_texture_size": null,
+      "gui_light": null,
+      "parent": "builtin/entity",
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            0,
+            -0.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            0,
+            -0.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -4.75
+          ],
+          "rotation": [
+            -17.5,
+            0,
+            0
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -4.75
+          ],
+          "rotation": [
+            -17.5,
+            0,
+            0
+          ]
+        },
+        "gui": {
+          "rotation": [
+            -25,
+            -15,
+            0
+          ],
+          "translation": [
+            0.75,
+            0.5,
+            0
+          ],
+          "scale": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            1.75,
+            -0.75
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        }
+      },
+      "custom_renderer": true,
+      "bounds": null,
+      "preview": false,
+      "note": "custom renderer（parent=builtin/entity），没有普通 JSON 几何；只提取 item JSON 与 head/orb 两张贴图。"
+    },
+    {
+      "id": "dev_staff",
+      "name_en": "Staff of Testing",
+      "name_zh": "测试魔杖",
+      "in_staff_tag": false,
+      "model": "models/dev_staff.json",
+      "textures": [
+        "textures/dev_staff.png"
+      ],
+      "texture_png_sizes": {
+        "dev_staff": [
+          32,
+          32
+        ]
+      },
+      "elements": 11,
+      "declared_texture_size": [
+        32,
+        32
+      ],
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            0,
+            57,
+            19
+          ],
+          "translation": [
+            0,
+            2.75,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            0.25,
+            -1.5
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          4.5,
+          -15,
+          4.5
+        ],
+        "max": [
+          11.4,
+          23,
+          9
+        ]
+      },
+      "preview": true,
+      "note": "开发者测试法杖，不在 staff 标签中；只作几何/UV 参考。"
+    },
+    {
+      "id": "staff_of_the_nines",
+      "name_en": "Staff of the Nines",
+      "name_zh": "九神魔杖",
+      "in_staff_tag": false,
+      "model": "models/staff_of_the_nines.json",
+      "textures": [
+        "textures/staff_of_the_nines_stick.png",
+        "textures/staff_of_the_nines_orb.png"
+      ],
+      "texture_png_sizes": {
+        "staff_of_the_nines_stick": [
+          16,
+          16
+        ],
+        "staff_of_the_nines_orb": [
+          16,
+          16
+        ]
+      },
+      "elements": 13,
+      "declared_texture_size": null,
+      "gui_light": "front",
+      "parent": null,
+      "display": {
+        "thirdperson_righthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "thirdperson_lefthand": {
+          "translation": [
+            0,
+            3,
+            1.25
+          ]
+        },
+        "firstperson_righthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "firstperson_lefthand": {
+          "translation": [
+            1.5,
+            0,
+            -2.75
+          ]
+        },
+        "ground": {
+          "translation": [
+            0,
+            9.5,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gui": {
+          "rotation": [
+            0,
+            57,
+            19
+          ],
+          "translation": [
+            0,
+            2.75,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "fixed": {
+          "translation": [
+            0,
+            0.25,
+            -1.5
+          ]
+        }
+      },
+      "custom_renderer": false,
+      "bounds": {
+        "min": [
+          5.66221,
+          -11.5,
+          1.5
+        ],
+        "max": [
+          9.66221,
+          25,
+          9.5
+        ]
+      },
+      "preview": true,
+      "note": "特殊法杖，不在 #irons_spellbooks:staff 中；13 个元素、两张 16×16 贴图。"
+    }
+  ],
+  "staff_tag_values": [
+    "irons_spellbooks:graybeard_staff",
+    "irons_spellbooks:artificer_cane",
+    "irons_spellbooks:ice_staff",
+    "irons_spellbooks:lightning_rod",
+    "irons_spellbooks:blood_staff",
+    "irons_spellbooks:pyrium_staff"
+  ],
+  "pyrium_components": {
+    "model": "models/pyrium_staff_haft.json",
+    "texture": "textures/pyrium_staff_haft.png",
+    "texture_png_size": [
+      32,
+      32
+    ],
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          45
+        ],
+        "translation": [
+          0,
+          -1,
+          2
+        ],
+        "scale": [
+          1.7,
+          1.7,
+          0.85
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -45
+        ],
+        "translation": [
+          0,
+          -1,
+          2
+        ],
+        "scale": [
+          1.7,
+          1.7,
+          0.85
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          25
+        ],
+        "translation": [
+          1.13,
+          0,
+          1.13
+        ],
+        "scale": [
+          1.7,
+          1.7,
+          0.85
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -25
+        ],
+        "translation": [
+          1.13,
+          0,
+          1.13
+        ],
+        "scale": [
+          1.7,
+          1.7,
+          0.85
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          1
+        ]
+      },
+      "gui": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          1
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          2,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          0.5
+        ]
+      }
+    },
+    "note": "custom renderer 的杖身；通过 ModelEvent.RegisterAdditional 单独烘焙。"
+  }
+}

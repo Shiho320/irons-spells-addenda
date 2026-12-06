@@ -1,0 +1,7 @@
+{
+  "parent": "irons_spells_addenda:item/wreath_staff_body",
+  "textures": {
+    "0": "irons_spells_addenda:item/sakura_wreath_staff_body",
+    "particle": "#0"
+  }
+}

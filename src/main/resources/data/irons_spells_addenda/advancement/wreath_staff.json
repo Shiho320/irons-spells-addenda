@@ -1,0 +1,32 @@
+{
+  "parent": "irons_spellbooks:irons_spellbooks/staff_root",
+  "display": {
+    "icon": {
+      "id": "irons_spells_addenda:wreath_staff"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.wreath_staff.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.wreath_staff.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "irons_spells_addenda:wreath_staff"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "HEH",
+    " H "
+  ],
+  "key": {
+    "H": {
+      "item": "irons_spells_addenda:holy_gold_ingot"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    }
+  },
+  "result": {
+    "id": "irons_spells_addenda:golden_cross",
+    "count": 1
+  }
+}

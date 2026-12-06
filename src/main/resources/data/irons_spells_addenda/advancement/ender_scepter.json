@@ -1,0 +1,32 @@
+{
+  "parent": "irons_spellbooks:irons_spellbooks/staff_artificer",
+  "display": {
+    "icon": {
+      "id": "irons_spells_addenda:ender_scepter"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.ender_scepter.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.ender_scepter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "irons_spells_addenda:ender_scepter"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

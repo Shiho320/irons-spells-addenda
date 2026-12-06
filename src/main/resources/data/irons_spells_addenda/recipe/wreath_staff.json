@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " AW",
+    " S ",
+    "LC "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_cluster"
+    },
+    "W": {
+      "item": "irons_spells_addenda:magic_wreath"
+    },
+    "S": {
+      "item": "irons_spellbooks:graybeard_staff"
+    },
+    "L": {
+      "tag": "minecraft:logs_that_burn"
+    },
+    "C": {
+      "item": "minecraft:cornflower"
+    }
+  },
+  "result": {
+    "id": "irons_spells_addenda:wreath_staff",
+    "count": 1
+  }
+}

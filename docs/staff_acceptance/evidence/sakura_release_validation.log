@@ -1,0 +1,435 @@
+[ok]   37 JSON files parse
+[ok]   pack.mcmeta uses pack_format 34 (MC 1.21.1)
+[ok]   neoforge.mods.toml contains 'modId = "${mod_id}"'
+[ok]   neoforge.mods.toml contains '${mod_version}'
+[ok]   neoforge.mods.toml contains 'irons_spellbooks'
+[ok]   neoforge.mods.toml contains 'curios'
+[ok]   original Iron's Spells jar is available in libs/
+[ok]   copper_tome: uses neoforge:separate_transforms
+[ok]   copper_tome: has the original handheld parent
+[ok]   copper_tome: GUI perspective is a flat generated model
+[ok]   copper_tome: GUI uses its own icon
+[ok]   copper_tome: GUI texture exists (assets\irons_spells_patch\textures\item\copper_tome.png)
+[ok]   copper_tome: base uses Iron's template_spell_book_model
+[ok]   copper_tome: base book and particle use its own atlas
+[ok]   copper_tome: head uses Iron's template_spell_book_model_open
+[ok]   copper_tome: head book and particle use its own atlas
+[ok]   copper_tome: model atlas texture exists (assets\irons_spells_patch\textures\item\spell_book_models\copper_tome.png)
+[ok]   thunder_spell_book: uses neoforge:separate_transforms
+[ok]   thunder_spell_book: has the original handheld parent
+[ok]   thunder_spell_book: GUI perspective is a flat generated model
+[ok]   thunder_spell_book: GUI uses its own icon
+[ok]   thunder_spell_book: GUI texture exists (assets\irons_spells_patch\textures\item\thunder_spell_book.png)
+[ok]   thunder_spell_book: base uses Iron's template_spell_book_model
+[ok]   thunder_spell_book: base book and particle use its own atlas
+[ok]   thunder_spell_book: head uses Iron's template_spell_book_model_open
+[ok]   thunder_spell_book: head book and particle use its own atlas
+[ok]   thunder_spell_book: model atlas texture exists (assets\irons_spells_patch\textures\item\spell_book_models\thunder_spell_book.png)
+[ok]   copper_tome: model atlas is 64x64 (got (64, 64))
+[ok]   thunder_spell_book: model atlas is 64x64 (got (64, 64))
+[ok]   original jar contains item/template_spell_book_model.json
+[ok]   item/template_spell_book_model uses 64x64 UVs
+[ok]   item/template_spell_book_model has 4 book elements
+[ok]   item/template_spell_book_model faces use the book texture
+[ok]   item/template_spell_book_model UVs fit the texture atlas
+[ok]   copper_tome: covers all item/template_spell_book_model faces (0 uncovered)
+[ok]   thunder_spell_book: covers all item/template_spell_book_model faces (0 uncovered)
+[ok]   original jar contains item/template_spell_book_model_open.json
+[ok]   item/template_spell_book_model_open uses 64x64 UVs
+[ok]   item/template_spell_book_model_open has 6 book elements
+[ok]   item/template_spell_book_model_open faces use the book texture
+[ok]   item/template_spell_book_model_open UVs fit the texture atlas
+[ok]   copper_tome: covers all item/template_spell_book_model_open faces (0 uncovered)
+[ok]   thunder_spell_book: covers all item/template_spell_book_model_open faces (0 uncovered)
+[ok]   holy_cross: model declares a 32x32 texture
+[ok]   holy_cross: GUI light is front (Iron's staff style)
+[ok]   holy_cross: model uses its own texture
+[ok]   holy_cross: particle texture is its own texture
+[ok]   holy_cross: model has a full ornamental build (37 elements)
+[ok]   holy_cross: every element has a positive-size box
+[ok]   holy_cross: every element has all six faces on texture #0
+[ok]   holy_cross: all UVs fit the 16-unit texture grid
+[ok]   holy_cross: all element boxes stay inside vanilla's [-16, 32] limits
+[ok]   holy_cross: every element rotation is one of -45/-22.5/0/22.5/45 (vanilla model rule)
+[ok]   holy_cross: model has the emerald gem
+[ok]   holy_cross: emerald is set through the crossing of the cross
+[ok]   holy_cross: model has the top diamond finial
+[ok]   holy_cross: model has the Latin cross beams
+[ok]   holy_cross: model has the arm finials
+[ok]   holy_cross: item texture exists (assets\irons_spells_patch\textures\item\holy_cross.png)
+[ok]   holy_cross: item texture is 32x32 (got (32, 32))
+[ok]   holy_cross: item texture is fully opaque
+[ok]   holy_gold_ingot: model uses item/generated
+[ok]   holy_gold_ingot: model uses its own layer0 texture
+[ok]   holy_gold_ingot: icon texture exists
+[ok]   holy_gold_ingot: icon is 16x16 (got (16, 16))
+[ok]   holy_gold_ingot: icon has a transparent background
+[ok]   golden_cross: model uses item/generated
+[ok]   golden_cross: model uses its own layer0 texture
+[ok]   golden_cross: icon texture exists
+[ok]   golden_cross: icon is 16x16 (got (16, 16))
+[ok]   golden_cross: icon has a transparent background
+[ok]   golden_cross: icon shows a large cross head (opaque bbox >= 12x14)
+[ok]   golden_cross: silhouette is left/right symmetric
+[ok]   wreath: model uses item/generated
+[ok]   wreath: model uses its own layer0 texture
+[ok]   wreath: icon texture exists
+[ok]   wreath: icon is 16x16 (got (16, 16))
+[ok]   wreath: icon has a transparent background
+[ok]   wreath: 32x32 head-model texture exists
+[ok]   wreath: head-model texture is 32x32 (got (32, 32))
+[ok]   wreath: head-model texture has transparent regions
+[ok]   wreath: leaf tile is painted
+[ok]   wreath: lily tile is painted
+[ok]   wreath: cornflower tile is painted
+[ok]   magic_wreath: model uses item/generated
+[ok]   magic_wreath: model uses its own layer0 texture
+[ok]   magic_wreath: icon texture exists
+[ok]   magic_wreath: icon is 16x16 (got (16, 16))
+[ok]   magic_wreath: icon has a transparent background
+[ok]   magic_wreath: 32x32 head-model texture exists
+[ok]   magic_wreath: head-model texture is 32x32 (got (32, 32))
+[ok]   magic_wreath: head-model texture has transparent regions
+[ok]   magic_wreath: leaf tile is painted
+[ok]   magic_wreath: lily tile is painted
+[ok]   magic_wreath: cornflower tile is painted
+[ok]   wreath_staff: item shell uses parent builtin/entity
+[ok]   wreath_staff: item shell carries no geometry or texture of its own
+[ok]   wreath_staff: hand poses reuse Iron's own staff transforms
+[ok]   wreath_staff: GUI scale matches Iron's staves / Holy Cross framing
+[ok]   wreath_staff: GUI keeps the authored in-plane tilt
+[ok]   wreath_staff: ground pose keeps the authored half scale
+[ok]   wreath_staff: body declares the generated 128x128 atlas
+[ok]   wreath_staff: body GUI light is front (Iron's staff style)
+[ok]   wreath_staff: body uses its own atlas
+[ok]   wreath_staff: generated body geometry is present (159 elements)
+[ok]   wreath_staff: body element budget kept (159 elements)
+[ok]   wreath_staff: every body element is a non-degenerate box or plane
+[ok]   wreath_staff: body boxes stay inside vanilla's [-16, 32] limits
+[ok]   wreath_staff: body rotations are -45/-22.5/0/22.5/45 only
+[ok]   wreath_staff: body faces use texture #0 and known directions
+[ok]   wreath_staff: body UVs fit the 16-unit texture grid
+[ok]   wreath_staff: box geometry present (131 boxes)
+[ok]   wreath_staff: sprite planes present (28 planes)
+[ok]   wreath_staff: generated 'wood_' parts are present
+[ok]   wreath_staff: generated 'vine_' parts are present
+[ok]   wreath_staff: generated 'flower_' parts are present
+[ok]   wreath_staff: generated 'leaf_' parts are present
+[ok]   wreath_staff: body atlas exists (assets\irons_spells_patch\textures\item\wreath_staff_body.png)
+[ok]   wreath_staff: body atlas is 128x128 (got (128, 128))
+[ok]   wreath_staff: body atlas keeps transparent sprite areas
+[ok]   wreath_staff: body atlas has opaque material tiles
+[ok]   wreath_staff: at least two moss tufts or two painted bark patches
+[ok]   wreath_staff: crystal atlas exists (assets\irons_spells_patch\textures\item\wreath_staff_crystal.png)
+[ok]   wreath_staff: faceted crystal atlas is 64x64 (got (64, 64))
+[ok]   wreath_staff: crystal facets are opaque through the full UV range
+[ok]   wreath_staff: client/WreathStaffRenderer.java exists
+[ok]   wreath_staff: client/WreathStaffCrystalModel.java exists
+[ok]   wreath_staff: client/WreathStaffCrystalMesh.java exists
+[ok]   wreath_staff: client/WreathStaffClientExtensions.java exists
+[ok]   wreath_staff: renderer combines the baked body and the crystal layer
+[ok]   wreath_staff: renderer converts local mesh vertices to blocks
+[ok]   wreath_staff: crystal placement converts model units to block units
+[ok]   sakura_staff: inherits the Wreath Staff entity shell and all display transforms
+[ok]   sakura_staff: inherits the complete baked body and overrides its material
+[ok]   sakura_staff: body texture exists
+[ok]   sakura_staff: body uses the shared UV layout at (128, 128)
+[ok]   sakura_staff: body preserves the source silhouette and cutouts
+[ok]   sakura_staff: body has its own palette
+[ok]   sakura_staff: crystal texture exists
+[ok]   sakura_staff: crystal uses the shared UV layout at (64, 64)
+[ok]   sakura_staff: crystal preserves the source silhouette and cutouts
+[ok]   sakura_staff: crystal has its own palette
+[ok]   holy_cross: thirdperson_righthand transform matches Iron's ice_staff
+[ok]   holy_cross: thirdperson_lefthand transform matches Iron's ice_staff
+[ok]   holy_cross: firstperson_righthand transform matches Iron's ice_staff
+[ok]   holy_cross: firstperson_lefthand transform matches Iron's ice_staff
+[ok]   holy_cross: ground transform matches Iron's ice_staff
+[ok]   holy_cross: gui transform matches Iron's ice_staff
+[ok]   holy_cross: fixed transform matches Iron's ice_staff
+[ok]   original jar en_us has Iron's affinity level tooltip key
+[ok]   original jar en_us has the Graybeard Staff used by the recipe
+[ok]   original jar zh_cn has Iron's affinity level tooltip key
+[ok]   original jar zh_cn has the Graybeard Staff used by the recipe
+[ok]   copper_tome: icon is 16x16 (got (16, 16))
+[ok]   thunder_spell_book: icon is 16x16 (got (16, 16))
+[ok]   logo is 128x128 (got (128, 128))
+[ok]   en_us has a name for copper_tome
+[ok]   zh_cn has a name for copper_tome
+[ok]   en_us has a name for thunder_spell_book
+[ok]   zh_cn has a name for thunder_spell_book
+[ok]   zh_cn copper tome name is 铜壳书卷
+[ok]   zh_cn thunder tome name is 雷霆卷册
+[ok]   en_us holy cross name is Holy Cross
+[ok]   zh_cn holy cross name is 神圣十字
+[ok]   en_us holy gold ingot name is Holy Gold Ingot
+[ok]   zh_cn holy gold ingot name is 神圣金锭
+[ok]   en_us golden cross name is Golden Cross
+[ok]   zh_cn golden cross name is 黄金十字架
+[ok]   en_us wreath name is Wreath
+[ok]   zh_cn wreath name is 花环
+[ok]   en_us magic wreath name is Magic Wreath
+[ok]   zh_cn magic wreath name is 魔法花环
+[ok]   en_us wreath staff name is Wreath Staff
+[ok]   zh_cn wreath staff name is 花环手杖
+[ok]   holy cross tooltip is translated
+[ok]   wreath staff tooltip is translated
+[ok]   en_us sakura staff name is Falling Cherry Blossom Staff
+[ok]   zh_cn sakura staff name is 落樱手杖
+[ok]   sakura staff tooltip is translated
+[ok]   copper tome hint is translated
+[ok]   creative tab title is translated
+[ok]   en_us / zh_cn have identical key sets
+[ok]   copper tome advancement follows Iron's 知识解放 (spell_book_iron)
+[ok]   thunder tome advancement follows the copper tome advancement
+[ok]   holy cross advancement follows Iron's 无魔杖，不巫师 (staff_root)
+[ok]   holy cross melee advancement follows 天赐圣瑞
+[ok]   Divine Smite challenge follows 近战法师
+[ok]   sakura staff advancement follows the wreath staff advancement
+[ok]   wreath staff advancement follows Iron's 无魔杖，不巫师 (staff_root)
+[ok]   copper_tome advancement uses the expected icon
+[ok]   copper_tome advancement uses the task frame
+[ok]   copper_tome advancement hidden flag is False
+[ok]   copper_tome advancement title is translated
+[ok]   copper_tome advancement description is translated
+[ok]   thunder_tome advancement uses the expected icon
+[ok]   thunder_tome advancement uses the goal frame
+[ok]   thunder_tome advancement hidden flag is False
+[ok]   thunder_tome advancement title is translated
+[ok]   thunder_tome advancement description is translated
+[ok]   holy_cross advancement uses the expected icon
+[ok]   holy_cross advancement uses the task frame
+[ok]   holy_cross advancement hidden flag is False
+[ok]   holy_cross advancement title is translated
+[ok]   holy_cross advancement description is translated
+[ok]   holy_cross_melee advancement uses the expected icon
+[ok]   holy_cross_melee advancement uses the task frame
+[ok]   holy_cross_melee advancement hidden flag is True
+[ok]   holy_cross_melee advancement title is translated
+[ok]   holy_cross_melee advancement description is translated
+[ok]   holy_cross_divine_smite advancement uses the expected icon
+[ok]   holy_cross_divine_smite advancement uses the challenge frame
+[ok]   holy_cross_divine_smite advancement hidden flag is True
+[ok]   holy_cross_divine_smite advancement title is translated
+[ok]   holy_cross_divine_smite advancement description is translated
+[ok]   wreath_staff advancement uses the expected icon
+[ok]   wreath_staff advancement uses the task frame
+[ok]   wreath_staff advancement hidden flag is False
+[ok]   wreath_staff advancement title is translated
+[ok]   wreath_staff advancement description is translated
+[ok]   sakura_wreath_staff advancement uses the expected icon
+[ok]   sakura_wreath_staff advancement uses the task frame
+[ok]   sakura_wreath_staff advancement hidden flag is False
+[ok]   sakura_wreath_staff advancement title is translated
+[ok]   sakura_wreath_staff advancement description is translated
+[ok]   zh_cn holy cross advancement title is 天赐圣瑞
+[ok]   zh_cn holy cross advancement description matches the brief
+[ok]   zh_cn holy cross melee advancement title is 近战法师
+[ok]   zh_cn holy cross melee advancement description matches the brief
+[ok]   zh_cn Divine Smite challenge title is 物理超度
+[ok]   zh_cn Divine Smite challenge description matches the brief
+[ok]   copper tome advancement triggers on obtaining the tome
+[ok]   thunder tome advancement triggers when the tome is equipped in a curio slot
+[ok]   thunder tome advancement checks the spellbook curio slot
+[ok]   thunder tome advancement checks for the Thunder Tome item
+[ok]   holy cross advancement triggers on obtaining the staff
+[ok]   holy cross advancement checks for the Holy Cross item
+[ok]   holy cross melee advancement uses the custom melee criterion
+[ok]   Divine Smite challenge uses the custom 80-damage criterion
+[ok]   wreath staff advancement triggers on obtaining the staff
+[ok]   wreath staff advancement checks for the Wreath Staff item
+[ok]   zh_cn wreath staff advancement title is 变出花田的魔法
+[ok]   zh_cn wreath staff advancement description matches the brief
+[ok]   en_us wreath staff advancement title is translated
+[ok]   en_us wreath staff advancement description is translated
+[ok]   sakura staff advancement triggers on obtaining the staff
+[ok]   sakura staff advancement checks for the Sakura Staff item
+[ok]   zh_cn sakura staff advancement title is 秒速五厘米
+[ok]   zh_cn sakura staff advancement description matches the brief
+[ok]   en_us sakura staff advancement title is translated
+[ok]   en_us sakura staff advancement description is translated
+[ok]   curios:spellbook tag contains copper_tome
+[ok]   curios:spellbook tag contains thunder_spell_book
+[ok]   curios:spellbook tag merges instead of replacing
+[ok]   holy cross is not part of the curios:spellbook tag
+[ok]   Iron's staff tag merges instead of replacing
+[ok]   Iron's staff tag contains the Holy Cross
+[ok]   Iron's staff tag contains the Wreath Staff
+[ok]   Iron's staff tag contains the Sakura Staff
+[ok]   wreath_flowers tag merges instead of replacing
+[ok]   wreath_flowers tag holds the cornflower and the lily of the valley
+[ok]   copper tome recipe is a shaped crafting recipe
+[ok]   copper tome recipe uses the 6-copper / 2-cloth / 1-tome pattern
+[ok]   recipe C = copper ingot
+[ok]   recipe M = arcane cloth
+[ok]   recipe I = Ironbound Tome
+[ok]   recipe result is the copper tome
+[ok]   recipe produces one copper tome
+[ok]   holy gold ingot recipe is a shaped crafting recipe
+[ok]   holy gold ingot recipe uses 4 arcane essence / 4 gold / 1 divine pearl
+[ok]   holy gold ingot recipe A = arcane essence
+[ok]   holy gold ingot recipe G = gold ingot
+[ok]   holy gold ingot recipe P = divine pearl
+[ok]   holy gold ingot recipe result is the Holy Gold Ingot
+[ok]   holy gold ingot recipe produces one ingot
+[ok]   golden cross recipe is a shaped crafting recipe
+[ok]   golden cross recipe uses 4 holy gold ingots around an emerald
+[ok]   golden cross recipe H = holy gold ingot
+[ok]   golden cross recipe E = emerald
+[ok]   golden cross recipe result is the Golden Cross
+[ok]   golden cross recipe produces one cross
+[ok]   holy cross recipe is a shaped crafting recipe
+[ok]   holy cross recipe uses the golden cross / two holy ingots / two logs pattern
+[ok]   holy cross recipe H = holy gold ingot
+[ok]   holy cross recipe C = golden cross
+[ok]   holy cross recipe L = any Overworld log (no Nether stems)
+[ok]   holy cross recipe result is the Holy Cross
+[ok]   holy cross recipe produces one staff
+[ok]   wreath recipe is a shaped crafting recipe
+[ok]   wreath recipe uses 4 lilies of the valley in the corners and 4 cornflowers on the edges
+[ok]   wreath recipe L = lily of the valley
+[ok]   wreath recipe C = cornflower
+[ok]   wreath recipe result is the Wreath
+[ok]   wreath recipe produces one wreath
+[ok]   magic wreath recipe is a shaped crafting recipe
+[ok]   magic wreath recipe uses 8 arcane essence around a wreath
+[ok]   magic wreath recipe A = arcane essence
+[ok]   magic wreath recipe W = wreath
+[ok]   magic wreath recipe result is the Magic Wreath
+[ok]   magic wreath recipe produces one magic wreath
+[ok]   wreath staff recipe is a shaped crafting recipe
+[ok]   wreath staff recipe follows the reference grid (amethyst/wreath, staff, log/cornflower)
+[ok]   wreath staff recipe A = amethyst cluster
+[ok]   wreath staff recipe W = magic wreath
+[ok]   wreath staff recipe S = Iron's Graybeard Staff (长者手杖)
+[ok]   wreath staff recipe L = any Overworld log
+[ok]   wreath staff recipe C = cornflower
+[ok]   wreath staff recipe no longer uses glow berries or tall flowers
+[ok]   wreath staff recipe result is the Wreath Staff
+[ok]   wreath staff recipe produces one staff
+[ok]   sakura staff conversion is a smithing transform
+[ok]   sakura staff conversion uses arcane essence in the template slot
+[ok]   sakura staff conversion takes the Wreath Staff as its base
+[ok]   sakura staff conversion adds a cherry sapling
+[ok]   sakura staff conversion results in the Sakura Staff
+[ok]   wreath staff conversion is a smithing transform
+[ok]   wreath staff conversion uses arcane essence in the template slot
+[ok]   wreath staff conversion takes the Sakura Staff as its base
+[ok]   wreath staff conversion adds the wreath_flowers tag (cornflower / lily)
+[ok]   wreath staff conversion results in the Wreath Staff
+[ok]   curios:head tag merges instead of replacing
+[ok]   curios:head tag contains the wreath
+[ok]   curios:head tag contains the magic wreath
+[ok]   Curios player slot data targets the player entity
+[ok]   Curios player slot data opens the head slot
+[ok]   jar contains META-INF/neoforge.mods.toml
+[ok]   jar contains pack.mcmeta
+[ok]   jar contains data/curios/tags/item/spellbook.json
+[ok]   jar contains data/curios/tags/item/head.json
+[ok]   jar contains data/irons_spellbooks/tags/item/staff.json
+[ok]   jar contains data/irons_spells_patch/curios/entities/player_head.json
+[ok]   jar contains data/irons_spells_patch/recipe/copper_tome.json
+[ok]   jar contains data/irons_spells_patch/recipe/holy_cross.json
+[ok]   jar contains data/irons_spells_patch/recipe/holy_gold_ingot.json
+[ok]   jar contains data/irons_spells_patch/recipe/golden_cross.json
+[ok]   jar contains data/irons_spells_patch/recipe/wreath.json
+[ok]   jar contains data/irons_spells_patch/recipe/magic_wreath.json
+[ok]   jar contains data/irons_spells_patch/recipe/wreath_staff.json
+[ok]   jar contains data/irons_spells_patch/advancement/copper_tome.json
+[ok]   jar contains data/irons_spells_patch/advancement/thunder_tome.json
+[ok]   jar contains data/irons_spells_patch/advancement/holy_cross.json
+[ok]   jar contains data/irons_spells_patch/advancement/holy_cross_melee.json
+[ok]   jar contains data/irons_spells_patch/advancement/holy_cross_divine_smite.json
+[ok]   jar contains data/irons_spells_patch/advancement/wreath_staff.json
+[ok]   jar contains data/irons_spells_patch/advancement/sakura_wreath_staff.json
+[ok]   jar contains data/irons_spells_patch/recipe/sakura_wreath_staff.json
+[ok]   jar contains data/irons_spells_patch/recipe/wreath_staff_from_sakura.json
+[ok]   jar contains data/irons_spells_patch/tags/item/wreath_flowers.json
+[ok]   jar contains com/ironpatch/ironsspells/IronsSpellsPatch.class
+[ok]   jar contains com/ironpatch/ironsspells/item/ThunderSpellBook.class
+[ok]   jar contains com/ironpatch/ironsspells/item/CopperTome.class
+[ok]   jar contains com/ironpatch/ironsspells/item/HolyCrossStaff.class
+[ok]   jar contains com/ironpatch/ironsspells/event/TomeAwakeningHandler.class
+[ok]   jar contains com/ironpatch/ironsspells/event/HolyCrossLevelHandler.class
+[ok]   jar contains com/ironpatch/ironsspells/event/HolyCrossAdvancementHandler.class
+[ok]   jar contains com/ironpatch/ironsspells/advancement/HolyCrossTrigger.class
+[ok]   jar contains com/ironpatch/ironsspells/registry/ModTriggers.class
+[ok]   jar contains com/ironpatch/ironsspells/item/WreathItem.class
+[ok]   jar contains com/ironpatch/ironsspells/item/WreathStaff.class
+[ok]   jar contains com/ironpatch/ironsspells/item/SakuraWreathStaff.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathHeadModel.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathHeadRenderer.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathCurioRenderer.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathStaffRenderer.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathStaffCrystalModel.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathStaffCrystalMesh.class
+[ok]   jar contains com/ironpatch/ironsspells/client/WreathStaffClientExtensions.class
+[ok]   jar contains com/ironpatch/ironsspells/client/ClientSetup.class
+[ok]   jar contains assets/irons_spells_patch/models/item/copper_tome.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/copper_tome.png
+[ok]   jar contains assets/irons_spells_patch/textures/item/spell_book_models/copper_tome.png
+[ok]   jar contains assets/irons_spells_patch/models/item/thunder_spell_book.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/thunder_spell_book.png
+[ok]   jar contains assets/irons_spells_patch/textures/item/spell_book_models/thunder_spell_book.png
+[ok]   jar contains assets/irons_spells_patch/models/item/holy_cross.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/holy_cross.png
+[ok]   jar contains assets/irons_spells_patch/models/item/wreath_staff.json
+[ok]   jar contains assets/irons_spells_patch/models/item/wreath_staff_body.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/wreath_staff_body.png
+[ok]   jar contains assets/irons_spells_patch/textures/item/wreath_staff_crystal.png
+[ok]   jar contains assets/irons_spells_patch/models/item/sakura_wreath_staff.json
+[ok]   jar contains assets/irons_spells_patch/models/item/sakura_wreath_staff_body.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/sakura_wreath_staff_body.png
+[ok]   jar contains assets/irons_spells_patch/textures/item/sakura_wreath_staff_crystal.png
+[ok]   jar contains assets/irons_spells_patch/models/item/wreath.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/wreath.png
+[ok]   jar contains assets/irons_spells_patch/textures/models/wreath_head.png
+[ok]   jar contains assets/irons_spells_patch/models/item/magic_wreath.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/magic_wreath.png
+[ok]   jar contains assets/irons_spells_patch/textures/models/magic_wreath_head.png
+[ok]   jar contains assets/irons_spells_patch/models/item/holy_gold_ingot.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/holy_gold_ingot.png
+[ok]   jar contains assets/irons_spells_patch/models/item/golden_cross.json
+[ok]   jar contains assets/irons_spells_patch/textures/item/golden_cross.png
+[ok]   jar bundles no third-party jars ([])
+[ok]   jar does not contain the retired custom book model
+[ok]   mods.toml placeholders were expanded
+[ok]   mods.toml keeps the Chinese display name
+[ok]   client setup registers Iron's SpellBookCurioRenderer for the tomes
+[ok]   client setup registers Iron's staff arm pose for the Holy Cross
+[ok]   client setup registers the code-driven wreath staff extension and body
+[ok]   the wreath staff renderer draws the baked body and the crystal layer
+[ok]   the crystal renderer draws the indexed solid gem with its own texture
+[ok]   sakura_staff: client registers the baked Sakura body and selects it for this item
+[ok]   sakura_staff: shared crystal mesh uses the Sakura material
+[ok]   sakura_staff: inherits the Wreath Staff tier and custom rendering flag with its own tooltip
+[ok]   the wreath staff extension keeps Iron's staff arm pose
+[ok]   jar no longer ships the retired wreath staff atlas
+[ok]   item registry contains the holy_cross id
+[ok]   item registry contains the two 0.2.1 material ids
+[ok]   creative-tab hook adds the materials to Iron's materials tab
+[ok]   HolyCrossStaff applies the three school attributes
+[ok]   HolyCrossStaff reuses Iron's affinity tooltip for Divine Smite
+[ok]   HolyCrossLevelHandler watches Divine Smite through ModifySpellLevelEvent
+[ok]   mod registers the Holy Cross spell-level handler
+[ok]   custom advancement triggers are registered under both ids
+[ok]   HolyCrossAdvancementHandler checks melee hits and Divine Smite damage
+[ok]   HolyCrossAdvancementHandler no longer requires a kill or a hostile target
+[ok]   mod registers the Holy Cross advancement handlers and triggers
+[ok]   item registry contains the two 0.2.2 wreath ids
+[ok]   WreathItem is a Curios-only head item with the nature/healing modifiers
+[ok]   client setup registers the Curios wreath renderers and textures
+[ok]   WreathHeadModel registers the custom 3D head layer
+[ok]   WreathHeadRenderer nudges the worn wreath up by one pixel
+[ok]   creative tab exposes the two wreaths
+[ok]   no temporary wreath debug code remains
+[ok]   item registry contains the wreath_staff id
+[ok]   item registry contains the sakura_wreath_staff id
+[ok]   client setup and creative tabs include the Sakura Staff
+[ok]   WreathStaff applies the nature / spell power / mana regen attributes
+[ok]   WreathStaff is an Iron's StaffItem with a StaffTier
+[ok]   client setup registers Iron's staff arm pose for the Wreath Staff
+[ok]   creative tab exposes the Wreath Staff
+[ok]   checked jar .work\sakura_remodel\package\stage\irons_spells_patch-1.21.1-0.3.1_sakura_remodel.jar (114 entries)
+
+All asset checks passed.

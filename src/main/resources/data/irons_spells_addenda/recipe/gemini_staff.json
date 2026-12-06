@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACA",
+    "GSG",
+    "PFP"
+  ],
+  "key": {
+    "A": { "item": "minecraft:amethyst_shard" },
+    "C": { "item": "minecraft:prismarine_crystals" },
+    "G": { "item": "minecraft:gold_nugget" },
+    "S": { "item": "irons_spells_addenda:weave_staff_blank" },
+    "P": { "item": "minecraft:pink_petals" },
+    "F": { "item": "minecraft:rabbit_foot" }
+  },
+  "result": {
+    "id": "irons_spells_addenda:gemini_staff",
+    "count": 1
+  }
+}

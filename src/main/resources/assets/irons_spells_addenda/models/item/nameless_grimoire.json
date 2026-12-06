@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "irons_spellbooks:item/template_spell_book_model",
+    "textures": {
+      "book": "irons_spells_addenda:item/nameless_grimoire_model",
+      "particle": "irons_spells_addenda:item/nameless_grimoire_model"
+    },
+    "display": {
+      "fixed": {
+        "rotation": [
+          -55,
+          0,
+          -90
+        ],
+        "translation": [
+          7.2,
+          0,
+          -6.5
+        ],
+        "scale": [
+          1.6,
+          1.6,
+          1.6
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "irons_spells_addenda:item/nameless_grimoire"
+      }
+    },
+    "head": {
+      "parent": "irons_spells_addenda:item/nameless_grimoire_open"
+    }
+  }
+}

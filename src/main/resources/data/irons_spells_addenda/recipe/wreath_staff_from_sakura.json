@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:arcane_essence"
+  },
+  "base": {
+    "item": "irons_spells_addenda:sakura_wreath_staff"
+  },
+  "addition": {
+    "tag": "irons_spells_addenda:wreath_flowers"
+  },
+  "result": {
+    "id": "irons_spells_addenda:wreath_staff",
+    "count": 1
+  }
+}

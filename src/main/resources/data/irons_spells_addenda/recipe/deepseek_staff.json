@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "LSL",
+    " N "
+  ],
+  "key": {
+    "P": { "item": "minecraft:prismarine_shard" },
+    "H": { "item": "minecraft:heart_of_the_sea" },
+    "L": { "item": "minecraft:lapis_lazuli" },
+    "S": { "item": "irons_spells_addenda:weave_staff_blank" },
+    "N": { "item": "minecraft:nautilus_shell" }
+  },
+  "result": {
+    "id": "irons_spells_addenda:deepseek_staff",
+    "count": 1
+  }
+}

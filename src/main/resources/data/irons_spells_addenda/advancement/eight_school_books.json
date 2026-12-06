@@ -1,0 +1,254 @@
+{
+  "parent": "irons_spellbooks:irons_spellbooks/spell_book_diamond",
+  "display": {
+    "icon": {
+      "id": "irons_spellbooks:evoker_spell_book"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.eight_school_books.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.eight_school_books.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/fire"
+          }
+        ]
+      }
+    },
+    "fire_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:blaze_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "ice_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/ice"
+          }
+        ]
+      }
+    },
+    "ice_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:ice_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "lightning_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/lightning"
+          }
+        ]
+      }
+    },
+    "lightning_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spells_addenda:thunder_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "holy_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/holy"
+          }
+        ]
+      }
+    },
+    "holy_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:villager_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "ender_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/ender"
+          }
+        ]
+      }
+    },
+    "ender_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:dragonskin_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "blood_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/blood"
+          }
+        ]
+      }
+    },
+    "blood_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:cursed_doll_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "evocation_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/evocation"
+          }
+        ]
+      }
+    },
+    "evocation_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:evoker_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    },
+    "nature_inventory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_books/nature"
+          }
+        ]
+      }
+    },
+    "nature_equipped": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spellbooks:druidic_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_inventory",
+      "fire_equipped"
+    ],
+    [
+      "ice_inventory",
+      "ice_equipped"
+    ],
+    [
+      "lightning_inventory",
+      "lightning_equipped"
+    ],
+    [
+      "holy_inventory",
+      "holy_equipped"
+    ],
+    [
+      "ender_inventory",
+      "ender_equipped"
+    ],
+    [
+      "blood_inventory",
+      "blood_equipped"
+    ],
+    [
+      "evocation_inventory",
+      "evocation_equipped"
+    ],
+    [
+      "nature_inventory",
+      "nature_equipped"
+    ]
+  ]
+}

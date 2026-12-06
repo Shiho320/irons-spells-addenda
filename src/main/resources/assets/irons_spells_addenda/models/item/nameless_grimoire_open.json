@@ -1,0 +1,7 @@
+{
+  "parent": "irons_spellbooks:item/template_spell_book_model_open",
+  "textures": {
+    "book": "irons_spells_addenda:item/nameless_grimoire_open",
+    "particle": "#book"
+  }
+}

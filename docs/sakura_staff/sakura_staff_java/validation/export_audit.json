@@ -1,0 +1,57 @@
+{
+  "path": "docs/sakura_staff/sakura_staff_java/assets/irons_spells_patch/models/item/sakura_wreath_staff_all_tender_twigs.json",
+  "profile": "java-legacy",
+  "kind": "java-model",
+  "structural_errors_absent": true,
+  "dependencies_complete": true,
+  "counts": {
+    "elements": 201,
+    "plane_elements": 0,
+    "inverted_elements": 0,
+    "rotated_elements": 184,
+    "declared_export_faces": 1186
+  },
+  "textures": {
+    "irons_spells_patch:item/sakura_wreath_staff_base": {
+      "size": [
+        128,
+        128
+      ],
+      "pixels": 16384,
+      "rgba_base_bytes": 65536,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        128,
+        128
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    },
+    "irons_spells_patch:item/sakura_tender_twigs": {
+      "size": [
+        128,
+        128
+      ],
+      "pixels": 16384,
+      "rgba_base_bytes": 65536,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        128,
+        128
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    }
+  },
+  "texture_pixels": 32768,
+  "errors": [],
+  "warnings": [],
+  "limitations": [
+    "No Minecraft client render or FPS measurement",
+    "No full schema validation or arbitrary overlap/hidden-face proof",
+    "No custom animation expansion, bone transform baking or outline pairing verification",
+    "Pack version, item definitions and display contexts require separate checks"
+  ]
+}

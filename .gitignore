@@ -1,0 +1,44 @@
+# ---- 构建 / 运行产物 ----
+build/
+out/
+run/
+logs/
+.gradle/
+
+# ---- 本地草稿：Gradle home、反编译缓存、构建日志、旧包 ----
+.work/
+_analysis/
+_wtest/
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# ---- 第三方依赖 jar（编译期使用，不随仓库分发）----
+libs/*.jar
+
+# ---- 第三方参考素材：从 Iron's Spells 提取的模型 / 贴图 / 预览 ----
+docs/irons_staff_models/models/
+docs/irons_staff_models/textures/
+docs/irons_staff_models/preview/
+
+# ---- AI 娘设定图（体积过大，不随仓库分发）----
+docs/ai_chan_ref/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- 本地工作文档，不上传 ----
+GITHUB_UPLOAD_GUIDE.md

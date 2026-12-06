@@ -1,0 +1,335 @@
+{
+  "project": {
+    "uuid": "4f0b48d8-fc26-ef34-2142-6cb726de216c",
+    "name": "sakura_wreath_staff_all_tender_twigs",
+    "format_id": "java_block",
+    "counts": {
+      "elements": 201,
+      "meshes": 0,
+      "cubes": 201,
+      "groups": 7,
+      "textures": 2,
+      "animations": 0
+    }
+  },
+  "blockbench": {
+    "version": "5.2.2",
+    "environment": "desktop",
+    "platform": "win32",
+    "is_mobile": false
+  },
+  "size": [
+    900,
+    1100
+  ],
+  "views": [
+    {
+      "name": "front",
+      "requested_camera": {
+        "position": [
+          3.2,
+          5,
+          60
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 0.58,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            3.2,
+            5,
+            60
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 0.58,
+          "locked_angle": null
+        }
+      }
+    },
+    {
+      "name": "back",
+      "requested_camera": {
+        "position": [
+          3.2,
+          5,
+          -60
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 0.58,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            3.2,
+            5,
+            -60
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 0.58,
+          "locked_angle": null
+        }
+      }
+    },
+    {
+      "name": "left",
+      "requested_camera": {
+        "position": [
+          -60,
+          5,
+          0
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 0.58,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            -60,
+            5,
+            0
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 0.58,
+          "locked_angle": null
+        }
+      }
+    },
+    {
+      "name": "right",
+      "requested_camera": {
+        "position": [
+          60,
+          5,
+          0
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 0.58,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            60,
+            5,
+            0
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 0.58,
+          "locked_angle": null
+        }
+      }
+    },
+    {
+      "name": "top",
+      "requested_camera": {
+        "position": [
+          3.2,
+          65,
+          0.001
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 1.4,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            3.2,
+            65,
+            0.001
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 1.4,
+          "locked_angle": null
+        }
+      }
+    },
+    {
+      "name": "bottom",
+      "requested_camera": {
+        "position": [
+          3.2,
+          -65,
+          0.001
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 1.4,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            3.2,
+            -65,
+            0.001
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 1.4,
+          "locked_angle": null
+        }
+      }
+    },
+    {
+      "name": "oblique",
+      "requested_camera": {
+        "position": [
+          -29,
+          16,
+          49
+        ],
+        "target": [
+          3.2,
+          5,
+          0
+        ],
+        "projection": "orthographic",
+        "zoom": 0.58,
+        "view": "item_53d4c815a771",
+        "format": "png"
+      },
+      "applied_view": {
+        "id": "item_53d4c815a771",
+        "kind": "offscreen",
+        "active": false,
+        "width": 900,
+        "height": 1100,
+        "antialias": false,
+        "camera": {
+          "projection": "orthographic",
+          "position": [
+            -29,
+            16,
+            49
+          ],
+          "target": [
+            3.2,
+            5,
+            0
+          ],
+          "fov": 45,
+          "zoom": 0.58,
+          "locked_angle": null
+        }
+      }
+    }
+  ],
+  "pose_label": "Static Edit, all winding twigs share the existing tender twig material, unchanged geometry and numeric UV",
+  "cleanup_warning": "Native cleanup reported onContextMenu is not defined after deletion; absence verified in tool and Preview registries. Controls listener disposal could not be certified.",
+  "limitations": [
+    "Pause/freeze all animation before use; pose_label is caller supplied, not verified",
+    "Current editor mode and lighting are inherited; this does not select Display slots",
+    "Compare only with captures using identical settings"
+  ]
+}

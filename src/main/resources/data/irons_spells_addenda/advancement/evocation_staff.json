@@ -1,0 +1,32 @@
+{
+  "parent": "irons_spells_addenda:nameless_grimoire",
+  "display": {
+    "icon": {
+      "id": "irons_spells_addenda:evocation_staff"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.evocation_staff.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.evocation_staff.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "irons_spells_addenda:evocation_staff"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

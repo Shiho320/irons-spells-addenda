@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " AI",
+    " SA",
+    "R  "
+  ],
+  "key": {
+    "A": { "item": "irons_spellbooks:arcane_ingot" },
+    "I": { "item": "irons_spells_addenda:nameless_grimoire" },
+    "S": { "item": "irons_spellbooks:graybeard_staff" },
+    "R": { "item": "irons_spellbooks:evocation_rune" }
+  },
+  "result": {
+    "id": "irons_spells_addenda:evocation_staff",
+    "count": 1
+  }
+}

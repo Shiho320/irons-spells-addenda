@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GWG",
+    " IA",
+    " S "
+  ],
+  "key": {
+    "G": { "item": "minecraft:goat_horn" },
+    "W": { "item": "minecraft:white_wool" },
+    "I": { "item": "minecraft:iron_nugget" },
+    "A": { "item": "minecraft:amethyst_shard" },
+    "S": { "item": "irons_spells_addenda:weave_staff_blank" }
+  },
+  "result": {
+    "id": "irons_spells_addenda:gpt_staff",
+    "count": 1
+  }
+}

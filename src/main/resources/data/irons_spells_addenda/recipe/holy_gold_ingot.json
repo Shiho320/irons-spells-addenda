@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "GPG",
+    "AGA"
+  ],
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "irons_spellbooks:divine_pearl"
+    }
+  },
+  "result": {
+    "id": "irons_spells_addenda:holy_gold_ingot",
+    "count": 1
+  }
+}

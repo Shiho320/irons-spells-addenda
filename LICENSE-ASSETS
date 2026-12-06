@@ -1,0 +1,36 @@
+# Art Assets License — All Rights Reserved
+
+Copyright (c) 2026 IronPatch. All rights reserved.
+
+This license applies to the art assets of "Iron's Spells: Addenda", namely:
+
+  - textures under src/main/resources/assets/**/textures/
+  - item models under src/main/resources/assets/**/models/
+  - the mod logo (src/main/resources/logo.png)
+  - rendered previews, icons and design images under docs/
+  - the AI-generated concept images under docs/ai_chan_staff/
+
+No permission is granted to copy, modify, redistribute, sublicense, or sell
+these art assets, in whole or in part, without prior written permission from
+the copyright holder.
+
+You may:
+
+  - use the mod as-is in Minecraft instances, modpacks and videos, provided
+    the mod is downloaded from an official distribution channel;
+  - view and reference the art assets for the purpose of reporting bugs,
+    discussing the mod, or reviewing the source code.
+
+You may not:
+
+  - extract the art assets and use them in another mod, resource pack, or
+    product;
+  - redistribute the art assets separately from the mod;
+  - claim the art assets as your own work.
+
+The Java source code, data-pack JSON and language files are licensed under the
+MIT License; see LICENSE.
+
+Third-party mods (Iron's Spells 'n Spellbooks, Iron's Lib, Curios, GeckoLib,
+PlayerAnimator) and any assets extracted from them are not part of this
+repository and are not covered by this license.

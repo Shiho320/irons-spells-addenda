@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CF",
+    "KAC",
+    "RK "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chorus_flower"
+    },
+    "F": {
+      "item": "minecraft:ender_eye"
+    },
+    "K": {
+      "item": "irons_spellbooks:dragonskin"
+    },
+    "A": {
+      "item": "irons_spellbooks:artificer_cane"
+    },
+    "R": {
+      "item": "minecraft:end_rod"
+    }
+  },
+  "result": {
+    "id": "irons_spells_addenda:ender_scepter",
+    "count": 1
+  }
+}

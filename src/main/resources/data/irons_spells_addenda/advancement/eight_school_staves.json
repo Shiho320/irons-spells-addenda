@@ -1,0 +1,126 @@
+{
+  "parent": "irons_spellbooks:irons_spellbooks/staff_artificer",
+  "display": {
+    "icon": {
+      "id": "irons_spells_addenda:evocation_staff"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.eight_school_staves.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.eight_school_staves.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/fire"
+          }
+        ]
+      }
+    },
+    "ice_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/ice"
+          }
+        ]
+      }
+    },
+    "lightning_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/lightning"
+          }
+        ]
+      }
+    },
+    "holy_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/holy"
+          }
+        ]
+      }
+    },
+    "ender_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/ender"
+          }
+        ]
+      }
+    },
+    "blood_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/blood"
+          }
+        ]
+      }
+    },
+    "evocation_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/evocation"
+          }
+        ]
+      }
+    },
+    "nature_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "irons_spells_addenda:school_staves/nature"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_staff"
+    ],
+    [
+      "ice_staff"
+    ],
+    [
+      "lightning_staff"
+    ],
+    [
+      "holy_staff"
+    ],
+    [
+      "ender_staff"
+    ],
+    [
+      "blood_staff"
+    ],
+    [
+      "evocation_staff"
+    ],
+    [
+      "nature_staff"
+    ]
+  ]
+}

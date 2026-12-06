@@ -1,0 +1,35 @@
+{
+  "parent": "irons_spells_addenda:copper_tome",
+  "display": {
+    "icon": {
+      "id": "irons_spells_addenda:thunder_spell_book"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.thunder_tome.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.thunder_tome.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "awakened": {
+      "trigger": "curios:equip_curio",
+      "conditions": {
+        "item": {
+          "items": [
+            "irons_spells_addenda:thunder_spell_book"
+          ]
+        },
+        "curios:slot": {
+          "slots": [
+            "spellbook"
+          ]
+        }
+      }
+    }
+  }
+}
