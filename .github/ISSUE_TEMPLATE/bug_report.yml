@@ -43,8 +43,8 @@ body:
     id: log-link
     attributes:
       label: latest.log / 崩溃报告链接
-      description: 把 latest.log 或 crash-report 上传到 https://mclo.gs/，粘贴生成的链接。
-      placeholder: https://mclo.gs/xxxxxxxx
+      description: 把 latest.log 或 crash-report 上传到 https://mclo.gs/
+      placeholder: 将生成的mclo.gs链接粘贴到此处 / Paste mclo.gs link here
     validations:
       required: true
 
