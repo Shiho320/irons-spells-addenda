@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the 0.4.2 eight-school collection advancements and their tags.
+"""Generate the eight-school collection advancements and their tags.
 
 Two challenge advancements:
   * eight_school_books  — 魔法图书馆 / Magic Library, after the Enchanted
@@ -7,12 +7,16 @@ Two challenge advancements:
   * eight_school_staves — 万法皆通 / Master of All Magic, after the
     Artificer's Cane advancement (staff_artificer).
 
-Spell books can be equipped in Curios, so each school has two criteria:
-inventory_changed OR curios:equip_curio.  The advancement requirements make the
-two criteria for a school an OR group, and all eight schools an AND chain.
+Both advancements require all eight matching items to be in the player's
+Inventory at the same time.  Each advancement therefore has one
+`minecraft:inventory_changed` criterion whose `items` list contains all eight
+school tag predicates.  Vanilla's InventoryChangeTrigger only scans the whole
+Inventory when `items` has more than one predicate; with a single predicate it
+just tests the changed stack, which would let the schools complete one by one.
+Curios slots are not part of the player Inventory, so equipped spell books do
+not count.
 
-Names are deliberately placeholders (TBD) until the final achievement names are
-chosen.  The proposed item/school map is documented in
+The item/school map is documented in
 docs/achievements/0.4.2_eight_school_collections.md.
 """
 
@@ -75,26 +79,21 @@ def write_tags() -> None:
             )
 
 
+def all_schools_inventory_criterion(tag_folder: str) -> dict:
+    """One criterion that is only met with all eight school items in Inventory."""
+    return {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+            "items": [
+                {"tag": f"{MOD_ID}:{tag_folder}/{school}"}
+                for school in SCHOOLS
+            ],
+        },
+    }
+
+
 def books_advancement() -> dict:
-    criteria = {}
-    requirements = []
-    for school, entries in SCHOOLS.items():
-        inventory = f"{school}_inventory"
-        equipped = f"{school}_equipped"
-        criteria[inventory] = {
-            "trigger": "minecraft:inventory_changed",
-            "conditions": {
-                "items": [{"tag": f"{MOD_ID}:school_books/{school}"}],
-            },
-        }
-        criteria[equipped] = {
-            "trigger": "curios:equip_curio",
-            "conditions": {
-                "item": {"items": entries["book"]},
-                "curios:slot": {"slots": ["spellbook"]},
-            },
-        }
-        requirements.append([inventory, equipped])
+    criterion = "all_school_books"
     return {
         "parent": "irons_spellbooks:irons_spellbooks/spell_book_diamond",
         "display": {
@@ -106,23 +105,13 @@ def books_advancement() -> dict:
             "announce_to_chat": True,
             "hidden": False,
         },
-        "criteria": criteria,
-        "requirements": requirements,
+        "criteria": {criterion: all_schools_inventory_criterion("school_books")},
+        "requirements": [[criterion]],
     }
 
 
 def staves_advancement() -> dict:
-    criteria = {}
-    requirements = []
-    for school in SCHOOLS:
-        name = f"{school}_staff"
-        criteria[name] = {
-            "trigger": "minecraft:inventory_changed",
-            "conditions": {
-                "items": [{"tag": f"{MOD_ID}:school_staves/{school}"}],
-            },
-        }
-        requirements.append([name])
+    criterion = "all_school_staves"
     return {
         "parent": "irons_spellbooks:irons_spellbooks/staff_artificer",
         "display": {
@@ -134,8 +123,8 @@ def staves_advancement() -> dict:
             "announce_to_chat": True,
             "hidden": False,
         },
-        "criteria": criteria,
-        "requirements": requirements,
+        "criteria": {criterion: all_schools_inventory_criterion("school_staves")},
+        "requirements": [[criterion]],
     }
 
 
@@ -143,7 +132,8 @@ def main() -> None:
     write_tags()
     write_json(DATA / "advancement" / "eight_school_books.json", books_advancement())
     write_json(DATA / "advancement" / "eight_school_staves.json", staves_advancement())
-    print("0.4.2 eight-school advancements: 2 advancements, 16 school tags")
+    print("eight-school advancements: 2 advancements (one all-schools inventory "
+          "criterion each), 16 school tags")
 
 
 if __name__ == "__main__":

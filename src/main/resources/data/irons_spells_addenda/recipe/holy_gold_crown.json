@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:holy_rune"
+  },
+  "base": {
+    "item": "irons_spells_addenda:gleaming_gold_crown"
+  },
+  "addition": {
+    "item": "irons_spells_addenda:holy_gold_ingot"
+  },
+  "result": {
+    "id": "irons_spells_addenda:holy_gold_crown",
+    "count": 1
+  }
+}

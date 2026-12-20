@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:fire_rune"
+  },
+  "base": {
+    "item": "irons_spells_addenda:gleaming_gold_crown"
+  },
+  "addition": {
+    "item": "irons_spellbooks:cinder_essence"
+  },
+  "result": {
+    "id": "irons_spells_addenda:ember_crown",
+    "count": 1
+  }
+}

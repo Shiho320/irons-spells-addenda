@@ -5,7 +5,7 @@
 > 物品 ID：`irons_spells_addenda:nameless_grimoire`（无名魔典 / Nameless Grimoire）；
 > `irons_spells_addenda:evocation_staff`（魔典法杖 / Grimoire Staff）。
 > 参考图：[reference_grimoire_staff.jpg](reference_grimoire_staff.jpg)。
-> 相关：[配方方案集](evocation_staff_recipe_ideas.md)、[美术 brief](../art-prompts.md) 第 8 节、
+> 相关：[配方方案集](evocation_staff_recipe_ideas.md)、[美术提示词索引](../art_prompts/README.md)、
 > [原版法杖模型参考](../irons_staff_models/README.md)。
 
 ![参考图：黑金魔典 + 深色杖身（角色的翅膀和蓝色蝴蝶不属于法杖）](reference_grimoire_staff.jpg)
@@ -14,8 +14,8 @@
 > [魔典法杖](reference_arcane_grimoire_staff_art.jpg)。
 > 法杖参考图里的书是打开的，**杖头就是打开的书**；无名魔典物品本身是合上的书。
 > 两者共用封面/金饰/宝石/书签的设计语言。
-> 正式魔典法杖按 [art-prompts.md](../art-prompts.md) 8.11 的混合 BEWLR 提示词制作；
-> §5 的 v2 配色/金饰细节是旧版，以参考图和 8.11 为准。
+> 正式魔典法杖按 [grimoire_staff.md](../art_prompts/grimoire_staff.md) 的混合 BEWLR 提示词制作；
+> §5 的 v2 配色/金饰细节是旧版，以参考图和该提示词为准。
 
 ## 确定版（0.4.0 已实现）
 
@@ -110,7 +110,8 @@
 - 预览：`docs/preview/nameless_grimoire_icon.png`、`nameless_grimoire_model.png`、
   `evocation_staff_model.png`、`evocation_staff_firstperson.png`、
   `evocation_staff_gui_slot.png`、`evocation_staff_texture.png`、`evocation_staff_pages.png`。
-- 正式美术 brief：[art-prompts.md](../art-prompts.md) 第 8 节（8.9–8.11）。
+- 正式美术 brief：[grimoire_staff.md](../art_prompts/grimoire_staff.md)；
+  共用设定与参考图见 [evocation_shared.md](../art_prompts/evocation_shared.md)。
 
 ### 0.4.1 后续（未实现）
 
@@ -250,7 +251,7 @@
   角色的白色翅膀、蓝色蝴蝶、军装都不属于法杖。蓝色蝴蝶最多做成施法时的短时粒子。
 
 > §5 是 v2 造型过程；正式造型以 Gemini 参考图和
-> [art-prompts.md](../art-prompts.md) 8.9 / 8.11 为准：
+> [evocation_shared.md](../art_prompts/evocation_shared.md) 的参考图与 [grimoire_staff.md](../art_prompts/grimoire_staff.md) 的 GPT 提示词为准：
 > 杖头是打开的书，托座是紫蓝金属 + 短链，杖尾是银蓝色；不是合上的书、不是金书扣。
 
 部件关系（从上到下）：

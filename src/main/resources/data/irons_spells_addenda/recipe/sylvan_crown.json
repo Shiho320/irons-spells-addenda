@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:nature_rune"
+  },
+  "base": {
+    "item": "irons_spells_addenda:gleaming_gold_crown"
+  },
+  "addition": {
+    "item": "irons_spells_addenda:magic_wreath"
+  },
+  "result": {
+    "id": "irons_spells_addenda:sylvan_crown",
+    "count": 1
+  }
+}

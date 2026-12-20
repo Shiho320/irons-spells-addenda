@@ -28,6 +28,10 @@ import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
  * layer: a small 3D model is rendered at the humanoid head pivot for both the
  * helmet slot and Curios' head slot.  The helmet path is a render layer, so it
  * runs inside the entity transform exactly like the Curios layer.</p>
+ *
+ * <p>The gleaming gold crown uses the same Curios head-pivot path through
+ * {@link CrownCurioRenderer}; its two open bands are drawn by
+ * {@link CrownHeadModel} from the crown's 96x96 head texture.</p>
  */
 @EventBusSubscriber(modid = IronsSpellsAddenda.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
@@ -35,6 +39,33 @@ public final class ClientSetup {
             ResourceLocation.fromNamespaceAndPath(IronsSpellsAddenda.MOD_ID, "textures/models/wreath_head.png");
     static final ResourceLocation MAGIC_WREATH_HEAD_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(IronsSpellsAddenda.MOD_ID, "textures/models/magic_wreath_head.png");
+    static final ResourceLocation GLEAMING_GOLD_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/gleaming_gold_crown.png");
+    static final ResourceLocation EMBER_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/ember_crown.png");
+    static final ResourceLocation FROST_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/frost_crown.png");
+    static final ResourceLocation SYLVAN_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/sylvan_crown.png");
+    static final ResourceLocation THUNDER_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/thunder_crown.png");
+    static final ResourceLocation HOLY_GOLD_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/holy_gold_crown.png");
+    static final ResourceLocation EVOKER_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/evoker_crown.png");
+    static final ResourceLocation WATCHER_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/watcher_crown.png");
+    static final ResourceLocation FALLEN_ANGEL_CROWN_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(
+                    IronsSpellsAddenda.MOD_ID, "textures/models/fallen_angel_crown.png");
 
     private static WreathHeadModel wreathHeadModel;
     private static WreathHeadModel magicWreathHeadModel;
@@ -75,6 +106,33 @@ public final class ClientSetup {
                     ModItems.WREATH.get(), () -> new WreathCurioRenderer(false, WREATH_HEAD_TEXTURE));
             CuriosRendererRegistry.register(
                     ModItems.MAGIC_WREATH.get(), () -> new WreathCurioRenderer(true, MAGIC_WREATH_HEAD_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.GLEAMING_GOLD_CROWN.get(),
+                    () -> new CrownCurioRenderer(GLEAMING_GOLD_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.EMBER_CROWN.get(),
+                    () -> new CrownCurioRenderer(EMBER_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.FROST_CROWN.get(),
+                    () -> new CrownCurioRenderer(FROST_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.SYLVAN_CROWN.get(),
+                    () -> new CrownCurioRenderer(SYLVAN_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.THUNDER_CROWN.get(),
+                    () -> new CrownCurioRenderer(THUNDER_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.HOLY_GOLD_CROWN.get(),
+                    () -> new CrownCurioRenderer(HOLY_GOLD_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.EVOKER_CROWN.get(),
+                    () -> new CrownCurioRenderer(EVOKER_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.WATCHER_CROWN.get(),
+                    () -> new CrownCurioRenderer(WATCHER_CROWN_TEXTURE));
+            CuriosRendererRegistry.register(
+                    ModItems.FALLEN_ANGEL_CROWN.get(),
+                    () -> new CrownCurioRenderer(FALLEN_ANGEL_CROWN_TEXTURE));
         });
     }
 

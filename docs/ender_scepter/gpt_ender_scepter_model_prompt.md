@@ -1,7 +1,7 @@
 # 给 GPT 的末影权杖模型制作提示词
 
 你是一名熟悉 Minecraft Java 1.21.1、Iron's Spells、NeoForge 客户端渲染和像素美术的
-模组模型/代码工程师。请在工作区 `D:\Desktop\AI干活！\铁魔法：补遗` 里直接实现一版
+模组模型/代码工程师。请在当前项目根目录里直接实现一版
 **末影权杖（Ender Scepter）** 的混合 BEWLR 模型，完成后报告改动文件、验证结果和预览路径。
 
 ## 0. 必读参考
@@ -11,7 +11,7 @@
 2. 代码驱动法杖原理与混合方案：
    [irons_staff_models/code_driven_staff_models.md](../irons_staff_models/code_driven_staff_models.md)
    的 5.2 节（末影权杖已完成的混合切换）以及第 3 节 Pyrium 分析。
-3. 当前正式美术 brief：[art-prompts.md](../art-prompts.md) 第 6 节。
+3. 当前正式美术 brief：[ender_scepter.md](../art_prompts/ender_scepter.md)。
 4. 当前实现：
    - 外壳：`src/main/resources/assets/irons_spells_addenda/models/item/ender_scepter.json`
    - 静态 body：`src/main/resources/assets/irons_spells_addenda/models/item/ender_scepter_body.json`

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ironpatch.ironsspells.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "VillagerReputationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -744,7 +744,11 @@ public final class EnderScepterClientSetup {
     },
     "thirdperson_righthand": { "translation": [0, 3, 1.25] },
     "firstperson_righthand": { "translation": [1.5, 0, -2.75] },
-    "ground": { "translation": [0, 9.5, 0], "scale": [0.5, 0.5, 0.5] },
+    "ground": {
+      "rotation": [0, 0, -45],
+      "translation": [1, 6.25, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
     "fixed": { "translation": [0, 1.75, -0.75], "scale": [0.55, 0.55, 0.55] }
   }
 }

@@ -2,11 +2,14 @@
 """Headless smoke test for the dev server (RCON).
 
 Validates that the Copper-Shell Tome, Thunder Tome, Holy Cross, Wreath Staff,
-Ender Scepter, Holy Gold Ingot, Golden Cross, Wreath and Magic Wreath are
-registered, that the tomes carry their spell containers, that the three staves
-are part of Iron's #irons_spellbooks:staff tag (and not the Curios spellbook/ring
-tags), that the two tomes are part of #curios:spellbook, and that both wreaths
-are part of #curios:head. Requires a running dev server with RCON enabled:
+Ender Scepter, Holy Gold Ingot, Golden Cross, the nine 1.1.0 crowns, Void Echo,
+Wreath and Magic Wreath are registered, that the tomes and crowns carry their spell
+containers, that the three staves are part of Iron's
+#irons_spellbooks:staff tag (and not the Curios spellbook/ring tags), that the
+two tomes are part of #curios:spellbook, and that the nine crowns plus both
+wreaths are part of #curios:head. It also drops an amethyst shard into a
+force-loaded void chunk and checks its conversion to Void Echo. Requires a
+running dev server with RCON enabled:
 
     run/server.properties:  enable-rcon=true  rcon.port=25575  rcon.password=<your-rcon-password>
     .\\gradlew.bat runServer --offline
@@ -18,9 +21,11 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import socket
 import struct
 import sys
+import time
 
 
 def pack(request_id: int, packet_type: int, body: str) -> bytes:
@@ -110,6 +115,57 @@ def main() -> int:
             check(f"{item_id}: maxSpells == {slots}", f"maxSpells: {slots}" in out, out[:300])
             rcon.command("kill @e[type=minecraft:item]")
 
+        # 1b) the nine 1.1.0 crowns are head curios with one spell slot
+        for item_id, display_name in (
+            ("gleaming_gold_crown", "Gleaming Gold Crown"),
+            ("ember_crown", "Ember Crown"),
+            ("frost_crown", "Frost Crown"),
+            ("sylvan_crown", "Sylvan Crown"),
+            ("thunder_crown", "Thunder Crown"),
+            ("holy_gold_crown", "Holy Gold Crown"),
+            ("evoker_crown", "Evoker Crown"),
+            ("watcher_crown", "Watcher Crown"),
+            ("fallen_angel_crown", "Fallen Angel Crown"),
+        ):
+            out = rcon.command(
+                'summon minecraft:item ~ ~ ~ '
+                '{Item:{id:"irons_spells_addenda:' + item_id + '",count:1},PickupDelay:32767}'
+            )
+            check(f"summon {item_id}", "Summoned" in out, out)
+            out = rcon.command('data get entity @e[type=minecraft:item,limit=1,sort=nearest] Item')
+            check(f"{item_id}: display name", display_name in out, out[:300])
+            check(f"{item_id}: maxSpells == 1", "maxSpells: 1" in out, out[:300])
+            rcon.command("kill @e[type=minecraft:item]")
+
+        # 1c) Void Echo is registered, and a stack of amethyst shards that falls
+        #     into the void becomes Void Echo (count preserved, weightless, rising).
+        out = rcon.command(
+            'summon minecraft:item ~ ~ ~ '
+            '{Item:{id:"irons_spells_addenda:void_echo",count:1},PickupDelay:32767}'
+        )
+        check("summon void_echo", "Summoned" in out, out)
+        out = rcon.command('data get entity @e[type=minecraft:item,limit=1,sort=nearest] Item')
+        check("void_echo: display name", "Void Echo" in out, out[:300])
+        rcon.command("kill @e[type=minecraft:item]")
+
+        rcon.command("forceload add ~ ~")
+        out = rcon.command(
+            'summon minecraft:item ~ -90 ~ '
+            '{Item:{id:"minecraft:amethyst_shard",count:3},PickupDelay:32767}'
+        )
+        check("summon amethyst_shard below the void", "Summoned" in out, out)
+        time.sleep(1.5)
+        out = rcon.command('data get entity @e[type=minecraft:item,limit=1,sort=nearest]')
+        check("void_echo: amethyst shard converts in the void",
+              "irons_spells_addenda:void_echo" in out, out[:300])
+        check("void_echo: conversion keeps the stack count", "count: 3" in out, out[:300])
+        check("void_echo: converted echo has no gravity", "NoGravity: 1b" in out, out[:300])
+        motion = re.search(r"Motion: \[0\.0d, ([0-9.eE+-]+)d, 0\.0d\]", out)
+        check("void_echo: converted echo rises",
+              motion is not None and float(motion.group(1)) > 0.0, out[:300])
+        rcon.command("kill @e[type=minecraft:item]")
+        rcon.command("forceload remove ~ ~")
+
         # 2) the Holy Cross is a staff: registered, named, and without a spell container
         out = rcon.command(
             'summon minecraft:item ~ ~ ~ '
@@ -159,8 +215,20 @@ def main() -> int:
             )
             check(f"{item_id} is not in #curios:ring", f"irons_spells_addenda:{item_id}" not in out, out)
 
-        # 5) both wreaths are part of #curios:head
-        for item_id, slot in (("wreath", 3), ("magic_wreath", 4)):
+        # 5) the nine crowns and both wreaths are part of #curios:head
+        for item_id, slot in (
+            ("gleaming_gold_crown", 7),
+            ("ember_crown", 8),
+            ("frost_crown", 9),
+            ("sylvan_crown", 10),
+            ("thunder_crown", 11),
+            ("holy_gold_crown", 12),
+            ("evoker_crown", 13),
+            ("watcher_crown", 14),
+            ("fallen_angel_crown", 15),
+            ("wreath", 3),
+            ("magic_wreath", 4),
+        ):
             rcon.command(
                 f"item replace block ~ ~1 ~ container.{slot} with irons_spells_addenda:{item_id}"
             )

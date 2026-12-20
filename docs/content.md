@@ -7,6 +7,239 @@
 > 按版本从新到旧整理；每个物品下分别列出获取方式、属性、材质/模型与相关成就。
 > 详细配方截图、模型预览和生成脚本见对应小节与本目录。
 
+## 1.1.0：黯淡皇冠锻造升级与虚空回响（已完成）
+
+> 1.1.0 已实装九顶皇冠：**闪耀金冠**，以及炽焰/冰霜/自然/雷霆/神圣/唤魔/末影/猩红八顶学派皇冠
+> **余烬之冠 / 寒霜之冠 / 精灵花冠 / 苍雷之冠 / 神圣金冠 / 唤魔者之冠 / 守望者之冠 / 堕天使之冠**。
+> 同时已实装材料**虚空回响 / Void Echo**：把紫水晶碎片丢入虚空，它会转化为虚空回响并向上漂浮。
+> 1.1.0 正式版已完成；九冠成就属于后续路线；堕天使之冠当前暂未添加锻造配方。
+> 以下只列当前已实装物品，规划见 [roadmap.md](roadmap.md)。
+
+### 共同规则
+
+九顶皇冠都是 `RARE`、堆叠 1、**Curios `head` 头饰**，不是 `ArmorItem`/`Equipable`，
+不进头盔栏、无护甲值，主创造页可见。它们共享以下基础效果：
+
+- +150 最大法力值、+25% 法力值恢复、1 个法术槽位；不含黯淡皇冠的 -15% 攻击伤害；
+- 法术槽沿用铁魔法 `IPresetSpellContainer` 的 `create(1, true, true)` 写法，随物品创建自动初始化；
+- 学派皇冠在基础效果上再加 +10% 对应学派法术强度（`ADD_MULTIPLIED_BASE`）：
+  余烬=炽焰、寒霜=冰霜、精灵花冠=自然、苍雷=雷霆、神圣金冠=神圣、唤魔者之冠=唤魔、守望者之冠=末影、堕天使之冠=猩红（`SchoolCrownItem`）。
+- 余烬、寒霜、精灵花冠三顶的免疫实现分别对齐铁魔法本体的焰护之戒、冰护之戒、毒护之戒。
+- 九顶皇冠的佩戴音效统一为钻石盔甲的装备音效（`ARMOR_EQUIP_DIAMOND`）。
+
+### 闪耀金冠（Gleaming Gold Crown，`irons_spells_addenda:gleaming_gold_crown`）
+
+![闪耀金冠图标](preview/gleaming_gold_crown_icon.png)
+
+- 基础通用金冠，没有学派法术强度与专属免疫；
+- 佩戴时 +150 最大法力值、+25% 法力值恢复、1 个法术槽位。
+
+**合成**
+
+```text
+奥术源质    黯淡皇冠    金锭
+```
+
+- `irons_spellbooks:arcane_essence` + `irons_spellbooks:tarnished_helmet` +
+  `minecraft:gold_ingot`，在锻造台合成（`minecraft:smithing_transform`）；
+- 锻造台会继承基底上修改过的组件（法术槽、附魔、自定义名称等）；
+  黯淡皇冠的护甲属性来自物品默认属性，不会作为组件被复制过来。
+
+**初版材质与模型**
+
+![闪耀金冠佩戴预览](preview/gleaming_gold_crown_worn.png)
+
+- 物品栏图标 16×16：沿用黯淡皇冠图标的轮廓，重新绘制金阶、深色描边与三点闪光；
+- 头饰贴图 96×96：沿用铁魔法黯淡皇冠头盔贴图的 UV 布局，内层是带尖角的金冠带，
+  外层是一圈细金环；像素为自绘金阶，不包含铁魔法原版贴图文件；
+- 头饰模型 `CrownHeadModel`：两层 9×9 面片组成的开口冠带，只画四个侧面，
+  不占头盔槽；由 `CrownCurioRenderer` 在 Curios `head` 槽、头部枢轴处绘制；
+- 贴图和预览由 `tools/generate_gleaming_gold_crown_assets.py` 生成：
+  [图标](preview/gleaming_gold_crown_icon.png)、
+  [头饰贴图展开](preview/gleaming_gold_crown_head_texture.png)、
+  [佩戴预览](preview/gleaming_gold_crown_worn.png)。正式美术提示词见
+  [gleaming_gold_crown.md](art_prompts/gleaming_gold_crown.md)。
+
+### 余烬之冠（Ember Crown，`irons_spells_addenda:ember_crown`，炽焰）
+
+![余烬之冠图标](preview/ember_crown_icon.png)
+
+- 基础效果 + **+10% 炽焰法术强度**；
+- 专属效果：**免疫火焰伤害**。按焰护之戒（Fireward Ring）的实现，取消
+  `#minecraft:is_fire`（火焰、营火、燃烧、岩浆、热地板、火球等）伤害并熄灭身上的火；
+- 合成：`irons_spellbooks:fire_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spellbooks:cinder_essence`（锻造台，模板 / 基底 / 添加）；
+- 初版材质：沿用闪耀金冠的剪影、96×96 UV 与两层模型，但**不再保留金色主体**；
+  整套配色取自灰烬源质与炽焰符文：炭黑/灰烬描边（`#0A0707` / `#1E1212` / `#4A3333`）、
+  暗红余烬（`#562A00` / `#993500`）、炽橙（`#C16D0B`）与火焰稻草黄高光
+  （`#FFE6A0` / `#FFF2A9`）；
+- 佩戴预览：[ember_crown_worn.png](preview/ember_crown_worn.png)。
+
+### 寒霜之冠（Frost Crown，`irons_spells_addenda:frost_crown`，冰霜）
+
+![寒霜之冠图标](preview/frost_crown_icon.png)
+
+- 基础效果 + **+10% 冰霜法术强度**；
+- 专属效果：**免疫冰冻伤害**。按冰护之戒（Frostward Ring）的实现，佩戴时每 tick
+  将冻结值归零，并可在细雪上行走；不直接取消冰霜法术的伤害；
+- 合成：`irons_spellbooks:ice_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spellbooks:permafrost_shard`（锻造台）；
+- 初版材质：沿用同一剪影和 UV，但**不再保留金色主体**；整套配色取自永冻碎片与冰霜符文：
+  深蓝描边（`#0B1B2E` / `#0F2C4A`）、冰蓝主体（`#1A5E96` / `#42B8F4` / `#139CFF`）、
+  浅冰蓝高光（`#87CDF1`）与冰白（`#F1FAFF` / `#FFFFFF`）；
+- 佩戴预览：[frost_crown_worn.png](preview/frost_crown_worn.png)。
+
+### 精灵花冠（Sylvan Crown，`irons_spells_addenda:sylvan_crown`，自然）
+
+![精灵花冠图标](preview/sylvan_crown_icon.png)
+
+- 基础效果 + **+10% 自然法术强度**；
+- 专属效果：**免疫中毒伤害**。按毒护之戒（Poisonward Ring）的实现，佩戴时每 tick
+  移除中毒效果；不直接取消毒云法术的伤害；
+- 合成：`irons_spellbooks:nature_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spells_addenda:magic_wreath`（锻造台）；
+- 初版材质：沿用同一剪影和 UV，但**不再保留金色主体**；整套配色取自魔法花环与自然符文：
+  深绿描边（`#0F2821` / `#184036`）、叶绿主体（`#2C6C56` / `#4C9C7E`）、
+  浅叶高光（`#7ECCAA`）、魔法花环紫（`#B78CFF`）与青色花光/闪光（`#7FE7FF`）；
+- 佩戴预览：[sylvan_crown_worn.png](preview/sylvan_crown_worn.png)。
+
+**免疫实现（对齐铁魔法戒指）**
+
+- 余烬之冠跟随焰护之戒：`event/CrownImmunityHandler` 监听 `LivingIncomingDamageEvent`，
+  在 Curios `head` 槽位检查 `#minecraft:is_fire`，取消伤害并调用 `clearFire()`；
+- 寒霜之冠跟随冰护之戒：`SchoolCrownItem.curioTick` 每 tick 调用 `setTicksFrozen(0)`，
+  并通过 `canWalkOnPowderedSnow` 允许细雪行走；
+- 精灵花冠跟随毒护之戒：`SchoolCrownItem.curioTick` 每 tick 从佩戴者身上移除
+  `MobEffects.POISON`；
+- 三条免疫不再使用自建 `damage_type` 标签；`SchoolCrownItem` 通过 `Ward` 类型区分
+  `FIRE` / `FROST` / `POISON`，物品提示沿用铁魔法戒指的措辞。
+- 前三顶通过 `Ward` 枚举实现，后五顶由 `SchoolCrownItem` 子类实现；八顶学派皇冠都共用
+  `CrownHeadModel` 与 `CrownCurioRenderer`，配色由各自锻造材料决定。
+
+### 苍雷之冠（Thunder Crown，`irons_spells_addenda:thunder_crown`，雷霆）
+
+![苍雷之冠图标](preview/thunder_crown_icon.png)
+
+- 基础效果 + **+10% 雷霆法术强度**；
+- 专属效果：世界天气为 `thunder` 时，**移动速度 +10%**，且**造成的全部伤害 +10%**
+  （近战、法术、箭矢等全部伤害来源）；非雷雨天气或卸下皇冠后效果消失；
+- 合成：`irons_spellbooks:lightning_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spellbooks:energized_core`（锻造台）；
+- 初版材质：沿用同一剪影和 UV，但**不再保留金色主体**；整套配色取自闪电符文与充能核心：
+  深靛描边/暗部（`#0F1020` / `#1E2342` / `#3A3F78`）、蓝紫主体（`#5C5AA5` / `#6F6CC2`）、
+  淡紫高光（`#C2C0FF` / `#F4F3FF`）与电光青闪光（`#7FE7FF`）；
+- 佩戴预览：[thunder_crown_worn.png](preview/thunder_crown_worn.png)。
+
+### 神圣金冠（Holy Gold Crown，`irons_spells_addenda:holy_gold_crown`，神圣）
+
+![神圣金冠图标](preview/holy_gold_crown_icon.png)
+
+- 基础效果 + **+10% 神圣法术强度**；
+- 专属效果：佩戴时**村民声望 +75**，从而降低村民交易价格；
+- 合成：`irons_spellbooks:holy_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spells_addenda:holy_gold_ingot`（锻造台）；
+- 初版材质：沿用同一剪影和 UV；整套配色取自神圣符文与神圣金锭的白金/象牙/圣金色阶——
+  深褐描边（`#2A1C0C` / `#5A3A0E` / `#80601A`）、圣金主体（`#C68F25` / `#EEBE53`）、
+  象牙高光（`#FFFBEC`）与圣白/圣光（`#FFFFFF` / `#FFFDE1`）。这里保留金色是因为锻造材料
+  本身就是神圣金锭，不是直接沿用闪耀金冠的金色色阶；
+- 佩戴预览：[holy_gold_crown_worn.png](preview/holy_gold_crown_worn.png)。
+
+### 唤魔者之冠（Evoker Crown，`irons_spells_addenda:evoker_crown`，唤魔）
+
+![唤魔者之冠图标](preview/evoker_crown_icon.png)
+
+- 基础效果 + **+10% 唤魔法术强度**；
+- 专属效果：佩戴时额外获得 **+1 级时运**与 **+1 级抢夺**（与工具附魔叠加）；
+- 合成：`irons_spellbooks:evocation_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spells_addenda:high_seal`（锻造台）；
+- 初版材质：沿用同一剪影和 UV；整套配色取自唤魔符文与高位法印的深绿/紫/金：
+  暗绿描边（`#120F18` / `#1C3A2C` / `#2E6A4A`）、紫罗兰主体（`#7F5AB8`）、
+  圣金高光（`#DDB14A`）、白色高光（`#F4F0FF`）与浅金闪光（`#FFE594`）；
+- 佩戴预览：[evoker_crown_worn.png](preview/evoker_crown_worn.png)。
+
+### 守望者之冠（Watcher Crown，`irons_spells_addenda:watcher_crown`，末影）
+
+![守望者之冠图标](preview/watcher_crown_icon.png)
+
+- 基础效果 + **+10% 末影法术强度**；
+- 专属效果：**虚空保护与漂浮免疫**。佩戴时免疫漂浮效果（新的漂浮效果不会生效，
+  已存在的漂浮效果会被移除）；当玩家掉到当前维度最低建筑高度以下时，传送到最近一次
+  安全站立的位置（没有记录或该位置已不可用时，在 32 格内寻找可站立的地表），
+  并清除下落距离。触发后皇冠不消耗，而是进入 **60 秒物品冷却**；冷却期间学派加成
+  等佩戴属性照常生效。创造/旁观模式不触发；
+- 合成：`irons_spellbooks:ender_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spells_addenda:void_echo`（锻造台）；
+- 初版材质：沿用同一剪影和 UV；整套配色取自末影符文与 E 版虚空回响的深靛紫、紫晶与薄荷青：
+  虚空靛描边（`#150C2B` / `#332054` / `#593485`）、紫晶主体（`#7446A6` / `#9253C7`）、
+  紫罗兰高光（`#D391F6`）、薄荷青中心宝石（`#C3FFDF`）与回声青光（`#74CFBA`）；
+- 佩戴预览：[watcher_crown_worn.png](preview/watcher_crown_worn.png)；
+- 美术 brief：[watcher_crown.md](art_prompts/watcher_crown.md)。
+
+### 堕天使之冠（Fallen Angel Crown，`irons_spells_addenda:fallen_angel_crown`，猩红）
+
+![堕天使之冠图标](preview/fallen_angel_crown_icon.png)
+
+- 基础效果 + **+10% 猩红法术强度**；
+- 专属效果：**造成伤害的 15% 转化为生命回复**。`FallenAngelCrownHandler` 在
+  `LivingDamageEvent.Post` 中读取最终实际伤害（已过护甲、药水和其它减伤），
+  若伤害来源的实体是佩戴者且目标不是佩戴者本人，就为佩戴者 `heal` 该次伤害的 15%；
+  治疗不会超过最大生命值。近战、投射物及能追溯到佩戴者的法术伤害都覆盖；
+- 当前**没有合成配方**：仅可在创造模式物品栏或通过命令获得。配方留待堕天十字
+  （猩红法杖）与猩红线的专属材料确定后再补；
+- 初版材质：沿用同一剪影和 UV；整套配色取自 Iron's 的猩红精华（`blood_vial`，
+  游戏内显示名「猩红精华瓶」）中的暗红色阶：
+  深酒红描边（`#321E21` / `#420000` / `#5B0716` / `#802D4E`）、
+  血红主体（`#8C2538`）、玫瑰红高光（`#B74C60`），以及浅玫瑰中心宝石/闪光
+  （`#D494A0` / `#DFAEB7`，由玫瑰高光提亮得到）；
+- 佩戴预览：[fallen_angel_crown_worn.png](preview/fallen_angel_crown_worn.png)；
+- 美术 brief：[fallen_angel_crown.md](art_prompts/fallen_angel_crown.md)。
+
+**苍雷、神圣、唤魔、守望者、堕天使的实现**
+
+- **苍雷之冠**：`ThunderCrownItem.curioTick` 在 `head` 槽且 `level.isThundering()` 时给佩戴者
+  添加临时移动速度修饰符，天气转晴或卸下时移除；`ThunderCrownHandler` 在
+  `LivingDamageEvent.Pre` 中检查攻击者是佩戴者且处于雷雨天气，再把该次最终伤害乘以 1.10；
+- **神圣金冠**：`ModAttributes` 注册可同步的玩家属性
+  `irons_spells_addenda:villager_reputation`（0–1024），神圣金冠在 Curios `head` 槽以
+  `ADD_VALUE` 提供 +75；`VillagerReputationMixin` 在 `Villager#updateSpecialPrices` 中把该属性
+  加到村民声望。参考 Artifacts 村民草帽的同一注入点，但不依赖 Artifacts；
+- **唤魔者之冠**：`EvokerCrownItem` 覆写 Curios 的 `getFortuneLevel` / `getLootingLevel`，
+  在 `head` 槽各返回 1；Curios 自带的附魔/战利品 mixin 会把这两个等级加入时运与抢夺计算。
+  效果语义参考 Artifacts 的迷信之帽与幸运围巾。
+- **守望者之冠**：`WatcherCrownHandler` 在 `PlayerTickEvent.Post` 中跟随末影学派头饰，
+  把玩家最后站立的地面（所在维度 + 坐标）记入玩家持久化数据；坠入虚空时用
+  `teleportTo` 返回该点，重置下落距离，播放 `CHORUS_FRUIT_TELEPORT` 并在起点/落点生成
+  `REVERSE_PORTAL` 粒子，再给皇冠添加 60 秒冷却。漂浮免疫由
+  `MobEffectEvent.Applicable` 拒绝新效果与 `WatcherCrownItem.curioTick` 移除已有效果组成；
+  救回后 60 秒冷却期间 `SchoolCrownItem` 的属性修饰符仍由 Curios 正常应用。
+- **堕天使之冠**：`FallenAngelCrownHandler` 在 `LivingDamageEvent.Post` 中检查最终伤害来源；
+  佩戴者造成伤害后回复最终伤害的 15%。`FallenAngelCrownItem` 提供 `LIFESTEAL_FRACTION`
+  常量与 `SchoolCrownItem` 的属性接入，+10% 猩红法术强度由 `AttributeRegistry.BLOOD_SPELL_POWER` 提供；
+  该物品没有配方 JSON，不属于任何锻造配方产物。
+
+### 虚空回响（Void Echo，`irons_spells_addenda:void_echo`）
+
+![虚空回响图标](preview/void_echo_icon.png)
+
+- `RARE`、堆叠 64、防火；纯材料，不是 Curios / 装备，没有属性或法术槽；
+  主创造页与 Iron's materials 页可见。
+- **获取**：将 `minecraft:amethyst_shard` 丢入虚空（例如末地等能接触虚空的维度）。物品越过世界最低建筑高度并继续下落约 10 格后，
+  转化为等量的虚空回响，向上漂浮并回到掉落高度附近；可在漂回时接住。转化不需要配方。
+- **实现**：`VoidEchoConversionHandler` 在 `EntityTickEvent.Post` 中检测下落的紫水晶碎片，
+  条件与初速度参考 Create 6.0.10 的 Chromatic Compound → Shadow Steel：
+  `(fallDistance + 3) / 50` 格/tick 的上升速度、无重力；`VoidEchoItem` 持续保持无重力，
+  转化时播放紫水晶共鸣声并产生 `END_ROD` / `REVERSE_PORTAL` 粒子，掉落物上升时带稀疏尾迹。
+  转化后的堆叠数量不变，并在延长生存时间后等待玩家接取。
+- **用途**：已用于**守望者之冠**（末影学派）的锻造材料；
+  与末影符文、闪耀金冠一起在锻造台合成。后续也可能用于「暗影刺客」，但尚未确定。
+- **初版材质（E 版）**：16×16 图标是一只中空的紫晶回声环：紫水晶环壳围着透明的虚空核心，
+  核心中悬着薄荷青/青绿色的回声，环壳内缘点缀蓝灰与青色晶面；
+  十种不透明色为 `#150C2B` / `#332054` / `#593485` / `#9253C7` / `#D391F6` /
+  `#F5DDFF` / `#496588` / `#388480` / `#74CFBA` / `#C3FFDF`。
+  图标使用 `minecraft:item/generated` 模型，由 `tools/generate_void_echo_assets.py` 生成；
+  来源为 [候选 E](void_echo_candidates/void_echo_e.png)；正式美术 brief 与设计想法见
+  [void_echo.md](art_prompts/void_echo.md)。
+
 ## 0.4.3 AI 娘化彩蛋法杖（已完成）
 
 三把法杖都以社区 AI 娘化形象为设计主题，定位是**无学派彩蛋杖**：不占八学派主线，
@@ -149,10 +382,12 @@
     位于附魔法术书成就（`spell_book_diamond`）之后；
   - `irons_spells_addenda:eight_school_staves`：**万法皆通 / Master of All Magic**，
     位于匠师之杖成就（`staff_artificer`）之后。
-- 法术书同时认**物品栏**与 **Curios spellbook 槽**（每学派 inventory OR equip）；
-  法杖认物品栏；每条 criterion 永久完成，因此支持分批收集。
+- 两条挑战都要求在**物品栏内同时集齐**八件对应物品：物品栏里八学派各有一件才算数，
+  只带过几件、存在箱子里或把法术书装备到 Curios 槽位都不计数；一旦获得则永久保留。
+- 每条成就只有一条 `minecraft:inventory_changed` criterion，`conditions.items`
+  同时列出八个学派标签，由原版触发器的多 predicate 分支扫描当前物品栏。
 - 八学派：火焰、冰霜、闪电、神圣、末影、鲜血、唤魔、自然。
-- 物品表、JSON 结构、Curios 判定与验收：
+- 物品表、JSON 结构、判定与验收：
   [0.4.2 八学派收藏成就](achievements/0.4.2_eight_school_collections.md)。
 
 ## 0.4.1 高位法印 / 唤魔者魔典
@@ -184,7 +419,7 @@
 - 初版造型：八角形黑石牌 + 厚旧金边 + 金色异文字符 +
   中央大祖母绿 + 右侧小绿宝石 + 顶部紫色多面宝石/环扣 + 金色冠齿；
 - 设计参考：[Gemini 高位法印概念图](evocation_staff/reference_high_seal_art.jpg)；
-- 正式美术 brief：[art-prompts.md](art-prompts.md) 第 9 节；
+- 正式美术 brief：[high_seal.md](art_prompts/high_seal.md)；
 - 暂无成就/进度；皇冠线为远期内容，不在 0.4.1 范围。
 
 ![高位法印图标](preview/high_seal_icon.png)
@@ -281,7 +516,7 @@
 - `EnderScepterClientExtensions` 继承 `ClientStaffItemExtensions`，保留法杖手臂姿态并缓存 BEWLR；
   body 通过 `ModelEvent.RegisterAdditional` 注册；
 - 设计说明与代码驱动原理：[code_driven_staff_models.md](irons_staff_models/code_driven_staff_models.md) 5.2 节；
-  模型已验收，可正式使用；美术 brief 存档见 [art-prompts.md](art-prompts.md) 第 6 节。
+  模型已验收，可正式使用；美术 brief 存档见 [ender_scepter.md](art_prompts/ender_scepter.md)。
 
 ![末影权杖物品栏预览](preview/ender_scepter_icon.png)
 ![末影权杖 3D 预览](preview/ender_scepter_model.png)
@@ -391,7 +626,8 @@
   无名魔典：`nameless_grimoire_icon.png`、`nameless_grimoire_model.png`、
   `nameless_grimoire_texture.png`、`nameless_grimoire_gui_slot.png`；
 - 生成器：`tools/generate_evocation_staff_assets.py`、`tools/generate_nameless_grimoire_assets.py`；
-- 正式美术 brief：[art-prompts.md](art-prompts.md) 第 8 节（8.9–8.11）。
+- 正式美术 brief：[无名魔典](art_prompts/nameless_grimoire.md)、[魔典法杖](art_prompts/grimoire_staff.md)；
+  共用设定见 [evocation_shared.md](art_prompts/evocation_shared.md)。
 
 ![魔典法杖 3D 预览](preview/evocation_staff_model.png)
 ![魔典法杖第一人称预览](preview/evocation_staff_firstperson.png)
@@ -409,7 +645,7 @@
 > 艺术设计参考（Gemini）：[无名魔典](evocation_staff/reference_nameless_grimoire_art.jpg)、
 > [魔典法杖](evocation_staff/reference_arcane_grimoire_staff_art.jpg)。
 > 法杖参考图里的书是打开的，**杖头就是打开的书**；无名魔典物品本身是合上的书。
-> 两者共用封面/金饰/宝石/书签的设计语言；正式魔典法杖已按 art-prompts 8.11 的混合 BEWLR 提示词制作。
+> 两者共用封面/金饰/宝石/书签的设计语言；正式魔典法杖已按 [grimoire_staff.md](art_prompts/grimoire_staff.md) 的混合 BEWLR 提示词制作。
 
 ## 0.3.2 花环 / 落樱模型验收
 
@@ -603,4 +839,3 @@
 
   「近战法师」不要求击杀或敌对目标；「物理超度」按护甲/吸收减免前伤害判定，
   完全格挡、法术、弹射物和宠物击杀都不算。判定逻辑在 `HolyCrossAdvancementHandler`。
-

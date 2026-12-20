@@ -39,6 +39,10 @@
 .PARAMETER SkipChecks
     Skip the forbidden-path and 50 MB checks.
 
+.PARAMETER Force
+    If origin/main has diverged, push with --force-with-lease (destructive:
+    it replaces the remote branch with the local branch).
+
 .PARAMETER DryRun
     Print what would happen and exit without changing anything.
 #>
@@ -50,6 +54,7 @@ param(
     [switch]$CreateRepo,
     [switch]$Public,
     [switch]$SkipChecks,
+    [switch]$Force,
     [switch]$DryRun
 )
 
@@ -140,6 +145,7 @@ if (-not $SkipChecks) {
             $p -match '^\.gradle/' -or
             $p -match '^libs/.+\.jar$' -or
             $p -match '^docs/ai_chan_ref/' -or
+            $p -match '^docs/pure_white_witch_ref/' -or
             $p -match '^docs/irons_staff_models/(models|textures|preview)/' -or
             $p -match '__pycache__' -or
             $p -eq 'GITHUB_UPLOAD_GUIDE.md') {
@@ -260,8 +266,35 @@ if (-not $originExists) {
 
 # --------------------------------------------------------------------- push
 
+if ($originExists) {
+    Write-Step "Checking origin/main"
+    git fetch --quiet origin main 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[warn] Could not fetch origin/main. If the push is rejected, run: git merge origin/main" -ForegroundColor Yellow
+    }
+    else {
+        git rev-parse --verify origin/main 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            git merge-base --is-ancestor origin/main HEAD 2>$null
+            if ($LASTEXITCODE -ne 0) {
+                $behind = (git rev-list --count HEAD..origin/main).Trim()
+                $ahead = (git rev-list --count origin/main..HEAD).Trim()
+                if (-not $Force) {
+                    Fail "origin/main has $behind newer commit(s); local has $ahead commit(s) not on origin.`nRun: git merge origin/main`nResolve conflicts, then run this script again. Use -Force only if you intend to replace the remote branch."
+                }
+                Write-Host "[warn] origin/main diverged; pushing with --force-with-lease (-Force)." -ForegroundColor Yellow
+            }
+        }
+    }
+}
+
 Write-Step "Pushing to origin/main"
-git push -u origin main
+if ($Force) {
+    git push --force-with-lease -u origin main
+}
+else {
+    git push -u origin main
+}
 if ($LASTEXITCODE -ne 0) {
     Fail "git push failed. Check the repository URL and your GitHub credentials. If the repository does not exist yet, re-run with -CreateRepo."
 }

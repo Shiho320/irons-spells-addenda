@@ -18,7 +18,7 @@
    - `perspectives.head` 现在指向 `template_spell_book_model_open`，将替换为新模型。
 3. 当前 64×64 皮肤：`textures/item/nameless_grimoire_model.png`。
 4. 无名魔典美术设计：`docs/evocation_staff/reference_nameless_grimoire_art.jpg`
-   与 `docs/art-prompts.md` 第 8 节。
+   与 [nameless_grimoire.md](../art_prompts/nameless_grimoire.md)、[evocation_shared.md](../art_prompts/evocation_shared.md)。
 5. 成功案例格式：
    - `docs/evocation_staff/gpt_nameless_grimoire_model_prompt.md`（合上书本模型）；
    - `docs/evocation_staff/gpt_evocation_staff_model_prompt.md`（打开书 + BEWLR）。

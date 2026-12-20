@@ -4,17 +4,26 @@ import com.ironpatch.ironsspells.IronsSpellsAddenda;
 import com.ironpatch.ironsspells.item.CopperTome;
 import com.ironpatch.ironsspells.item.DeepseekStaff;
 import com.ironpatch.ironsspells.item.EnderScepter;
+import com.ironpatch.ironsspells.item.EvokerCrownItem;
 import com.ironpatch.ironsspells.item.EvocationStaff;
+import com.ironpatch.ironsspells.item.FallenAngelCrownItem;
 import com.ironpatch.ironsspells.item.GeminiStaff;
+import com.ironpatch.ironsspells.item.GleamingGoldCrownItem;
 import com.ironpatch.ironsspells.item.GptStaff;
 import com.ironpatch.ironsspells.item.HolyCrossStaff;
 import com.ironpatch.ironsspells.item.HighSealItem;
+import com.ironpatch.ironsspells.item.HolyGoldCrownItem;
 import com.ironpatch.ironsspells.item.NamelessGrimoire;
 import com.ironpatch.ironsspells.item.SakuraWreathStaff;
+import com.ironpatch.ironsspells.item.SchoolCrownItem;
+import com.ironpatch.ironsspells.item.ThunderCrownItem;
 import com.ironpatch.ironsspells.item.ThunderSpellBook;
+import com.ironpatch.ironsspells.item.VoidEchoItem;
+import com.ironpatch.ironsspells.item.WatcherCrownItem;
 import com.ironpatch.ironsspells.item.WeaveStaffBlankItem;
 import com.ironpatch.ironsspells.item.WreathItem;
 import com.ironpatch.ironsspells.item.WreathStaff;
+import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -162,6 +171,122 @@ public final class ModItems {
                     .stacksTo(64)
                     .rarity(Rarity.RARE)
                     .fireResistant());
+
+    /**
+     * Void Echo: an amethyst shard that fell into the void and floated back as
+     * a weightless echo.  A future Watcher Crown material; not equipment.
+     */
+    public static final DeferredItem<Item> VOID_ECHO = ITEMS.registerItem(
+            "void_echo",
+            VoidEchoItem::new,
+            new Item.Properties()
+                    .stacksTo(64)
+                    .rarity(Rarity.RARE)
+                    .fireResistant());
+
+    /**
+     * The Gleaming Gold Crown: the Tarnished Crown with its negative effect
+     * removed, worn as a Curios head item with one spell slot.  It is the
+     * planned base for the eight school crowns.
+     */
+    public static final DeferredItem<GleamingGoldCrownItem> GLEAMING_GOLD_CROWN =
+            ITEMS.registerItem(
+                    "gleaming_gold_crown",
+                    GleamingGoldCrownItem::new,
+                    new Item.Properties()
+                            .stacksTo(1)
+                            .rarity(Rarity.RARE));
+
+    /** Ember Crown: +10% fire spell power and immunity to fire damage. */
+    public static final DeferredItem<SchoolCrownItem> EMBER_CROWN = ITEMS.registerItem(
+            "ember_crown",
+            properties -> new SchoolCrownItem(
+                    AttributeRegistry.FIRE_SPELL_POWER,
+                    SchoolCrownItem.Ward.FIRE,
+                    "tooltip.irons_spells_addenda.ember_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Frost Crown: +10% ice spell power and immunity to freezing damage. */
+    public static final DeferredItem<SchoolCrownItem> FROST_CROWN = ITEMS.registerItem(
+            "frost_crown",
+            properties -> new SchoolCrownItem(
+                    AttributeRegistry.ICE_SPELL_POWER,
+                    SchoolCrownItem.Ward.FROST,
+                    "tooltip.irons_spells_addenda.frost_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Sylvan Crown: +10% nature spell power and immunity to poison damage. */
+    public static final DeferredItem<SchoolCrownItem> SYLVAN_CROWN = ITEMS.registerItem(
+            "sylvan_crown",
+            properties -> new SchoolCrownItem(
+                    AttributeRegistry.NATURE_SPELL_POWER,
+                    SchoolCrownItem.Ward.POISON,
+                    "tooltip.irons_spells_addenda.sylvan_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Thunder Crown: +10% lightning spell power; thunderstorms add speed and all-damage bonuses. */
+    public static final DeferredItem<ThunderCrownItem> THUNDER_CROWN = ITEMS.registerItem(
+            "thunder_crown",
+            properties -> new ThunderCrownItem(
+                    AttributeRegistry.LIGHTNING_SPELL_POWER,
+                    "tooltip.irons_spells_addenda.thunder_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Holy Gold Crown: +10% holy spell power and villager reputation while worn. */
+    public static final DeferredItem<HolyGoldCrownItem> HOLY_GOLD_CROWN = ITEMS.registerItem(
+            "holy_gold_crown",
+            properties -> new HolyGoldCrownItem(
+                    AttributeRegistry.HOLY_SPELL_POWER,
+                    "tooltip.irons_spells_addenda.holy_gold_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Evoker Crown: +10% evocation spell power and +1 Fortune / Looting while worn. */
+    public static final DeferredItem<EvokerCrownItem> EVOKER_CROWN = ITEMS.registerItem(
+            "evoker_crown",
+            properties -> new EvokerCrownItem(
+                    AttributeRegistry.EVOCATION_SPELL_POWER,
+                    "tooltip.irons_spells_addenda.evoker_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Watcher Crown: +10% ender spell power; rescues the wearer from the void and denies Levitation. */
+    public static final DeferredItem<WatcherCrownItem> WATCHER_CROWN = ITEMS.registerItem(
+            "watcher_crown",
+            properties -> new WatcherCrownItem(
+                    AttributeRegistry.ENDER_SPELL_POWER,
+                    "tooltip.irons_spells_addenda.watcher_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
+
+    /** Fallen Angel Crown: +10% blood spell power and 15% lifesteal; no recipe yet. */
+    public static final DeferredItem<FallenAngelCrownItem> FALLEN_ANGEL_CROWN = ITEMS.registerItem(
+            "fallen_angel_crown",
+            properties -> new FallenAngelCrownItem(
+                    AttributeRegistry.BLOOD_SPELL_POWER,
+                    "tooltip.irons_spells_addenda.fallen_angel_crown.effect",
+                    properties),
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE));
 
     /** Cosmetic wreath: wearable in the helmet slot or Curios' head slot. */
     public static final DeferredItem<WreathItem> WREATH = ITEMS.registerItem(

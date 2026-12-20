@@ -12,8 +12,8 @@
   powershell -ExecutionPolicy Bypass -File .\setup-libs.ps1 -ModsDir 'D:\你的整合包\mods'
   ```
 
-  这一步会把 Iron's Spells、Iron's Lib、Curios、GeckoLib、PlayerAnimator 的 jar 复制到 `libs/`。
-  这些 jar 不入库，也不随发行包分发。
+  这一步会把 Iron's Spells、Iron's Lib、Curios、GeckoLib、PlayerAnimator 与 JEI 的 jar 复制到 `libs/`。
+  JEI 是可选运行时依赖，只用于信息页兼容，但编译需要其 API；这些 jar 都不入库，也不随发行包分发。
 - 只有修改资源生成器或校验器时才需要 Python 3.10+：
 
   ```powershell
@@ -38,7 +38,8 @@
 - 大段资源改动请先开 Issue 讨论；
 - 不要提交 `build/`、`run/`、`.work/`、`libs/*.jar`；
 - 不要提交从 Iron's Spells 提取的模型、贴图或代码；
-- 不要提交 `docs/ai_chan_ref/`（本地设定图，已在 `.gitignore` 中）。
+- 不要提交 `docs/ai_chan_ref/`（本地设定图，已在 `.gitignore` 中）；
+- 不要提交 `docs/pure_white_witch_ref/`（纯白终局系列未公开内容，防止剧透，已在 `.gitignore` 中）。
 
 ## 代码约定
 
@@ -52,7 +53,7 @@
 
 请附：
 
-- 模组版本（例如 `irons_spells_addenda-1.21.1-1.0.0.jar`）；
+- 模组版本（例如 `irons_spells_addenda-1.21.1-1.1.0.jar`）；
 - Iron's Spells、Iron's Lib、Curios、GeckoLib、PlayerAnimator 的版本；
 - NeoForge / Minecraft 版本；
 - `latest.log` 或 `crash-report`；

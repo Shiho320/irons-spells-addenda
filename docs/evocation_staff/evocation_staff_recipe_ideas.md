@@ -6,7 +6,7 @@
 > 新主推名称：魔典法杖 / Grimoire Staff。
 > 目标：配方或设计必须和**灾厄村民**和/或**唤魔学派**的整体特征对上；获取难度控制在中期——不碰头颅、不碰后期物品。
 > 数据来源：Iron's Spells `1.21.1-3.16.3` 的物品、配方、掉落表、结构与 Minecraft 1.21.1 原版；整合包若改过数值，以实际为准。
-> 相关文档：[末影权杖配方记录](../ender_scepter/ender_scepter_recipe_ideas.md)、[美术 brief](../art-prompts.md)、
+> 相关文档：[末影权杖配方记录](../ender_scepter/ender_scepter_recipe_ideas.md)、[美术提示词索引](../art_prompts/README.md)、
 > [原版法杖模型参考](../irons_staff_models/README.md)、[验证记录](../validation.md)。
 
 > 下面 7 个方案是备选，不是要求全部实现；通常只选 1 个主配方（+ 可选 prestige 变体）。
@@ -776,7 +776,7 @@ public static final StaffTier TIER = new StaffTier(
 - 如果以后想做「獠牙开合/残翼浮动」，再升级成 BEWLR；参考现有 `EnderScepterRenderer` 的混合方案。
 - 调色板建议：深橡木棕、金色、绿宝石绿、骨白、灾厄墨绿/黑。
 - 造型要点：杖头是「獠牙冠 + 绿宝石」，杖身挂书页/墨水瓶；和花环（藤蔓）、神圣十字（十字）、末影（眼）区分开。
-- 正式美术 brief 可以另开一节（放在 `art-prompts.md` 里，编号顺延）；在模型定稿前不要写死生成器。
+- 正式美术 brief 已拆分为独立文档（见 [美术提示词索引](../art_prompts/README.md)）；在模型定稿前不要写死生成器。
 
 ### 6.7 平衡检查清单
 

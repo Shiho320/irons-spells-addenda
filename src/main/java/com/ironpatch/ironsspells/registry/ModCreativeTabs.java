@@ -38,8 +38,18 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.HOLY_GOLD_INGOT.get());
                         output.accept(ModItems.GOLDEN_CROSS.get());
                         output.accept(ModItems.HIGH_SEAL.get());
+                        output.accept(ModItems.VOID_ECHO.get());
                         output.accept(ModItems.NAMELESS_GRIMOIRE.get());
                         output.accept(ModItems.WEAVE_STAFF_BLANK.get());
+                        output.accept(ModItems.GLEAMING_GOLD_CROWN.get());
+                        output.accept(ModItems.EMBER_CROWN.get());
+                        output.accept(ModItems.FROST_CROWN.get());
+                        output.accept(ModItems.SYLVAN_CROWN.get());
+                        output.accept(ModItems.THUNDER_CROWN.get());
+                        output.accept(ModItems.HOLY_GOLD_CROWN.get());
+                        output.accept(ModItems.EVOKER_CROWN.get());
+                        output.accept(ModItems.WATCHER_CROWN.get());
+                        output.accept(ModItems.FALLEN_ANGEL_CROWN.get());
                         output.accept(ModItems.WREATH.get());
                         output.accept(ModItems.MAGIC_WREATH.get());
                         output.accept(ModItems.DEEPSEEK_STAFF.get());
@@ -80,6 +90,7 @@ public final class ModCreativeTabs {
             event.accept(new ItemStack(ModItems.HOLY_GOLD_INGOT.get()));
             event.accept(new ItemStack(ModItems.GOLDEN_CROSS.get()));
             event.accept(new ItemStack(ModItems.HIGH_SEAL.get()));
+            event.accept(new ItemStack(ModItems.VOID_ECHO.get()));
             event.accept(new ItemStack(ModItems.NAMELESS_GRIMOIRE.get()));
             event.accept(new ItemStack(ModItems.WEAVE_STAFF_BLANK.get()));
         }

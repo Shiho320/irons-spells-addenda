@@ -16,80 +16,31 @@
     "hidden": false
   },
   "criteria": {
-    "fire_staff": {
+    "all_school_staves": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "tag": "irons_spells_addenda:school_staves/fire"
-          }
-        ]
-      }
-    },
-    "ice_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/ice"
-          }
-        ]
-      }
-    },
-    "lightning_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/lightning"
-          }
-        ]
-      }
-    },
-    "holy_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/holy"
-          }
-        ]
-      }
-    },
-    "ender_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/ender"
-          }
-        ]
-      }
-    },
-    "blood_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/blood"
-          }
-        ]
-      }
-    },
-    "evocation_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/evocation"
-          }
-        ]
-      }
-    },
-    "nature_staff": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
+          },
           {
             "tag": "irons_spells_addenda:school_staves/nature"
           }
@@ -99,28 +50,7 @@
   },
   "requirements": [
     [
-      "fire_staff"
-    ],
-    [
-      "ice_staff"
-    ],
-    [
-      "lightning_staff"
-    ],
-    [
-      "holy_staff"
-    ],
-    [
-      "ender_staff"
-    ],
-    [
-      "blood_staff"
-    ],
-    [
-      "evocation_staff"
-    ],
-    [
-      "nature_staff"
+      "all_school_staves"
     ]
   ]
 }

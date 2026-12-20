@@ -23,6 +23,7 @@ $wanted = @{
     'curios'                    = 'curios-neoforge-*.jar'
     'geckolib'                  = 'geckolib-neoforge-*.jar'
     'playeranimator'            = 'player-animation-lib-*.jar'
+    'jei'                       = 'jei-1.21.1-neoforge-*.jar'
 }
 
 foreach ($name in $wanted.Keys) {

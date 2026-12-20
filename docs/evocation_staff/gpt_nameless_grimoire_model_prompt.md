@@ -1,7 +1,7 @@
 # 给 GPT 的无名魔典模型制作提示词
 
 你是一名熟悉 Minecraft Java 1.21.1、Iron's Spells、NeoForge 客户端渲染和像素美术的
-模组模型/代码工程师。请在工作区 `D:\Desktop\AI干活！\铁魔法：补遗` 里直接实现一版
+模组模型/代码工程师。请在当前项目根目录里直接实现一版
 **无名魔典（Nameless Grimoire）** 的书本模型、16×16 物品栏图标和 64×64 书本皮肤，
 完成后报告改动文件、验证结果和预览路径。
 
@@ -12,8 +12,8 @@
 2. 成功案例与提示词格式：[../ender_scepter/gpt_ender_scepter_model_prompt.md](../ender_scepter/gpt_ender_scepter_model_prompt.md)
    （直接实现、技术约束、验收标准、报告格式）。
 3. Iron's 原版法术书风格：
-   - [../art-prompts.md](../art-prompts.md) 第 0 节（两本书的硬性约束）、第 3 节（书本模型）、
-     第 7 节（落地流程）；
+   - [两本书共用的硬性约束](../art_prompts/books_shared.md)、[铜壳书卷的书本模型说明](../art_prompts/copper_shell_tome.md)、
+     [通用落地流程](../art_prompts/workflow.md)；
    - **本模组 `assets/irons_spells_addenda/models/item/copper_tome.json`**：这是 Iron's 书本风格
      的标准写法（`neoforge:separate_transforms` + `template_spell_book_model` + GUI 16×16 图标），
      请优先照这个结构实现；

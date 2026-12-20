@@ -9,6 +9,7 @@
 | `curios-neoforge-9.5.1+1.21.1.jar` | Curios API（法术书装备栏） |
 | `geckolib-neoforge-1.21.1-4.9.3.jar` | GeckoLib（Iron's Spells 的必需前置） |
 | `player-animation-lib-forge-2.0.4+1.21.1.jar` | PlayerAnimator（Iron's Spells 的必需前置） |
+| `jei-1.21.1-neoforge-19.25.1.328.jar` | JEI（仅用于可选的 JEI 信息页兼容层；运行时不安装 JEI 则不会显示该页面） |
 
 这些文件受各自作者版权保护，请勿随源码/构建产物再次分发。
 

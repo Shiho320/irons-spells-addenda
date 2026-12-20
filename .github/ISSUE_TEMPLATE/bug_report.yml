@@ -1,0 +1,82 @@
+name: Bug report / 问题反馈
+description: 报告崩溃、报错或其他异常行为 / Report a crash, error or other unexpected behavior.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先确认：
+
+        - 使用的是**最新版本**，并且问题可以稳定复现；
+        - 已安装 Iron's Spells 'n Spellbooks 及其前置（Iron's Lib、GeckoLib、PlayerAnimator、Curios）；
+        - 日志请先上传到 [mclo.gs](https://mclo.gs/)，在下方粘贴生成的链接，**不要**直接粘贴整段日志。
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: 模组版本 / Mod version
+      description: 出问题的 JAR 文件名或版本号。
+      placeholder: 1.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: irons-spells-version
+    attributes:
+      label: Iron's Spells 版本 / Iron's Spells version
+      description: 整合包 mods 目录中 Iron's Spells 的 JAR 版本。
+      placeholder: 3.16.3
+    validations:
+      required: true
+
+  - type: input
+    id: neoforge-version
+    attributes:
+      label: NeoForge 版本 / NeoForge version
+      description: 启动器或日志中显示的 NeoForge 版本。
+      placeholder: "21.1.266"
+    validations:
+      required: true
+
+  - type: input
+    id: log-link
+    attributes:
+      label: latest.log / 崩溃报告链接
+      description: 把 latest.log 或 crash-report 上传到 https://mclo.gs/，粘贴生成的链接。
+      placeholder: https://mclo.gs/xxxxxxxx
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述 / What happened
+      description: 实际发生了什么？你预期发生什么？
+      placeholder: 描述崩溃、报错、物品异常或渲染问题……
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 尽量给出可以稳定复现的最小步骤。
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认 / Checklist
+      options:
+        - label: 我已确认使用的是最新版本，并尝试过复现
+          required: true
+        - label: 我已把 latest.log / 崩溃报告上传到 mclo.gs 并填写了链接
+          required: true
+        - label: 我已安装 Iron's Spells 及其前置（Iron's Lib、GeckoLib、PlayerAnimator、Curios）
+          required: true

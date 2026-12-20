@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
+    "irons_spells_addenda:gleaming_gold_crown",
+    "irons_spells_addenda:ember_crown",
+    "irons_spells_addenda:frost_crown",
+    "irons_spells_addenda:sylvan_crown",
+    "irons_spells_addenda:thunder_crown",
+    "irons_spells_addenda:holy_gold_crown",
+    "irons_spells_addenda:evoker_crown",
+    "irons_spells_addenda:watcher_crown",
+    "irons_spells_addenda:fallen_angel_crown",
     "irons_spells_addenda:wreath",
     "irons_spells_addenda:magic_wreath"
   ]

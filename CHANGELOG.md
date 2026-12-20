@@ -3,15 +3,114 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 早期版本的日期没有记录，只保留版本号；构建数据来自当时的发布包。
 
-## [Unreleased]
+## [1.1.0] - 2026-12-20
+
+### Added
+
+- 黯淡皇冠锻造线已实装九顶 Curios `head` 头饰，均无护甲、不占头盔栏，共享
+  +150 最大法力值、+25% 法力值恢复与 1 个法术槽位：
+  - 闪耀金冠 `gleaming_gold_crown`：去除黯淡皇冠 -15% 攻击伤害的通用金冠；
+  - 余烬之冠 `ember_crown`（炽焰）：+10% 炽焰法术强度，免疫火焰伤害并熄灭火焰；
+  - 寒霜之冠 `frost_crown`（冰霜）：+10% 冰霜法术强度，免疫冰冻伤害；
+  - 精灵花冠 `sylvan_crown`（自然）：+10% 自然法术强度，免疫中毒伤害；
+  - 苍雷之冠 `thunder_crown`（雷霆）：+10% 雷霆法术强度；雷雨天移动速度 +10%、
+    造成的全部伤害 +10%；
+  - 神圣金冠 `holy_gold_crown`（神圣）：+10% 神圣法术强度；佩戴时村民声望 +75；
+  - 唤魔者之冠 `evoker_crown`（唤魔）：+10% 唤魔法术强度；佩戴时额外 +1 级时运与抢夺；
+  - 守望者之冠 `watcher_crown`（末影）：+10% 末影法术强度；佩戴时免疫漂浮，
+    坠入虚空时传送回最后安全地面并进入 60 秒物品冷却，皇冠本身不消耗；
+  - 堕天使之冠 `fallen_angel_crown`（猩红）：+10% 猩红法术强度；造成伤害的 15% 回复生命值。
+- 八条锻造台配方：奥术源质 + 黯淡皇冠 + 金锭 → 闪耀金冠；炽焰/冰霜/自然/雷霆/神圣/唤魔/末影符文 +
+  闪耀金冠 + 灰烬源质/永冻碎片/魔法花环/充能核心/神圣金锭/高位法印/虚空回响 → 对应学派皇冠。
+  堕天使之冠当前**不加配方**，只能从创造物品栏或命令获得。
+- 三顶学派皇冠的免疫实现对齐铁魔法本体戒指：余烬之冠同焰护之戒，在
+  `LivingIncomingDamageEvent` 中取消 `#minecraft:is_fire` 并熄灭火焰；寒霜之冠同冰护之戒，
+  在 `curioTick` 中清零冻结值并允许细雪行走；精灵花冠同毒护之戒，在 `curioTick` 中移除中毒效果。
+  三条免疫不再使用自建 damage type 标签，提示文案与本体戒指一致。
+- 苍雷之冠的雷雨效果：`ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中给佩戴者的全部伤害 +10%；
+  `ThunderCrownItem` 在 `curioTick` 中通过临时移动速度修饰符提供 +10% 移动速度，天气条件直接为 `thunder`；
+- 神圣金冠声望：新增可同步玩家属性 `irons_spells_addenda:villager_reputation`；
+  佩戴时通过 Curios 获得 +75，并由 `VillagerReputationMixin` 在 `Villager#updateSpecialPrices`
+  中加入交易声望；
+- 唤魔者之冠：通过 Curios 的 `getFortuneLevel` / `getLootingLevel` 钩子提供 +1 时运与 +1 抢夺。
+- 守望者之冠的效果：`WatcherCrownHandler` 在 `PlayerTickEvent.Post` 中跟踪最后安全地面
+  （玩家持久化数据，按维度记录）；低于世界最低建筑高度时传送并清除下落距离，记录无效时
+  在 32 格内寻找可站立地表。`MobEffectEvent.Applicable` 拒绝新的漂浮效果，
+  `WatcherCrownItem.curioTick` 移除已存在的漂浮效果；救回时播放 `CHORUS_FRUIT_TELEPORT`
+  并在起点/落点生成 `REVERSE_PORTAL`，有中英文救回消息；创造/旁观模式不触发。
+  与闪耀金冠、虚空回响、末影符文在锻造台合成：`ender_rune` + `gleaming_gold_crown` + `void_echo` → `watcher_crown`。
+- 堕天使之冠的效果：`FallenAngelCrownHandler` 在 `LivingDamageEvent.Post` 中读取最终实际伤害，
+  当来源实体是佩戴者且目标不是本人时调用 `heal(damage * 0.15F)`；近战、投射物与可追溯到佩戴者的
+  法术伤害都覆盖，治疗受最大生命值限制。配色取自 Iron's 的猩红精华（`irons_spellbooks:blood_vial`）
+  的暗红色阶：`#321E21` / `#420000` / `#5B0716` / `#802D4E` / `#8C2538` / `#B74C60`，
+  并以提亮得到的 `#D494A0` / `#DFAEB7` 做中心宝石与闪光高光。
+- `irons_spells_addenda.mixins.json`、`VillagerReputationMixin` 与 `ModAttributes` 已加入并注册，
+  对应 Artifacts 村民草帽/紫颂图腾等效果参考的设计记录。
+- 九顶皇冠初版美术：16×16 物品栏图标、沿用黯淡皇冠头盔 UV 布局的 96×96 头饰贴图、
+  共用两层开口冠带模型与 `CrownCurioRenderer` 佩戴渲染。八顶学派皇冠按各自材质来源配色，
+  除神圣金冠外不再保留原版金阶主体；守望者之冠取末影符文与 E 版虚空回响的深靛紫/紫晶/薄荷青，
+  堕天使之冠取猩红精华的暗红色阶。
+- `tools/generate_gleaming_gold_crown_assets.py` 已扩展为皇冠家族生成器，
+  同时生成九顶皇冠的图标、贴图、物品模型与离线佩戴预览。
+- 新增材料**虚空回响 / Void Echo**（`irons_spells_addenda:void_echo`）：`RARE`、堆叠 64、防火，
+  不是 Curios / 装备；主创造页与 Iron's materials 页可见，用来锻造守望者之冠。
+  - 将紫水晶碎片（`minecraft:amethyst_shard`）丢入虚空，物品越过世界底部并继续下落约 10 格后，
+    转化为等量虚空回响；参考 Create 6.0.10 的 Chromatic Compound → Shadow Steel，
+    以 `(fallDistance + 3) / 50` 格/tick 的初速度无重力向上漂浮，延长物品寿命并回到掉落高度附近。
+  - 转化时播放 `AMETHYST_BLOCK_RESONATE`、产生 `END_ROD` / `REVERSE_PORTAL` 粒子；
+    转化后的掉落物保留稀疏的 `END_ROD` / `REVERSE_PORTAL` 上浮尾迹。
+  - 16×16 图标为候选 E：中空紫晶回声环围着透明虚空核心，核心中悬着薄荷青/青绿色回声；
+    `item/generated` 模型与 `docs/preview/void_echo_icon.png` 预览由
+    `tools/generate_void_echo_assets.py` 生成。完整设计想法与中英文正式美术提示词见
+    [docs/art_prompts/void_echo.md](docs/art_prompts/void_echo.md)。
+- 新增可选 **JEI 信息页兼容**：`AddendaJeiPlugin` 通过 `IRecipeRegistration.addItemStackInfo`
+  为虚空回响注册「用途」信息页（与 Iron's 原版龙鳞、灰烬源质等 guide 信息同一做法），
+  中英文文案写明紫水晶碎片落入虚空约 10 格后的转化获取方式。
+  未安装 JEI 时不加载该插件；编译期需要 JEI jar（已加入 `setup-libs.ps1` 与 `libs/README.md`）。
+- `docs/art_prompts/` 新增皇冠系列文档：以黯淡皇冠为基底的闪耀金冠正式美术提示词
+  （16×16 图标、96×96 头饰贴图、模型/渲染规格与落地流程），以及八顶学派皇冠的独立材质配色文档；
+  守望者之冠与堕天使之冠的提示词也已补齐。
 
 ### Changed
 
+- 「魔法图书馆」与「万法皆通」两条八学派收藏挑战改为要求**物品栏内同时集齐**
+  八件对应物品后才获得：每条成就只保留一个 `minecraft:inventory_changed` criterion，
+  并在 `conditions.items` 中同时列出八个学派标签。不再按「曾经拥有」逐件累计；
+  法术书也不能再通过 Curios `spellbook` 槽的装备判定获得。
+  中英文成就描述同步注明「物品栏内同时集齐」。
+- 九顶皇冠的佩戴音效统一改为钻石盔甲的装备音效（`SoundEvents.ARMOR_EQUIP_DIAMOND`）：
+  `GleamingGoldCrownItem` 同时覆写 `getEquipSound` 与 Curios 实际调用的 `onEquipFromUse`，
+  后者播放前者返回的 `SoundInfo`（修复仅覆写 `getEquipSound` 时仍播放默认通用音效的问题）。
+- 将 Holy Cross、Ender Scepter、evocation_staff、wreath_staff、deepseek_staff、gpt_staff、
+  gemini_staff 的 `display.ground` 对齐到 Iron's 3.16.5 的法杖地面预设：
+  `rotation: [0, 0, -45]`、`translation: [1, 6.25, 0]`、`scale: [0.5, 0.5, 0.5]`；
+  Sakura Staff 通过父模型继承同一 ground 值。此前 Holy Cross 与 Ender Scepter 因仍保留
+  旧 ground 而各有一项校验失败，现已全部通过。
+- 将 `docs/art-prompts.md` 按物品拆分为 `docs/art_prompts/` 目录下的独立文档：每件物品一个文件，
+  两本书的共用约束、唤魔学派共用设定、皇冠系列共用基底规范与通用落地流程单独成文；
+  `docs/art-prompts.md` 保留为入口页，仓库内的美术 brief 链接已改到新文档。
+- 版本号定为 `1.1.0`；README、内容明细、路线图、设计说明和验证文档同步到 1.1.0 的范围。
 - 仓库公开整理：新增 `LICENSE`（代码 MIT）与 `LICENSE-ASSETS`（美术 All Rights Reserved）。
 - README 拆分：版本记录移入本文件，物品/配方明细移入 [docs/content.md](docs/content.md)，
   计划移入 [docs/roadmap.md](docs/roadmap.md)，设计取舍移入 [docs/design-notes.md](docs/design-notes.md)。
 - 从 Iron's Spells 提取的模型/贴图、AI 娘设定图不再随仓库分发；文档中的相关链接已清理。
 - 修复文档中的失效链接与本机绝对路径。
+
+### Fixed
+
+- 闪耀金冠头饰在 Curios 渲染时漏做模型像素到方块单位的 `/16` 换算，
+  导致头饰放大 16 倍并悬在玩家头顶上方；`CrownCurioRenderer` 现在按
+  `ModelPart` 的规则缩放，校验器也增加了对应检查。
+
+### Build
+
+- JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265（目标 21.1.266）。
+- 2026-12-20 构建 `irons_spells_addenda-1.21.1-1.1.0.jar`：
+  258,090 字节 / 270 条目 / 72 个 class。
+- SHA-256：`ed5a243effd09e9ff915e7aa43edf14e9fc94282a4b413175428842ec6039ea6`。
+- 开发服务端启动成功，`Loaded 1547 recipes`；`tools/smoke_test_server.py` 86 项全部通过，
+  包含九顶皇冠的显示名、法术槽与 Curios `head` 标签；未安装 JEI 时启动正常，
+  安装 JEI 19.25.1.328 后启动与冒烟测试通过。
 
 ## [1.0.0] - 2026-12-06
 

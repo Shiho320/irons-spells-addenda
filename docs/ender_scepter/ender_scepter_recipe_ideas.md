@@ -4,7 +4,7 @@
 > 物品 ID：`irons_spells_addenda:ender_scepter`；正式名称：末影权杖 / Ender Scepter；成就：终末加冕者 / The End-Crowned。
 > 实现方式沿用现有 `WreathStaff` / `HolyCrossStaff` 的 `StaffTier` + `ExtendedSwordItem` 流程。
 > 数据来源：Iron's Spells `1.21.1-3.16.3` 的掉落表/配方与 Minecraft 1.21.1 原版配方；整合包若改过数值，以实际为准。
-> 正式美术 brief 见 [art-prompts.md](../art-prompts.md) 第 6 节；代码驱动实现见
+> 正式美术 brief 见 [ender_scepter.md](../art_prompts/ender_scepter.md)；代码驱动实现见
 > [irons_staff_models/code_driven_staff_models.md](../irons_staff_models/code_driven_staff_models.md) 5.2 节。
 
 > 下面 7 个方案是备选，不是要求全部实现；通常只选 1 个主配方（+ 可选 prestige 变体）。

@@ -1,9 +1,15 @@
 package com.ironpatch.ironsspells;
 
+import com.ironpatch.ironsspells.event.CrownImmunityHandler;
+import com.ironpatch.ironsspells.event.FallenAngelCrownHandler;
 import com.ironpatch.ironsspells.event.HolyCrossAdvancementHandler;
 import com.ironpatch.ironsspells.event.HolyCrossLevelHandler;
 import com.ironpatch.ironsspells.event.NamelessGrimoireLecternHandler;
+import com.ironpatch.ironsspells.event.ThunderCrownHandler;
 import com.ironpatch.ironsspells.event.TomeAwakeningHandler;
+import com.ironpatch.ironsspells.event.VoidEchoConversionHandler;
+import com.ironpatch.ironsspells.event.WatcherCrownHandler;
+import com.ironpatch.ironsspells.registry.ModAttributes;
 import com.ironpatch.ironsspells.registry.ModCreativeTabs;
 import com.ironpatch.ironsspells.registry.ModItems;
 import com.ironpatch.ironsspells.registry.ModTriggers;
@@ -35,12 +41,19 @@ public final class IronsSpellsAddenda {
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModTriggers.register(modEventBus);
+        ModAttributes.register(modEventBus);
         modEventBus.addListener(ModCreativeTabs::addToIronsTabs);
 
         NeoForge.EVENT_BUS.addListener(TomeAwakeningHandler::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(NamelessGrimoireLecternHandler::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(HolyCrossLevelHandler::onModifySpellLevel);
         NeoForge.EVENT_BUS.addListener(HolyCrossAdvancementHandler::onLivingDamagePost);
+        NeoForge.EVENT_BUS.addListener(CrownImmunityHandler::onLivingIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(ThunderCrownHandler::onLivingDamagePre);
+        NeoForge.EVENT_BUS.addListener(VoidEchoConversionHandler::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(WatcherCrownHandler::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(WatcherCrownHandler::onMobEffectApplicable);
+        NeoForge.EVENT_BUS.addListener(FallenAngelCrownHandler::onLivingDamagePost);
         LOGGER.info("Iron's Spells: Addenda loaded");
     }
 

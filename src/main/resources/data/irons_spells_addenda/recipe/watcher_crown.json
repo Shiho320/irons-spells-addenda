@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:ender_rune"
+  },
+  "base": {
+    "item": "irons_spells_addenda:gleaming_gold_crown"
+  },
+  "addition": {
+    "item": "irons_spells_addenda:void_echo"
+  },
+  "result": {
+    "id": "irons_spells_addenda:watcher_crown",
+    "count": 1
+  }
+}

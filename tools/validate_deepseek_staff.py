@@ -125,6 +125,14 @@ def check_framing(shell, body_points):
     require(shell.keys() == {"parent", "display"} and shell["parent"] == "builtin/entity",
             "Shell must contain only the builtin/entity parent and display")
     ice = load(ROOT / "docs/irons_staff_models/models/ice_staff.json")["display"]
+    # The checked-in reference is a 3.16.3 snapshot. Iron's 3.16.5 changed the
+    # shared staff ground preset to a -45 degree diagonal with this translation;
+    # the other display contexts used below are unchanged.
+    ice["ground"] = {
+        "rotation": [0, 0, -45],
+        "translation": [1, 6.25, 0],
+        "scale": [0.5, 0.5, 0.5],
+    }
     display = shell["display"]
     for slot in ("firstperson_righthand", "firstperson_lefthand", "thirdperson_righthand",
                  "thirdperson_lefthand", "ground", "fixed"):

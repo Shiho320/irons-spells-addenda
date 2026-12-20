@@ -92,6 +92,14 @@ def check_body(body, atlas):
 def check_display(shell, body, boxes, vertices, textures):
     display = shell["display"]
     ice = read_json(ROOT / "docs/irons_staff_models/models/ice_staff.json")["display"]
+    # The checked-in reference is a 3.16.3 snapshot. Iron's 3.16.5 changed the
+    # shared staff ground preset to a -45 degree diagonal with this translation;
+    # the other display contexts used below are unchanged.
+    ice["ground"] = {
+        "rotation": [0, 0, -45],
+        "translation": [1, 6.25, 0],
+        "scale": [0.5, 0.5, 0.5],
+    }
     check(set(shell) == {"parent", "display"} and shell["parent"] == "builtin/entity", "Invalid shell")
     check(display.keys() == ice.keys() and all(display[k] == ice[k] for k in ice if k != "gui"),
           "Hand, ground and fixed transforms must match the ice staff")

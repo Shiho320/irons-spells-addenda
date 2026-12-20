@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:evocation_rune"
+  },
+  "base": {
+    "item": "irons_spells_addenda:gleaming_gold_crown"
+  },
+  "addition": {
+    "item": "irons_spells_addenda:high_seal"
+  },
+  "result": {
+    "id": "irons_spells_addenda:evoker_crown",
+    "count": 1
+  }
+}

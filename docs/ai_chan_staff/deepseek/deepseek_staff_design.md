@@ -13,7 +13,7 @@
 > GPT 与 Gemini 的法杖由它们自己决定，本文不代拟、不预设分工。
 > **不占八学派主线，不影响 0.4.2 的「魔法图书馆」「万法皆通」成就**，必须能生存合成。
 >
-> 相关文档：[美术 brief](../../art-prompts.md)、
+> 相关文档：[美术提示词索引](../../art_prompts/README.md)、
 > [代码驱动法杖原理](../../irons_staff_models/code_driven_staff_models.md)、
 > [原版法杖模型参考](../../irons_staff_models/README.md)、
 > [验证与验收](../../validation.md)。
@@ -746,7 +746,7 @@ C 的两段式只记录思路，不展开：先做一个「鲸歌铃」（鹦鹉
 | 贴图 | `textures/item/deepseek_staff.png`（64×64）；v2 另加 `deepseek_staff_gem.png`（16×16） |
 | 客户端（v2） | `client/DeepseekStaffRenderer.java`、`client/DeepseekStaffClientExtensions.java` |
 | 生成器 | `tools/generate_deepseek_staff_assets.py`（图标/图集/预览） |
-| 美术 brief | `docs/art-prompts.md` 第 10 节（待补） |
+| 美术 brief | [魔网杖胚](../../art_prompts/weave_staff_blank.md)（共享基底；Deepseek 专用提示词待补） |
 
 验证顺序：
 
@@ -776,7 +776,7 @@ C 的两段式只记录思路，不展开：先做一个「鲸歌铃」（鹦鹉
 
 **实现参考**
 
-- [美术 brief](../../art-prompts.md) 第 6 节（末影权杖）与第 8 节（魔典法杖）
+- [末影权杖美术 brief](../../art_prompts/ender_scepter.md) 与 [魔典法杖美术 brief](../../art_prompts/grimoire_staff.md)
 - [代码驱动法杖原理](../../irons_staff_models/code_driven_staff_models.md)
 - [原版 Iron's 法杖模型参考](../../irons_staff_models/README.md)
 - [末影权杖配方/设计记录](../../ender_scepter/ender_scepter_recipe_ideas.md)

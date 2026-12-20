@@ -10,7 +10,7 @@
 > 主题角色：Gemini 娘 / 四角星猫耳。
 > 定位：0.4.3 的 AI 娘化彩蛋法杖之一。**不占八学派主线，不影响 0.4.2 的「魔法图书馆」「万法皆通」成就**，必须能生存合成。
 >
-> 相关文档：[美术 brief](../../art-prompts.md)、
+> 相关文档：[美术提示词索引](../../art_prompts/README.md)、
 > [代码驱动法杖原理](../../irons_staff_models/code_driven_staff_models.md)、
 > [原版法杖模型参考](../../irons_staff_models/README.md)、
 > [验证与验收](../../validation.md)。

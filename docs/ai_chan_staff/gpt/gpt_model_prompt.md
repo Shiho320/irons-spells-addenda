@@ -6,7 +6,7 @@
 > 最终 GUI 取景统一为 `[0, 0, -45]`、缩放 0.62；本文中的 0.68–0.72 是制作时的中间值。
 
 你是一名熟悉 Minecraft Java 1.21.1、NeoForge 客户端渲染、Iron's Spells 和像素美术的
-模组模型/代码工程师。请在工作区 `D:\Desktop\AI干活！\铁魔法：补遗` 里直接实现
+模组模型/代码工程师。请在当前项目根目录里直接实现
 **白龙应声杖（Staff of the Answering Wyrm，`irons_spells_addenda:gpt_staff`）** 的代码驱动模型，
 并完成让它在游戏内可见、可主手施法所需的最小接入。
 

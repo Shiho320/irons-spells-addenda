@@ -118,6 +118,14 @@ def check_gui(shell, body, vertices, moving, textures):
     require(set(shell) == {"parent", "display"} and shell["parent"] == "builtin/entity", "Invalid shell")
     display = shell["display"]
     ice = json.loads((ROOT / "docs/irons_staff_models/models/ice_staff.json").read_text(encoding="utf-8"))["display"]
+    # The checked-in reference is a 3.16.3 snapshot. Iron's 3.16.5 changed the
+    # shared staff ground preset to a -45 degree diagonal with this translation;
+    # the other display contexts used below are unchanged.
+    ice["ground"] = {
+        "rotation": [0, 0, -45],
+        "translation": [1, 6.25, 0],
+        "scale": [0.5, 0.5, 0.5],
+    }
     require(display.keys() == ice.keys() and all(display[s] == ice[s] for s in ice if s != "gui"),
             "Hand, ground and fixed transforms differ from ice_staff")
     gui = display["gui"]

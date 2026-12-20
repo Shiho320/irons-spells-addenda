@@ -7,6 +7,11 @@
 >
 > **仓库不含这些素材**：`models/`、`textures/`、`preview/` 已加入 `.gitignore`；克隆后运行
 > `python tools/extract_irons_staff_models.py`，从 `libs/` 里的 Iron's jar 在本地生成。
+>
+> **3.16.5 取景变化**：本目录的参考模型仍是 3.16.3 快照；Iron's 3.16.5 把原版法杖的
+> `display.ground` 改为绕 Z 轴 `-45°` 的斜放预设，并按模型微调 translation（`ice_staff`
+> 为 `[1, 6.25, 0]`）。本模组的法杖已统一采用 `ice_staff` 的 3.16.5 ground 值，其它
+> display 上下文仍与本目录快照一致。
 
 这个目录用于后续给末影权杖换正式模型、调整比例/UV，或对照原版法杖的 `display` 取景。
 `tools/extract_irons_staff_models.py` 可以从原 jar 重新生成整个目录与预览图。

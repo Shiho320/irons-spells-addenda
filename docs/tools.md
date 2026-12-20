@@ -25,12 +25,14 @@
 | `generate_gpt_staff_assets.py` | 白龙应声杖外壳、body、图集与预览 |
 | `generate_gemini_staff_assets.py` | 双星猫耳杖外壳、body、图集与预览 |
 | `generate_weave_staff_blank_assets.py` | 魔网杖胚 16×16 图标与预览 |
+| `generate_gleaming_gold_crown_assets.py` | 闪耀金冠 + 余烬/寒霜/精灵/苍雷/神圣金/唤魔者/守望者/堕天使八顶学派皇冠的 16×16 图标、96×96 头饰贴图、物品模型与佩戴预览 |
+| `generate_void_echo_assets.py` | 虚空回响 16×16 图标、`item/generated` 模型与预览 |
 
 ## 静态校验器
 
 | 脚本 | 作用 |
 | --- | --- |
-| `validate_assets.py` | JSON、模型链、模板 UV、贴图尺寸、语言键、标签、配方、进度、Curios 数据、客户端注册、JAR 内容 |
+| `validate_assets.py` | JSON、模型链、模板 UV、贴图尺寸、语言键、标签、配方、进度、Curios 数据、学派皇冠效果/属性/mixin、虚空回响转换、JEI 信息页插件与 guide 文案、客户端注册、JAR 内容 |
 | `validate_ender_scepter.py` | 末影权杖专项检查 |
 | `validate_deepseek_staff.py` | 鲸汐法杖专项检查 |
 | `validate_gpt_staff.py` | 白龙应声杖专项检查 |
@@ -48,9 +50,21 @@
 | `preview_staff_gui_slots.py`、`preview_staff_hand_slots.py` | 法杖 GUI / 手持槽位对照 |
 | `extract_irons_staff_models.py` | 从 `libs/` 的 Iron's jar 提取原版法杖模型、贴图与参考预览（素材不入库） |
 
+九顶 1.1.0 皇冠的佩戴预览由 `generate_gleaming_gold_crown_assets.py` 直接生成：
+它把同一套 9×9 贴图块套在简单的方块头上，用 `holy_cross_render.render_model`
+输出正反两个三分之四视角，便于不启动客户端时检查冠带高度与尖角对齐。
+八顶学派皇冠复用同样的图块形状，但整套配色改为各自的材质色：余烬/寒霜/精灵/
+苍雷/唤魔者/守望者/堕天使不保留闪耀金冠的金色主体；神圣金冠的白金色来自神圣金锭材料。
+守望者之冠取末影符文与虚空回响 E 版的深靛紫、紫晶与薄荷青。
+堕天使之冠取 `irons_spellbooks:blood_vial`（猩红精华瓶）的暗红色阶，当前没有配方。
+
+虚空回响的 16×16 图标也已采用候选 E（中空紫晶回声环）并由专用生成器绘制；目前是平面 `item/generated` 图标，
+设计想法与正式美术 brief 见 `docs/art_prompts/void_echo.md`。
+
 ## 开发服务器冒烟测试
 
-`smoke_test_server.py` 通过 RCON 检查物品注册、Curios 标签与显示名。需要先启动
+`smoke_test_server.py` 通过 RCON 检查物品注册、Curios 标签与显示名（包括九顶 1.1.0 皇冠），
+并在强制加载的区块里让紫水晶碎片落入虚空，检查其转化为虚空回响的数量、无重力与上升。需要先启动
 `runServer`、在 `run/server.properties` 打开 RCON，然后：
 
 ```powershell

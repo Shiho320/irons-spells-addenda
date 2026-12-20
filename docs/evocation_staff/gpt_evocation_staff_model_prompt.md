@@ -1,7 +1,7 @@
 # 给 GPT 的魔典法杖模型制作提示词（混合 BEWLR）
 
 你是一名熟悉 Minecraft Java 1.21.1、Iron's Spells、NeoForge 客户端渲染和像素美术的
-模组模型/代码工程师。请在工作区 `D:\Desktop\AI干活！\铁魔法：补遗` 里直接实现一版
+模组模型/代码工程师。请在当前项目根目录里直接实现一版
 **魔典法杖（Grimoire Staff）** 的混合 BEWLR 模型：
 `builtin/entity` 外壳 + baked static body + 代码驱动的打开书页/符文/链条。
 完成后报告改动文件、验证结果和预览路径。
@@ -35,8 +35,8 @@
    - 可参考的 BEWLR：`client/EnderScepterRenderer.java`、`client/EnderScepterEyeModel.java`、
      `client/EnderScepterClientExtensions.java`；
    - 校验：`tools/validate_assets.py`。
-6. 美术 brief：[../art-prompts.md](../art-prompts.md) 第 8 节。
-   注意：第 8 节里的粗略版/旧提示词把杖头写成合上的书；**以本提示词为准：杖头是打开的书，
+6. 美术 brief：[grimoire_staff.md](../art_prompts/grimoire_staff.md) 与 [evocation_shared.md](../art_prompts/evocation_shared.md)。
+   注意：旧版粗略提示词曾把杖头写成合上的书；**以本提示词为准：杖头是打开的书，
    并且要改成混合 BEWLR。**
 
 ## 1. 目标
