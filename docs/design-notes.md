@@ -71,8 +71,9 @@
   三顶都只检查 Curios `head` 槽位，不再使用自建 damage type 标签。
   冰/毒两顶不直接取消冰霜或毒云法术伤害，这与对应戒指的效果一致。
 - **苍雷、神圣、唤魔、守望者、堕天使的实现**：
-  - 苍雷之冠的雷雨移动速度由 `ThunderCrownItem.curioTick` 添加临时修饰符，
-    全部伤害 +10% 由 `ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中完成，天气条件为 `level.isThundering()`；
+  - 苍雷之冠的移动速度由 `ThunderCrownItem.curioTick` 维持临时修饰符：常态 +20%，
+    `level.isThundering()` 时切换为 +40%（天气变化时移除旧修饰符并按新数值重加）；
+    全部伤害由 `ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中按同一天气条件从 +20% 提升到 +40%；
   - 神圣金冠通过 `ModAttributes` 注册可同步玩家属性 `villager_reputation`，佩戴时 +75；
     `VillagerReputationMixin` 在 `Villager.updateSpecialPrices` 中加入该属性值；
   - 唤魔者之冠通过 Curios 的 `getFortuneLevel` / `getLootingLevel` 钩子各返回 +1，
@@ -126,7 +127,7 @@
 - **初版图标（E 版）**：16×16 中空紫晶回声环，紫水晶环壳围出透明虚空核心，
   核心中悬着薄荷青/青绿色回声；共 10 种不透明色。配色和构图见
   [void_echo.md](art_prompts/void_echo.md)；来源为
-  [候选 E](void_echo_candidates/void_echo_e.png)，
+  [候选 E](art/void_echo_candidates/void_echo_e.png)，
   由 `tools/generate_void_echo_assets.py` 生成。
 
 ## 1.1.0 皇冠：守望者之冠
@@ -154,8 +155,9 @@
 - **吸血 15%**：`FallenAngelCrownHandler` 监听 `LivingDamageEvent.Post`，读取最终实际伤害，
   在伤害来源是佩戴者且目标不是佩戴者本人时回复 `finalDamage * 0.15F`；
   不额外增加攻击力，不是吸血附魔，治疗不会超过最大生命值。
-- **暂无配方**：用户要求先不加配方；只能从创造物品栏或命令获得，留待堕天十字（猩红法杖）
-  与猩红线材料确定后再补。没有进度/成就。
+- **配方（1.1.1 补齐）**：猩红符文 + 闪耀金冠 + 绯红金属锭，在锻造台合成。
+  绯红金属锭的配方相对位置与神圣金锭相同：四角奥术源质、四边铁锭、中心猩红精华瓶；
+  它同时也是后续堕天十字（猩红法杖）的材料。
 - **初版美术**：沿用皇冠系 16×16 图标、96×96 头饰 UV 与两层冠带模型；颜色取
   `irons_spellbooks:blood_vial`（猩红精华瓶）的暗红色阶：`#321E21` / `#420000` /
   `#5B0716` / `#802D4E` / `#8C2538` / `#B74C60`，两个浅玫瑰色 `#D494A0` / `#DFAEB7`
@@ -163,6 +165,45 @@
   [头饰贴图](preview/fallen_angel_crown_head_texture.png)、
   [佩戴预览](preview/fallen_angel_crown_worn.png)，提示词见
   [fallen_angel_crown.md](art_prompts/fallen_angel_crown.md)。
+
+## 1.1.1 成就树：铁魔法：补遗
+
+- **独立标签页**：根节点 `addenda_root` 没有 `parent`，使用原版书架贴图作背景，
+  图标为书与笔；玩家进入世界后由 `minecraft:tick` 触发默认解锁，不依赖任何物品。
+- **层级与条件**：根节点下分两支——黯淡皇冠 → 闪耀金冠 → 余烬之冠，以及虚空回响。
+  十二个成就都只有一条 criterion：根节点是 `minecraft:tick`，十一个物品成就是
+  `minecraft:inventory_changed`（`conditions.items`）；父节点决定树上的位置，不另写解锁逻辑。
+- **文案与诗句**：折戟沉沙铁未销、自将磨洗认前朝取自杜牧《赤壁》；
+  英文名保留「折戟 / 磨洗 / 前朝」的意象（Broken Halberd, Iron Unrusted /
+  Washed and Polished, a Relic of a Bygone Age），不自创与原诗无关的梗。
+- **皇冠线延伸**：余烬长燃接在自将磨洗认前朝之后，获取余烬之冠（`ember_crown`）解锁；
+  描述「用灰烬源质锻造闪耀金冠。」按原文保留，英文为 Forge a Gleaming Gold Crown with Cinder Essence.
+- **其余七顶学派皇冠**：寒霜之冠、精灵花冠、苍雷之冠、神圣金冠、唤魔者之冠、守望者之冠、
+  堕天使之冠的成就父节点均为「自将磨洗认前朝」，获取对应皇冠解锁；名称暂用物品名，
+  中英文描述统一为占位文案「（暂时还没有想好）」/ Coming soon...，之后可逐条替换为正式文案。
+- **展示**：十二条进度都 `hidden: false`、`show_toast: true`、`announce_to_chat: true`；
+  自将磨洗认前朝、余烬长燃与七顶学派皇冠的成就用 `goal` 框，其余为 `task`。
+
+## 1.1.1 绯红金属锭
+
+- **定位**：`UNCOMMON`、堆叠 64 的纯合成材料，普通 `Item`；主创造页与 Iron's materials 页可见。
+- **配方**：沿用神圣金锭 `["AGA", "GPG", "AGA"]` 的相对位置，把金锭换为铁锭、神圣珍珠换为
+  猩红精华瓶（`irons_spellbooks:blood_vial`）：四角奥术源质、四边铁锭、中心猩红精华瓶。
+- **用途**：与猩红符文、闪耀金冠在锻造台合成堕天使之冠；也是后续堕天十字的材料。
+- **初版图标（候选 B）**：沿用神圣金锭的斜置锭形，暗绯红金属主体上嵌着由奥术洋红
+  `#C44FA3` 与少量暗紫 `#6B3A73` 像素组成的奥术反应带，用色阶和浅玫瑰亮面表现金属反光；
+  生成器为 `tools/generate_crimson_metal_ingot_assets.py`，与候选 B 原图逐像素一致，
+  提示词与调色板见 [crimson_metal_ingot.md](art_prompts/crimson_metal_ingot.md)。
+
+## 1.1.1 神圣金锭图标
+
+- **采用候选 A「Faceted Holy Light」**：1.1.1 将神圣金锭的实装图标换为候选 A；沿用配方参考图里
+  的斜置 3/4 锭形与倒角，顶部/短端保持浅圣金与象牙金，长倒角从紫水晶、淡紫、长春花蓝
+  过渡到右端的奥术蓝，共 96 种不透明色和透明背景。贴图与
+  `docs/art/holy_gold_ingot_candidates/holy_gold_ingot_candidate_a.png` 逐像素一致。
+- **只换图标**：神圣金锭的名称、配方与用途不变，黄金十字架图标不变；
+  `tools/generate_material_assets.py` 导入候选生成器的 `make_faceted_holy_light()` 复现贴图，
+  设计 brief 与提示词见 [holy_gold_ingot.md](art_prompts/holy_gold_ingot.md)。
 
 ## 已知限制
 
@@ -177,12 +218,14 @@
 - 神圣十字、花环、书本文本等资源检查为静态/软件渲染检查，最终观感以游戏内为准。
 - 1.1.0 九顶皇冠是初版：图标、头饰贴图与两层冠带模型只做了离线预览、
   静态校验和开发服务端物品检查，客户端佩戴观感尚未目视验收；锻造配方也还没在
-  游戏内用真实玩家合成过。三顶学派皇冠的免疫实现以及苍雷的雷雨增伤/移速、神圣金冠的
+  游戏内用真实玩家合成过。三顶学派皇冠的免疫实现以及苍雷的常态/雷雨增伤与移速、神圣金冠的
   村民声望、唤魔者之冠的时运/抢夺钩子只做了编译、静态校验和服务端加载检查，
   尚未在游戏内用真实玩家验证。守望者之冠的虚空保护、60 秒冷却、安全点回传与
   漂浮免疫也仅通过编译、静态校验和服务端加载检查，尚未用真实玩家实际坠入虚空验证；
-  堕天使之冠的 15% 吸血只通过编译、静态校验和服务端加载检查，尚未用真实玩家实际攻击验证，
-  其锻造配方也按设计暂缺。
+  堕天使之冠的 15% 吸血只通过编译、静态校验和服务端加载检查，尚未用真实玩家实际攻击验证。
+- **1.1.1 尚未实机验收**：十二枚新成就的默认解锁、父节点显示与 toast 只做了静态校验；
+  绯红金属锭和堕天使之冠的配方尚未由真实玩家在合成台 / 锻造台实际合成；
+  绯红金属锭图标只做过离线预览，客户端观感以游戏内为准。
 - **虚空回响**：初版图标已改为候选 E；开发服务端在末地做过真实掉落测试：紫水晶碎片从
   y=200 跌入虚空后转为虚空回响，count=2 保留，约 17.5 秒后已上浮回 y≈199。
   客户端粒子/音效听感与真实玩家手动抛掷尚未验收；如今已作为守望者之冠的锻造材料。

@@ -2,7 +2,7 @@
 """Generate the Void Echo's 16x16 item sprite and preview.
 
 The chosen initial icon is candidate E supplied in
-``docs/void_echo_candidates/void_echo_e.png`` (2026-12-19): a hollow
+``docs/art/void_echo_candidates/void_echo_e.png`` (2026-12-19): a hollow
 amethyst ring around a dark void core, with a mint-teal echo suspended inside.
 The icon is ordinary ``item/generated`` art; the floating behaviour lives in
 code.

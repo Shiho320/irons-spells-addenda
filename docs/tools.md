@@ -11,7 +11,9 @@
 | --- | --- |
 | `generate_assets.py` | 铜壳书卷 / 雷霆卷册的图标、书本皮肤与预览 |
 | `generate_holy_cross_assets.py` | 神圣十字贴图、3D 模型与预览 |
-| `generate_material_assets.py` | 神圣金锭 / 黄金十字架图标 |
+| `generate_material_assets.py` | 神圣金锭（候选 A）/ 黄金十字架图标与预览 |
+| `generate_holy_gold_ingot_candidates.py` | 神圣金锭候选 A / B 的 16×16 像素图与 256×256 预览（候选 A 已实装） |
+| `generate_crimson_metal_ingot_assets.py` | 绯红金属锭 16×16 图标、`item/generated` 模型与预览 |
 | `generate_high_seal_assets.py` | 高位法印 16×16 图标与预览 |
 | `generate_wreath_assets.py` | 花环 / 魔法花环图标与头部贴图 |
 | `generate_wreath_staff_gpt_model.py` | 花环手杖烘焙杖身 |
@@ -32,7 +34,7 @@
 
 | 脚本 | 作用 |
 | --- | --- |
-| `validate_assets.py` | JSON、模型链、模板 UV、贴图尺寸、语言键、标签、配方、进度、Curios 数据、学派皇冠效果/属性/mixin、虚空回响转换、JEI 信息页插件与 guide 文案、客户端注册、JAR 内容 |
+| `validate_assets.py` | JSON、模型链、模板 UV、贴图尺寸、语言键、标签、配方、进度（含 1.1.1 成就树）、Curios 数据、学派皇冠效果/属性/mixin、虚空回响转换、绯红金属锭与堕天使之冠配方、JEI 信息页插件与 guide 文案、客户端注册、JAR 内容 |
 | `validate_ender_scepter.py` | 末影权杖专项检查 |
 | `validate_deepseek_staff.py` | 鲸汐法杖专项检查 |
 | `validate_gpt_staff.py` | 白龙应声杖专项检查 |
@@ -56,14 +58,19 @@
 八顶学派皇冠复用同样的图块形状，但整套配色改为各自的材质色：余烬/寒霜/精灵/
 苍雷/唤魔者/守望者/堕天使不保留闪耀金冠的金色主体；神圣金冠的白金色来自神圣金锭材料。
 守望者之冠取末影符文与虚空回响 E 版的深靛紫、紫晶与薄荷青。
-堕天使之冠取 `irons_spellbooks:blood_vial`（猩红精华瓶）的暗红色阶，当前没有配方。
+堕天使之冠取 `irons_spellbooks:blood_vial`（猩红精华瓶）的暗红色阶；
+1.1.1 起用绯红金属锭在锻造台合成。
+
+绯红金属锭的 16×16 图标沿用神圣金锭的锭形，采用候选 B 的暗绯红金属加奥术洋红反应带配色，由
+`generate_crimson_metal_ingot_assets.py` 生成；设计 brief 与提示词见
+`docs/art_prompts/crimson_metal_ingot.md`。
 
 虚空回响的 16×16 图标也已采用候选 E（中空紫晶回声环）并由专用生成器绘制；目前是平面 `item/generated` 图标，
 设计想法与正式美术 brief 见 `docs/art_prompts/void_echo.md`。
 
 ## 开发服务器冒烟测试
 
-`smoke_test_server.py` 通过 RCON 检查物品注册、Curios 标签与显示名（包括九顶 1.1.0 皇冠），
+`smoke_test_server.py` 通过 RCON 检查物品注册、Curios 标签与显示名（包括九顶 1.1.0 皇冠与 1.1.1 绯红金属锭），
 并在强制加载的区块里让紫水晶碎片落入虚空，检查其转化为虚空回响的数量、无重力与上升。需要先启动
 `runServer`、在 `run/server.properties` 打开 RCON，然后：
 

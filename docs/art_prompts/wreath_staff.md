@@ -5,12 +5,12 @@
 > **0.3.1 更新：** 运行时的花环手杖已切换为**代码驱动模型实验版**
 > （`builtin/entity` + BEWLR，烘焙杖身 + 晶体 `ModelPart`，静态），
 > 几何与贴图由 `tools/generate_wreath_staff_gpt_model.py` 生成，
-> 验收与配色见 [`staff_acceptance/README.md`](../staff_acceptance/README.md)。
+> 验收与配色见 [`staff_acceptance/README.md`](../art/staff_acceptance/README.md)。
 > 本文件保留的是 0.3.0 Blockbench 版的美术 brief 与历史流程；
 > 其中的 `.bbmodel`、转换脚本输出路径都已改为存档目录，不会再覆盖运行时资源。
 
-设计基准图：[reference_wreath_staff_concept.jpg](../wreath_staff/reference_wreath_staff_concept.jpg)（用户提供）。
-实际模型以 Blockbench 工程 **[wreath_staff/wreath_staff_java/wreath_staff.bbmodel](../wreath_staff/wreath_staff_java/README.md)** 为准，
+设计基准图：[reference_wreath_staff_concept.jpg](../art/wreath_staff/reference_wreath_staff_concept.jpg)（用户提供）。
+实际模型以 Blockbench 工程 **[wreath_staff/wreath_staff_java/wreath_staff.bbmodel](../art/wreath_staff/wreath_staff_java/README.md)** 为准，
 运行时模型与 128×128 图集都由它转换而来。
 
 ## 设计概念
@@ -42,13 +42,13 @@ python tools\preview_wreath_staff_bbmodel.py
 
 第一个脚本会：
 
-1. 读取 `docs/wreath_staff/wreath_staff_java/wreath_staff.bbmodel`（含内嵌 base64 图集）；
+1. 读取 `docs/art/wreath_staff/wreath_staff_java/wreath_staff.bbmodel`（含内嵌 base64 图集）；
 2. 把每个立方体转成原版模型元素：`from` / `to` 原样保留，旋转取单轴 + 原点，
    面 UV 除以 `128/16`，六面全保留（物品模型不需要 `cullface`），贴图统一指向 `#0`；
 3. 从工程里解出图集，写到
    `assets/irons_spells_addenda/textures/item/wreath_staff.png`；
 4. 模型写到 `assets/irons_spells_addenda/models/item/wreath_staff.json`，
-   `display` 沿用 Blockbench 导出的 `docs/wreath_staff/wreath_staff_java/assets/.../wreath_staff_botanical.json`。
+   `display` 沿用 Blockbench 导出的 `docs/art/wreath_staff/wreath_staff_java/assets/.../wreath_staff_botanical.json`。
 
 第二个脚本用 `tools/holy_cross_render.py` 渲染 GUI 图标、3/4 视角、第三人称与第一人称预览到
 `docs/preview/wreath_staff_*.png`。

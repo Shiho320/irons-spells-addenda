@@ -151,6 +151,18 @@ public final class ModItems {
                     .stacksTo(64)
                     .rarity(Rarity.UNCOMMON));
 
+    /**
+     * Crafting material: an iron ingot tempered with arcane essence and Crimson
+     * Essence.  Used to forge the Fallen Angel Crown, and planned for the Fallen
+     * Angel Cross as well.
+     */
+    public static final DeferredItem<Item> CRIMSON_METAL_INGOT = ITEMS.registerItem(
+            "crimson_metal_ingot",
+            Item::new,
+            new Item.Properties()
+                    .stacksTo(64)
+                    .rarity(Rarity.UNCOMMON));
+
     /** Crafting material: the golden cross head that crowns the Holy Cross. */
     public static final DeferredItem<Item> GOLDEN_CROSS = ITEMS.registerItem(
             "golden_cross",
@@ -277,7 +289,7 @@ public final class ModItems {
                     .stacksTo(1)
                     .rarity(Rarity.RARE));
 
-    /** Fallen Angel Crown: +10% blood spell power and 15% lifesteal; no recipe yet. */
+    /** Fallen Angel Crown: +10% blood spell power and 15% lifesteal. */
     public static final DeferredItem<FallenAngelCrownItem> FALLEN_ANGEL_CROWN = ITEMS.registerItem(
             "fallen_angel_crown",
             properties -> new FallenAngelCrownItem(

@@ -14,18 +14,20 @@ import top.theillusivec4.curios.api.SlotContext;
 
 /**
  * The Thunder Crown: a school crown whose +10% lightning spell power comes from
- * {@link SchoolCrownItem}, and whose weather effect is active only while the
- * world weather is thunder.
+ * {@link SchoolCrownItem}, and whose signature effect scales with the weather.
  *
- * <p>During thunderstorms the wearer gets +10% movement speed through a
- * transient Curios-tick attribute modifier. The separate +10% all-damage bonus
- * is applied to the wearer's outgoing damage by
- * {@code ThunderCrownHandler}. The speed modifier is removed as soon as the
- * weather changes or the crown leaves the head slot, and also on unequip.</p>
+ * <p>While worn, the crown grants +20% movement speed and +20% all damage;
+ * during thunderstorms both bonuses rise to +40%. The movement-speed half uses
+ * a transient Curios-tick attribute modifier that is refreshed when the weather
+ * changes and removed when the crown leaves the head slot or is unequipped.
+ * The all-damage half is applied to the wearer's outgoing damage by
+ * {@code ThunderCrownHandler}.</p>
  */
 public class ThunderCrownItem extends SchoolCrownItem {
-    public static final double MOVEMENT_SPEED_BONUS = 0.10D;
-    public static final double ALL_DAMAGE_BONUS = 0.10D;
+    public static final double MOVEMENT_SPEED_BONUS = 0.20D;
+    public static final double THUNDER_MOVEMENT_SPEED_BONUS = 0.40D;
+    public static final double ALL_DAMAGE_BONUS = 0.20D;
+    public static final double THUNDER_ALL_DAMAGE_BONUS = 0.40D;
 
     private static final ResourceLocation MOVEMENT_SPEED_MODIFIER_ID =
             IronsSpellsAddenda.id("thunder_crown_movement_speed");
@@ -41,9 +43,7 @@ public class ThunderCrownItem extends SchoolCrownItem {
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         super.curioTick(slotContext, stack);
         LivingEntity entity = slotContext.entity();
-        boolean active = HEAD_SLOT.equals(slotContext.identifier())
-                && entity.level().isThundering();
-        updateMovementSpeed(entity, active);
+        updateMovementSpeed(entity, HEAD_SLOT.equals(slotContext.identifier()));
     }
 
     @Override
@@ -51,21 +51,30 @@ public class ThunderCrownItem extends SchoolCrownItem {
         updateMovementSpeed(slotContext.entity(), false);
     }
 
-    private static void updateMovementSpeed(LivingEntity entity, boolean active) {
+    private static void updateMovementSpeed(LivingEntity entity, boolean worn) {
         AttributeInstance speed = entity.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed == null) {
             return;
         }
-        if (active) {
-            if (speed.getModifier(MOVEMENT_SPEED_MODIFIER_ID) == null) {
-                speed.addTransientModifier(
-                        new AttributeModifier(
-                                MOVEMENT_SPEED_MODIFIER_ID,
-                                MOVEMENT_SPEED_BONUS,
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        AttributeModifier current = speed.getModifier(MOVEMENT_SPEED_MODIFIER_ID);
+        if (!worn) {
+            if (current != null) {
+                speed.removeModifier(MOVEMENT_SPEED_MODIFIER_ID);
             }
-        } else if (speed.getModifier(MOVEMENT_SPEED_MODIFIER_ID) != null) {
-            speed.removeModifier(MOVEMENT_SPEED_MODIFIER_ID);
+            return;
+        }
+        double bonus = entity.level().isThundering()
+                ? THUNDER_MOVEMENT_SPEED_BONUS
+                : MOVEMENT_SPEED_BONUS;
+        if (current == null || current.amount() != bonus) {
+            if (current != null) {
+                speed.removeModifier(MOVEMENT_SPEED_MODIFIER_ID);
+            }
+            speed.addTransientModifier(
+                    new AttributeModifier(
+                            MOVEMENT_SPEED_MODIFIER_ID,
+                            bonus,
+                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         }
     }
 }

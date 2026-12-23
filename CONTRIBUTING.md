@@ -38,8 +38,8 @@
 - 大段资源改动请先开 Issue 讨论；
 - 不要提交 `build/`、`run/`、`.work/`、`libs/*.jar`；
 - 不要提交从 Iron's Spells 提取的模型、贴图或代码；
-- 不要提交 `docs/ai_chan_ref/`（本地设定图，已在 `.gitignore` 中）；
-- 不要提交 `docs/pure_white_witch_ref/`（纯白终局系列未公开内容，防止剧透，已在 `.gitignore` 中）。
+- 不要提交 `docs/art/ai_chan_ref/`（本地设定图，已在 `.gitignore` 中）；
+- 不要提交 `docs/art/pure_white_witch_ref/`（纯白终局系列未公开内容，防止剧透，已在 `.gitignore` 中）。
 
 ## 代码约定
 
@@ -53,7 +53,7 @@
 
 请附：
 
-- 模组版本（例如 `irons_spells_addenda-1.21.1-1.1.0.jar`）；
+- 模组版本（例如 `irons_spells_addenda-1.21.1-1.1.1.jar`）；
 - Iron's Spells、Iron's Lib、Curios、GeckoLib、PlayerAnimator 的版本；
 - NeoForge / Minecraft 版本；
 - `latest.log` 或 `crash-report`；
@@ -75,7 +75,7 @@
 ```
 
 脚本默认使用 Private 仓库；加 `-Public` 可改为公开。它会拒绝 `build/`、`run/`、`.work/`、
-`libs/*.jar`、`docs/ai_chan_ref/`、从 Iron's 提取的素材和 50 MB 以上的文件。
+`libs/*.jar`、`docs/art/ai_chan_ref/`、从 Iron's 提取的素材和 50 MB 以上的文件。
 
 ## 许可证
 

@@ -16,7 +16,7 @@ from preview_wreath_staff_crystal import ASSETS, ROOT, body_faces, cjk_font_file
 
 
 DOCS = ROOT / "docs/preview"
-ARCHIVE = ROOT / "docs/sakura_staff/sakura_staff_java/assets/irons_spells_patch"
+ARCHIVE = ROOT / "docs/art/sakura_staff/sakura_staff_java/assets/irons_spells_patch"
 
 
 def read_model(root: Path, name: str) -> dict:

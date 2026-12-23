@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:blood_rune"
+  },
+  "base": {
+    "item": "irons_spells_addenda:gleaming_gold_crown"
+  },
+  "addition": {
+    "item": "irons_spells_addenda:crimson_metal_ingot"
+  },
+  "result": {
+    "id": "irons_spells_addenda:fallen_angel_crown",
+    "count": 1
+  }
+}

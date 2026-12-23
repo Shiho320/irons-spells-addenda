@@ -36,6 +36,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ENDER_SCEPTER.get());
                         output.accept(ModItems.EVOCATION_STAFF.get());
                         output.accept(ModItems.HOLY_GOLD_INGOT.get());
+                        output.accept(ModItems.CRIMSON_METAL_INGOT.get());
                         output.accept(ModItems.GOLDEN_CROSS.get());
                         output.accept(ModItems.HIGH_SEAL.get());
                         output.accept(ModItems.VOID_ECHO.get());
@@ -88,6 +89,7 @@ public final class ModCreativeTabs {
             }
         } else if (IRONS_MATERIALS_TAB.equals(tab)) {
             event.accept(new ItemStack(ModItems.HOLY_GOLD_INGOT.get()));
+            event.accept(new ItemStack(ModItems.CRIMSON_METAL_INGOT.get()));
             event.accept(new ItemStack(ModItems.GOLDEN_CROSS.get()));
             event.accept(new ItemStack(ModItems.HIGH_SEAL.get()));
             event.accept(new ItemStack(ModItems.VOID_ECHO.get()));

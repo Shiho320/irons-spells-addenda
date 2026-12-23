@@ -10,9 +10,8 @@ import net.minecraft.world.item.Item;
  * headwear effects come from {@link SchoolCrownItem}; the 15% lifesteal on
  * outgoing damage is applied by {@code FallenAngelCrownHandler}.
  *
- * <p>The crown intentionally has no smithing recipe yet. It is available
- * through the creative tab / commands while its planned Blood Staff (Fallen
- * Cross) material line is still unfinished.</p>
+ * <p>Since 1.1.1 it is forged in a smithing table from a Blood Rune, a
+ * Gleaming Gold Crown and a Crimson Metal Ingot.</p>
  */
 public class FallenAngelCrownItem extends SchoolCrownItem {
     /** Fraction of the damage actually applied that is returned as healing. */

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the 0.4.1 High Seal item sprite.
 
-Design reference: ``docs/evocation_staff/reference_high_seal_art.jpg`` — an
+Design reference: ``docs/art/evocation_staff/reference_high_seal_art.jpg`` — an
 octagonal black-stone seal with a thick gold rim, gold illager-style runes, a
 large faceted emerald at the centre, a small green gem to the right, and a
 faceted purple crown/loop at the top, joined by gold fittings.

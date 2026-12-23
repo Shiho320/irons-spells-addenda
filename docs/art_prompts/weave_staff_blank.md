@@ -7,7 +7,7 @@
 > 定位是**材料**，不是可施法的法杖：没有学派、没有属性、没有法术槽。
 > 初版 16×16 图标已实现（`tools/generate_weave_staff_blank_assets.py`）；
 > 下面是交给画师/图像模型细化正式美术的 brief。
-> 设计讨论见 [ai_staff_intermediate_ideas.md](../ai_chan_staff/ai_staff_intermediate_ideas.md)。
+> 设计讨论见 [ai_staff_intermediate_ideas.md](../art/ai_chan_staff/ai_staff_intermediate_ideas.md)。
 
 ## 设定与用途
 

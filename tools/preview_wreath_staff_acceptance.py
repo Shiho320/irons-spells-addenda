@@ -14,7 +14,7 @@ from PIL import Image, ImageChops, ImageDraw
 import generate_wreath_staff_crystal as crystal
 import preview_wreath_staff_crystal as renderer
 
-EVIDENCE = renderer.ROOT / "docs/staff_acceptance/evidence"
+EVIDENCE = renderer.ROOT / "docs/art/staff_acceptance/evidence"
 PREVIEWS = renderer.ROOT / "docs/preview"
 WIDTH, HEIGHT = 1920, 1080
 FOCAL = 0.5 * HEIGHT / math.tan(math.radians(35))

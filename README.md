@@ -12,9 +12,12 @@
   <a href="LICENSE-ASSETS"><img alt="Assets" src="https://img.shields.io/badge/assets-All%20Rights%20Reserved-lightgrey"></a>
 </p>
 
-> **Iron's Spells 'n Spellbooks 的附属模组。** 27 件物品、12 个进度：补齐神圣、自然、末影、唤魔学派的法杖与书卷，
+> **Iron's Spells 'n Spellbooks 的附属模组。** 28 件物品、24 个进度：补齐神圣、自然、末影、唤魔学派的法杖与书卷，
 > 新增两条覆盖八大学派的收藏挑战成就，外加三把无学派的 AI 娘化彩蛋法杖；
-> 1.1.0 正式版加入闪耀金冠与八顶学派 Curios 头饰，以及虚空回响材料。
+> 1.1.0 加入闪耀金冠与八顶学派 Curios 头饰，以及虚空回响材料；
+> 1.1.1 新增「铁魔法：补遗」成就树、绯红金属锭，补上堕天使之冠的锻造配方，
+> 把苍雷之冠调整为常态 +20% / 雷雨天 +40% 的移速与全部伤害加成，
+> 并把神圣金锭图标换为候选 A「Faceted Holy Light」。
 >
 > *An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) on Minecraft 1.21.1 / NeoForge.*
 > 旧名：铁魔法：补漏 / Iron's Spells: Patch（1.0.0 起改名）。
@@ -31,14 +34,15 @@
 | --- | --- | --- |
 | 书卷 | `copper_tome` → `thunder_spell_book` | 铜壳书卷在雷雨天用充能核心觉醒成 10 法术槽的雷霆卷册 |
 | 神圣 | `holy_gold_ingot` / `golden_cross` → `holy_cross` | 神圣学派重杖，主手时神圣打击等级 +1 |
+| 绯红 | `crimson_metal_ingot` → `fallen_angel_crown` | 铁锭 + 奥术源质 + 猩红精华瓶合成绯红金属锭；配合猩红符文把闪耀金冠锻成堕天使之冠（后续也是堕天十字的材料） |
 | 自然 | `wreath` / `magic_wreath` | Curios 头饰，魔法花环给 +5% 自然法术强度 |
-| 皇冠 | `gleaming_gold_crown` · `ember_crown` · `frost_crown` · `sylvan_crown` · `thunder_crown` · `holy_gold_crown` · `evoker_crown` · `watcher_crown` · `fallen_angel_crown` | 1.1.0：九顶 Curios 头饰；八顶学派皇冠按各自材质来源配色（暗红堕天使之冠暂未加配方），带 +10% 学派法术强度与专属效果 |
+| 皇冠 | `gleaming_gold_crown` · `ember_crown` · `frost_crown` · `sylvan_crown` · `thunder_crown` · `holy_gold_crown` · `evoker_crown` · `watcher_crown` · `fallen_angel_crown` | 1.1.0：九顶 Curios 头饰；八顶学派皇冠按各自材质来源配色，带 +10% 学派法术强度与专属效果；1.1.1 补齐堕天使之冠配方 |
 | 虚空回响 | `void_echo` | 紫水晶碎片丢入虚空后转化并无重力上浮；E 版图标是中空紫晶回声环，已用于锻造守望者之冠 |
 | 自然法杖 | `wreath_staff` / `sakura_wreath_staff` | 锻造台可互转的同一把杖，两个外观 |
 | 末影 | `ender_scepter` | 用龙鳞与紫颂花重铸匠师之杖，杖头浮着末影之眼 |
 | 唤魔 | `high_seal` · `nameless_grimoire` → `evocation_staff` | 高位法印 + 无名魔典可合成唤魔者魔典；无名魔典也能做成魔典法杖 |
 | AI 彩蛋 | `weave_staff_blank` → `deepseek_staff` / `gpt_staff` / `gemini_staff` | 三把无学派彩蛋长杖，共享魔网杖胚基底 |
-| 成就 | 12 个进度 | 含「魔法图书馆」「万法皆通」两条需在物品栏内同时集齐八件对应物品的八学派收藏挑战 |
+| 成就 | 24 个进度 | 1.1.1 新增「铁魔法：补遗」成就树：根节点默认解锁，下接「折戟沉沙铁未销」→「自将磨洗认前朝」→「余烬长燃」；「自将磨洗认前朝」还下接其余七顶学派皇冠的占位成就（暂用物品名与占位描述），另有「虚空涟漪」；以及「魔法图书馆」「万法皆通」两条八学派收藏挑战 |
 
 完整配方、属性、掉落与成就条件见 **[docs/content.md](docs/content.md)**。
 
@@ -53,7 +57,7 @@
 | 其它 | Iron's Spells 自身的前置：Iron's Lib、GeckoLib、PlayerAnimator |
 | JEI（可选） | 19.25.1 或更新；提供「虚空回响」的「用途」信息页 |
 
-1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载 `irons_spells_addenda-1.21.1-1.1.0.jar`；
+1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载 `irons_spells_addenda-1.21.1-1.1.1.jar`；
 2. 放进 `mods/`；
 3. 客户端与专用服务器使用同一个 jar。
 
@@ -75,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-libs.ps1 -ModsDir 'D:\你的整
 .\gradlew.bat build
 ```
 
-产物：`build/libs/irons_spells_addenda-1.21.1-1.1.0.jar`。
+产物：`build/libs/irons_spells_addenda-1.21.1-1.1.1.jar`。
 
 - 本地依赖已缓存时可加 `--offline`；首次构建需要联网。
 - 如果 Gradle 写不了 `~/.gradle`，把 `GRADLE_USER_HOME` 指到可写目录。
@@ -87,8 +91,8 @@ JEI 是可选运行时依赖，只用于信息页兼容：不安装 JEI 时，�
 ## 校验
 
 ```powershell
-python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.0.jar
-python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.0.jar
+python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1.jar
+python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1.jar
 python -B tools/validate_deepseek_staff.py
 python -B tools/validate_gpt_staff.py
 python -B tools/validate_gemini_staff.py
@@ -103,7 +107,7 @@ python -B tools/validate_weave_staff_blank.py
 ```text
 src/main/java/com/ironpatch/ironsspells/
 ├── IronsSpellsAddenda.java   # @Mod 入口
-├── item/                     # 22 个物品类，注册 27 件物品（法杖 / 书 / 材料 / 头饰）
+├── item/                     # 22 个物品类，注册 28 件物品（法杖 / 书 / 材料 / 头饰）
 ├── registry/                 # ModItems / ModCreativeTabs / ModTriggers / ModAttributes
 ├── event/                    # 觉醒仪式、神圣打击、皇冠免疫与苍雷增伤、虚空回响转化、讲台交互、进度判定
 ├── jei/                      # 可选 JEI 信息页插件
@@ -132,31 +136,35 @@ libs/        # 编译期依赖（本地复制，不入库）
 - **资源生成**：贴图、模型与预览由 `tools/generate_*.py` 生成到 `src/main/resources/` 和 `docs/preview/`。
   手改 JSON / PNG 之前先看对应生成器。
 - **编码**：源码与资源一律 UTF-8（`build.gradle` 已显式设置 `options.encoding = 'UTF-8'`）。
-- **不要提交**：`build/`、`run/`、`.work/`、`libs/*.jar`、`docs/ai_chan_ref/`、`docs/pure_white_witch_ref/`（纯白终局系列未公开内容，防止剧透），以及从 Iron's Spells 提取的模型和贴图。
+- **不要提交**：`build/`、`run/`、`.work/`、`libs/*.jar`、`docs/art/ai_chan_ref/`、`docs/art/pure_white_witch_ref/`（纯白终局系列未公开内容，防止剧透），以及从 Iron's Spells 提取的模型和贴图。
 
 ## 文档
 
 - [内容明细：配方、属性、掉落、成就](docs/content.md)
+- [1.1.1 发布说明（中英）](docs/release_notes/1.1.1.md)
 - [更新日志](CHANGELOG.md) · [路线图](docs/roadmap.md)
-- [验证与验收记录](docs/validation.md) · [模型验收报告](docs/staff_acceptance/README.md)
+- [验证与验收记录](docs/validation.md) · [模型验收报告](docs/art/staff_acceptance/README.md)
 - [工具与校验脚本](docs/tools.md)
 - [设计说明与已知限制](docs/design-notes.md)
 - [美术提示词索引](docs/art_prompts/README.md)
 - [代码驱动法杖原理](docs/irons_staff_models/code_driven_staff_models.md) ·
   [原版法杖模型参考](docs/irons_staff_models/README.md)
 - 设计记录：[成就设计](docs/achievements/0.4.2_eight_school_collections.md) ·
-  [末影权杖](docs/ender_scepter/ender_scepter_recipe_ideas.md) ·
-  [魔典法杖](docs/evocation_staff/grimoire_staff_design.md) ·
-  [AI 杖中间材料](docs/ai_chan_staff/ai_staff_intermediate_ideas.md)
-- 三把 AI 娘彩蛋杖设计：[鲸汐法杖](docs/ai_chan_staff/deepseek/deepseek_staff_design.md) ·
-  [白龙应声杖](docs/ai_chan_staff/gpt/gpt_staff_design.md) ·
-  [双星猫耳杖](docs/ai_chan_staff/gemini/gemini_staff_design.md)
+  [末影权杖](docs/art/ender_scepter/ender_scepter_recipe_ideas.md) ·
+  [魔典法杖](docs/art/evocation_staff/grimoire_staff_design.md) ·
+  [AI 杖中间材料](docs/art/ai_chan_staff/ai_staff_intermediate_ideas.md)
+- 三把 AI 娘彩蛋杖设计：[鲸汐法杖](docs/art/ai_chan_staff/deepseek/deepseek_staff_design.md) ·
+  [白龙应声杖](docs/art/ai_chan_staff/gpt/gpt_staff_design.md) ·
+  [双星猫耳杖](docs/art/ai_chan_staff/gemini/gemini_staff_design.md)
 
 ## 状态与已知限制
 
-- **1.1.0 已完成开发**；皇冠线已实装闪耀金冠 + 余烬之冠 / 寒霜之冠 / 精灵花冠 /
-  苍雷之冠 / 神圣金冠 / 唤魔者之冠 / 守望者之冠 / 堕天使之冠，共九顶 Curios 头饰；虚空回响材料也已实装
-  （紫水晶碎片落入虚空后转化并上浮）。堕天使之冠当前没有锻造配方；九冠成就等后续计划见路线图。
+- **1.1.1 已完成开发**：新增「铁魔法：补遗」成就树（根节点默认解锁，下接折戟沉沙铁未销 →
+  自将磨洗认前朝 → 余烬长燃，自将磨洗认前朝还下接其余七顶学派皇冠的占位成就，以及虚空涟漪）与绯红金属锭；堕天使之冠现在可用猩红符文 + 闪耀金冠 +
+  绯红金属锭在锻造台合成；苍雷之冠改为常态 +20% 移速与 +20% 全部伤害、雷雨天均提升至 +40%
+  （配方与其他属性不变）。神圣金锭图标换为候选 A「Faceted Holy Light」：浅圣金/象牙顶部配
+  紫水晶到奥术蓝的长倒角珠光，只换图标、配方与数值不变。1.1.0 的九顶皇冠与虚空回响材料继续保留；
+  绯红金属锭也是后续堕天十字的材料。
 - 物品、配方、进度、标签已通过静态校验与开发服务器 RCON 冒烟测试。
 - 只有中英文两种语言，其它语言回退英文。
 - 1.0.0 是 breaking rename（`irons_spells_patch` → `irons_spells_addenda`）。

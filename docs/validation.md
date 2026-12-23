@@ -8,23 +8,23 @@
 > `irons_spells_addenda`，显示名改为「铁魔法：补遗 / Iron's Spells: Addenda」。
 > 旧存档/旧命令中的 `irons_spells_patch:*` 不再有效；0.4.x 的历史构建记录保留旧命名空间。
 
-## 当前构建（2026-12-20，1.1.0 正式版）
+## 当前构建（2026-12-23，1.1.1 正式版）
 
 | 项目 | 值 |
 | --- | --- |
-| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.1.0.jar` |
-| 大小 | 258,090 字节 |
-| SHA-256 | `ed5a243effd09e9ff915e7aa43edf14e9fc94282a4b413175428842ec6039ea6` |
-| JAR 条目 | 270（72 个 class） |
+| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.1.1.jar` |
+| 大小 | 266,389 字节 |
+| SHA-256 | `99f6829423a696756a03c1c905f66fb522fcc5b40d046ee85d303a56d42510b4` |
+| JAR 条目 | 286（72 个 class） |
 | 构建环境 | JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265 |
 | 目标环境 | Minecraft 1.21.1、NeoForge 21.1.266、Iron's Spells 1.21.1-3.16.3 |
 
-> 2026-12-20 构建的 1.1.0 正式版：实装闪耀金冠与余烬、寒霜、精灵、苍雷、神圣金、唤魔者、守望者、堕天使八顶学派皇冠，
-> 并新增材料**虚空回响 / Void Echo**（紫水晶碎片落入虚空后转化并上浮；图标改为候选 E）。
-> 另新增可选的 JEI 信息页兼容：虚空回响的「用途」页显示获取方式。
+> 2026-12-23 的 1.1.1 正式版：新增「铁魔法：补遗」成就树（12 个成就，含余烬长燃与七顶学派皇冠占位成就）与**绯红金属锭**，
+> 补上堕天使之冠的锻造配方，调整苍雷之冠数值，并把神圣金锭图标换为候选 A「Faceted Holy Light」；
+> 1.1.0 的九顶皇冠、虚空回响材料与可选 JEI 信息页继续保留。
 > 构建用 `libs/` 的 Iron's 3.16.5 编译，开发服务端运行 `run/mods/` 的 3.16.3。
-> 另含 2026-12-18 修订：「魔法图书馆」「万法皆通」改为物品栏内同时集齐八件对应物品后获得
-> （见下方 0.4.2 小节）。
+> 开发服务端 `Loaded 1549 recipes`、`Loaded 1508 advancements`，`tools/smoke_test_server.py`
+> 89 项全部通过；`validate_assets.py --jar ...` 1112 项全部通过。详见下方「1.1.1」小节。
 
 当前构建包含 0.4.0 的**末影权杖**：`builtin/entity` 外壳、44 元素 baked body、
 代码驱动的 3×3×3 浮空末影之眼（`EnderScepterRenderer` / `EnderScepterEyeModel`，只做上下浮动）
@@ -57,21 +57,29 @@
 守望者之冠（`watcher_crown`）与堕天使之冠（`fallen_angel_crown`）。
 九顶都是 Curios `head` 头饰、0 护甲、+150 最大法力值 / +25% 法力值恢复 / 1 个法术槽位；
 八顶学派皇冠另有 +10% 对应学派法术强度。余烬/寒霜/精灵的免疫对齐本体戒指；
-苍雷在雷雨天提供 +10% 移速与 +10% 全部伤害；神圣金冠提供 +75 村民声望；
+苍雷之冠常态下提供 +20% 移速与 +20% 全部伤害，雷雨天两项均提升至 +40%；神圣金冠提供 +75 村民声望；
 唤魔者之冠提供 +1 时运与 +1 抢夺；守望者之冠提供 +10% 末影法术强度、漂浮免疫与 60 秒冷却的虚空保护；
-堕天使之冠把造成伤害的 15% 回复为生命值，当前暂未添加锻造配方。
+堕天使之冠把造成伤害的 15% 回复为生命值；1.1.1 起可用绯红金属锭在锻造台合成。
 每顶都有 16×16 图标、96×96 头饰贴图与两层开口冠带模型，
-共用的 96×96 UV 布局来自黯淡皇冠头盔贴图；七条学派配方已可用，堕天使之冠暂无配方。
+共用的 96×96 UV 布局来自黯淡皇冠头盔贴图；八条学派配方全部可用（1.1.1 补齐堕天使之冠）。
 
 当前构建还实装 1.1.0 的**虚空回响**（`void_echo`）：紫水晶碎片越过世界底部并继续下落
 约 10 格后转化为等量的虚空回响，无重力向上漂浮，带有候选 E 的 16×16 中空紫晶回声环图标与
-`item/generated` 模型；获取逻辑见下方「虚空回响」小节。
+`item/generated` 模型；获取逻辑见下方「虚空回响」小节。1.1.1 的「虚空涟漪」成就在获取时解锁。
+
+当前构建新增 1.1.1 的**成就树「铁魔法：补遗」**：默认解锁的根节点下接两条支线——
+折戟沉沙铁未销 → 自将磨洗认前朝（获取黯淡皇冠 → 获取闪耀金冠）→ 余烬长燃（获取余烬之冠），
+自将磨洗认前朝还下接其余七顶学派皇冠的占位成就（成就名暂用物品名，描述为「（暂时还没有想好）」/
+`Coming soon...`），以及虚空涟漪（获取虚空回响）；
+同时新增**绯红金属锭**（`crimson_metal_ingot`，与神圣金锭同位的工作台配方，把金锭换为铁锭、
+神圣珍珠换为猩红精华瓶），并补齐堕天使之冠配方（猩红符文 + 闪耀金冠 + 绯红金属锭）。
+神圣金锭图标换为候选 A「Faceted Holy Light」：浅圣金/象牙顶部配紫水晶到奥术蓝的长倒角珠光。
 
 ## 静态与资源验证
 
 ```powershell
-python -B tools/validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.0.jar
-python -B tools/validate_ender_scepter.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.0.jar
+python -B tools/validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar
+python -B tools/validate_ender_scepter.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar
 python -B tools/validate_deepseek_staff.py
 python -B tools/validate_gpt_staff.py
 python -B tools/validate_gemini_staff.py
@@ -86,9 +94,10 @@ wreath_staff（Sakura 继承）、deepseek_staff、gpt_staff、gemini_staff 的 
 上下文的参考，三个 AI 杖校验器已对 ground 覆盖为 3.16.5 的期望值。
 
 - `validate_assets.py`：JSON / 模型链 / 模板 UV / 贴图尺寸 / 语言键 / 标签 / 配方 / 进度 /
-  Curios 数据 / 客户端注册 / 九顶皇冠专项 / 戒格式免疫钩子 / 属性与 mixin / 虚空回响 /
-  JAR 内容检查共 950 项：**950 项全部通过**；
-  相较上次的 946 项新增 4 项（JEI 插件类进入 JAR 及中英文 guide 文案检查），JAR 共 270 个条目（72 个 class）；
+  Curios 数据 / 客户端注册 / 九顶皇冠专项 / 戒指式免疫钩子 / 属性与 mixin / 虚空回响 /
+  绯红金属锭与成就树 / 苍雷之冠数值 / 神圣金锭候选 A / JAR 内容检查共 1112 项：**1112 项全部通过**；
+  相较 1.1.0 的 950 项新增 162 项（绯红金属锭与配方、候选 B 像素一致性、含余烬长燃与七顶占位成就的 12 节点成就树、苍雷之冠 20% / 40% 数值与文案、神圣金锭候选 A 像素/96 色板/预览、九顶皇冠全配方与 1.1.1 元数据），
+  JAR 共 286 个条目（72 个 class）；
 - `validate_ender_scepter.py`：末影权杖专项检查全部通过，包括：
   - `ender_scepter.json` 是 `builtin/entity` 外壳，没有自带几何/贴图；
   - `ender_scepter_body.json` 有 44 个元素、坐标落在 `[-16, 32]`、合法旋转、六面 UV，
@@ -113,7 +122,35 @@ wreath_staff（Sakura 继承）、deepseek_staff、gpt_staff、gemini_staff 的 
 `docs/irons_staff_models/` 中的 8 把原版法杖模型 + 1 个炽金杖身组件、11 张原版贴图也与
 Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时资源。
 
-## 1.1.0：黯淡皇冠锻造升级（九顶皇冠）
+## 1.1.1：成就树、绯红金属锭与相关调整
+
+| 检查项 | 结果 |
+| --- | --- |
+| 成就树 | 新增 `addenda_root`、`tarnished_crown`、`gleaming_gold_crown`、`ember_crown`、`frost_crown`、`sylvan_crown`、`thunder_crown`、`holy_gold_crown`、`evoker_crown`、`watcher_crown`、`fallen_angel_crown`、`void_echo` 十二个进度 JSON，进度文件共 24 个；根节点无 `parent`、`minecraft:tick` 无条件默认解锁，使用书架背景（`minecraft:textures/block/bookshelf.png`）与书与笔图标 |
+| 层级与条件 | `tarnished_crown` 的 parent 为 `addenda_root`，`minecraft:inventory_changed` 检查 `irons_spellbooks:tarnished_helmet`；`gleaming_gold_crown` 的 parent 为 `tarnished_crown`，检查 `irons_spells_addenda:gleaming_gold_crown`；`ember_crown` 以及七顶学派皇冠（`frost_crown`、`sylvan_crown`、`thunder_crown`、`holy_gold_crown`、`evoker_crown`、`watcher_crown`、`fallen_angel_crown`）的 parent 均为 `gleaming_gold_crown`，各自检查对应皇冠物品；`void_echo` 的 parent 为 `addenda_root`，检查 `irons_spells_addenda:void_echo`；十一个物品成就都是单一 criterion 的 `conditions.items` 判定 |
+| 文案与展示 | zh_cn 标题为 铁魔法：补遗 / 折戟沉沙铁未销 / 自将磨洗认前朝 / 余烬长燃 / 寒霜之冠 / 精灵花冠 / 苍雷之冠 / 神圣金冠 / 唤魔者之冠 / 守望者之冠 / 堕天使之冠 / 虚空涟漪，描述按任务原文（七顶占位成就统一为「（暂时还没有想好）」）；en_us 对应 Iron's Spells: Addenda / Broken Halberd, Iron Unrusted / Washed and Polished, a Relic of a Bygone Age / Embers Ever Burning / Frost Crown / Sylvan Crown / Thunder Crown / Holy Gold Crown / Evoker Crown / Watcher Crown / Fallen Angel Crown / Ripple in the Void，七条占位描述为 `Coming soon...`；框架为 task / task / goal / goal / 七个 goal / task，十二者 `hidden: false`、`show_toast: true`、`announce_to_chat: true`；`validate_assets.py` 精确比对中英文标题与描述及翻译键 |
+| 绯红金属锭 | `crimson_metal_ingot` / Crimson Metal Ingot / 绯红金属锭；`UNCOMMON`、堆叠 64；在 `ModItems` 注册为普通 `Item`，主创造页与 Iron's materials 页可见；无 Curios / 护甲 / 法术槽 |
+| 绯红金属锭配方 | `minecraft:crafting_shaped`，`["AIA", "IBI", "AIA"]`：A 奥术源质（四角）、I 铁锭（四边）、B 猩红精华瓶（中心）；产物 1 个；与神圣金锭的 `["AGA", "GPG", "AGA"]` 同位置 |
+| 堕天使之冠配方 | 新增 `fallen_angel_crown.json`：`minecraft:smithing_transform`，`irons_spellbooks:blood_rune`（模板）+ `irons_spells_addenda:gleaming_gold_crown`（基底）+ `irons_spells_addenda:crimson_metal_ingot`（添加）→ `irons_spells_addenda:fallen_angel_crown`；九顶皇冠的锻造配方现在全部存在并有断言 |
+| 图标与美术 | 16×16 硬边图标，8 种不透明色 + 透明背景；实装为**候选 B**（`docs/art/crimson_metal_ingot_candidates/crimson_metal_ingot_candidate_b.png`，与贴图逐像素一致）：沿用神圣金锭的锭形，暗绯红金属主体（`#7E1F3F`）+ 酒红/黑紫阴影（`#50122A` / `#55142D` / `#271222`）+ 玫瑰高光（`#AA3858` / `#D8869D`）+ 奥术洋红/紫反应带（`#C44FA3` ×13 / `#6B3A73` ×1）；`item/generated` 模型、256×256 预览与可重复生成器 `tools/generate_crimson_metal_ingot_assets.py`；美术 brief `docs/art_prompts/crimson_metal_ingot.md` 含中英文提示词、negative prompt 与落地流程 |
+| 神圣金锭图标 | 1.1.1 采用**候选 A「Faceted Holy Light」**（`docs/art/holy_gold_ingot_candidates/holy_gold_ingot_candidate_a.png`，与贴图逐像素一致；256×256 预览也与候选 A 预览一致）：浅圣金/象牙顶部（`#FFE594` / `#FFFBEC` / `#EEBE53`）、深棕描边（`#412507`），长倒角从紫水晶/淡紫（`#D49FEA` / `#C9BBF7`）经长春花蓝（`#A7B2F3` / `#8FA9EF`）过渡到奥术蓝（`#579BE2` / `#6DB9EB`）；96 种不透明色 + 透明背景。`tools/generate_material_assets.py` 导入候选生成器的 `make_faceted_holy_light()` 复现贴图；`tools/generate_holy_gold_ingot_candidates.py` 同时保留候选 A/B。名称、配方、数值与黄金十字架图标未改；美术 brief `docs/art_prompts/holy_gold_ingot.md` 已重写 |
+| 苍雷之冠数值 | `ThunderCrownItem`：`MOVEMENT_SPEED_BONUS = 0.20D`、`THUNDER_MOVEMENT_SPEED_BONUS = 0.40D`、`ALL_DAMAGE_BONUS = 0.20D`、`THUNDER_ALL_DAMAGE_BONUS = 0.40D`；`curioTick` 在 `head` 槽始终维持临时移速修饰符，天气变化时移除旧修饰符并按新值重加，离槽/卸下时移除；`ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中按天气选择 +20% / +40%，不再整段跳过非雷雨天气。配方（闪电符文 + 闪耀金冠 + 充能核心）与其余属性未改；中英文 tooltip 已更新 |
+| 静态校验 | `validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar` **1112 项全部通过**（1.1.0 为 950 项，本次 +162，其中新增候选 B 像素一致性、苍雷之冠数值/文案、余烬长燃与七顶学派皇冠占位节点、神圣金锭候选 A 像素与 96 色板检查）；JAR 286 个条目、72 个 class |
+| 构建 | `build/libs/irons_spells_addenda-1.21.1-1.1.1.jar`：266,389 字节，SHA-256 `99f6829423a696756a03c1c905f66fb522fcc5b40d046ee85d303a56d42510b4` |
+| 开发服务端 | `runServer` 启动成功，`Loaded 1549 recipes`（1.1.0 的 1547 + 绯红金属锭 1 + 堕天使之冠 1）、`Loaded 1508 advancements`（1.1.0 的 1496 + 12）；`tools/smoke_test_server.py` **89 项全部通过**（含绯红金属锭召唤/显示名/非法术容器 3 项）；日志中没有配方、进度或数据包解析错误 |
+| 其他专项校验 | `validate_ender_scepter.py --jar ...`、`validate_deepseek_staff.py`、`validate_gpt_staff.py`、`validate_gemini_staff.py`、`validate_weave_staff_blank.py` 全部通过 |
+
+**未验证 / 待确认**
+
+- 十二条新成就尚未在客户端成就界面实际打开：根节点自动解锁与 toast、两条支线的树形排布、
+  图标显示与长标题换行只经过数据包加载（`Loaded 1508 advancements`）与静态校验。
+- 绯红金属锭与堕天使之冠的合成只做了静态校验与服务端加载，未由真实玩家在工作台 / 锻造台操作。
+- 绯红金属锭初版图标（候选 B）只做过离线预览与像素校色，未在客户端物品栏 / 创造页目视确认。
+- 神圣金锭新图标（候选 A）只做过离线预览与像素/色板校验，未在客户端物品栏 / 创造页目视确认。
+- 苍雷之冠的常态 +20% / 雷雨天 +40% 移速与伤害由 `validate_assets.py` 做源码常量与文案校验并随包编译，
+  尚未由真实玩家在晴天转雷雨、卸下皇冠等场景中实测数值。
+
+## 1.1.0：黯淡皇冠锻造升级（九顶皇冠，1.1.0 发布时记录）
 
 | 检查项 | 结果 |
 | --- | --- |
@@ -122,9 +159,9 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 | 属性 | 九顶共享 Curios `head` +150 最大法力值（`ADD_VALUE`）、+25% 法力值恢复（`ADD_MULTIPLIED_BASE`）；八顶学派皇冠另加 +10% 对应学派法术强度（`ADD_MULTIPLIED_BASE`）；神圣金冠再加 `irons_spells_addenda:villager_reputation` +75；没有攻击伤害惩罚 |
 | 法术槽 | 九顶都用 `ISpellContainer.create(1, true, true)`；RCON 召唤得到的物品均带 `maxSpells: 1` 的 `spell_container` |
 | Curios | `data/curios/tags/item/head.json` 包含九顶皇冠；客户端注册九套 `CrownCurioRenderer` 与 96×96 贴图 |
-| 配方 | 八条 `minecraft:smithing_transform`：黯淡皇冠 → 闪耀金冠；闪耀金冠 → 余烬（炽焰符文 / 灰烬源质）、寒霜（冰霜符文 / 永冻碎片）、精灵花冠（自然符文 / 魔法花环）、苍雷（雷霆符文 / 充能核心）、神圣金冠（神圣符文 / 神圣金锭）、唤魔者之冠（唤魔符文 / 高位法印）、守望者之冠（末影符文 / 虚空回响）。堕天使之冠按当前决定**没有配方** |
+| 配方 | 1.1.0 时有八条 `minecraft:smithing_transform`：黯淡皇冠 → 闪耀金冠；闪耀金冠 → 余烬（炽焰符文 / 灰烬源质）、寒霜（冰霜符文 / 永冻碎片）、精灵花冠（自然符文 / 魔法花环）、苍雷（雷霆符文 / 充能核心）、神圣金冠（神圣符文 / 神圣金锭）、唤魔者之冠（唤魔符文 / 高位法印）、守望者之冠（末影符文 / 虚空回响）。堕天使之冠的配方已在 1.1.1 补齐（猩红符文 / 闪耀金冠 / 绯红金属锭） |
 | 火焰 / 冰冻 / 中毒免疫 | 对齐铁魔法本体戒指：余烬之冠同焰护之戒，`CrownImmunityHandler` 在 `LivingIncomingDamageEvent` 中取消 `#minecraft:is_fire` 并灭火；寒霜之冠同冰护之戒，`curioTick` 每 tick 清零冻结值并允许细雪行走；精灵花冠同毒护之戒，`curioTick` 每 tick 移除中毒效果；仅 Curios `head` 槽位生效，不再使用自建 damage type 标签 |
-| 苍雷之冠 | `ThunderCrownItem.curioTick` 在 `head` 槽且 `level.isThundering()` 时添加临时移动速度修饰符，卸下/天气变化时移除；`ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中把该次最终伤害乘以 1.10（`ALL_DAMAGE_BONUS`） |
+| 苍雷之冠 | 1.1.0 时 `curioTick` 仅在 `head` 槽且 `level.isThundering()` 时添加 +10% 临时移动速度修饰符；`ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中把雷雨天该次最终伤害乘以 1.10。**1.1.1 起改为常态 +20%、雷雨天 +40%（移速与全部伤害均是）** |
 | 神圣金冠 | `ModAttributes` 注册可同步玩家属性 `irons_spells_addenda:villager_reputation`；Curios `head` 槽以 `ADD_VALUE` 提供 +75；`VillagerReputationMixin` 在 `Villager#updateSpecialPrices` 中把属性值加入交易声望；`neoforge.mods.toml` 注册 `irons_spells_addenda.mixins.json` |
 | 唤魔者之冠 | `EvokerCrownItem` 覆写 Curios 的 `getFortuneLevel` / `getLootingLevel`，`head` 槽各返回 1；Curios 的时运/抢夺 mixin 将两者计入对应附魔等级 |
 | 守望者之冠 | `WatcherCrownItem.curioTick` 移除已生效的漂浮；`WatcherCrownHandler` 用 `PlayerTickEvent.Post` 记录最后安全地面、在低于 `minBuildHeight` 时传送并给皇冠加 60 秒冷却；`MobEffectEvent.Applicable` 拒绝新漂浮；创造/旁观模式不触发，救回带 `CHORUS_FRUIT_TELEPORT` 与 `REVERSE_PORTAL` 表现，救回消息有中英文翻译 |
@@ -156,7 +193,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - 八条配方只做了数据包加载与静态字段校验，未在游戏内用真实玩家通过锻造台合成；
   `ItemStack.transmuteCopy` 只复制基底的组件补丁，护甲属性是黯淡皇冠的物品默认属性，
   因此不会复制到后续金冠；附魔、法术槽位与自定义名称的继承仍待合成验收；
-- 余烬/寒霜/精灵的免疫、苍雷的雷雨移速与全部伤害 +10%、神圣金冠的村民声望 +75、
+- 余烬/寒霜/精灵的免疫、苍雷的移速与全部伤害加成（1.1.1 起常态 +20%、雷雨天 +40%）、神圣金冠的村民声望 +75、
   唤魔者之冠的时运/抢夺钩子目前只通过编译、静态校验与开发服务端加载/无 mixin 注入错误验证，
   未在游戏内用真实玩家逐项测试；神圣金冠的 `VillagerReputationMixin` 实际交易折扣也待实机确认；
 - 守望者之冠的虚空保护、最后安全地面/附近地表回退、60 秒冷却、漂浮免疫与救回消息只做了
@@ -164,7 +201,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - 堕天使之冠的 15% 吸血只通过编译、静态校验与服务端加载，尚未用真实玩家实际攻击验证；
   该物品按当前决定暂不加配方；九冠成就仍待后续；本次没有新增进度。
 
-## 1.1.0：虚空回响（Void Echo，`void_echo`）
+## 1.1.0：虚空回响（Void Echo，`void_echo`，1.1.0 发布时记录）
 
 | 检查项 | 结果 |
 | --- | --- |
@@ -172,7 +209,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 | 获取 | `VoidEchoConversionHandler` 注册到 `EntityTickEvent.Post`；仅在服务端检查 `ItemEntity` 中的 `minecraft:amethyst_shard`，条件为 `y < minBuildHeight && y - dy < minBuildHeight - 10`（对应 Create 6.0.10 暗影钢的物品检查），转成等量 `void_echo`，保留 `stack.getCount()` |
 | 上浮 | 转化时设置 `NoGravity: 1b`、`deltaMovement = (0, (fallDistance + 3) / 50, 0)`、`setExtendedLifetime()`；`VoidEchoItem.onEntityItemUpdate` 在服务端持续保证无重力；相关方法、字段与常量均通过字节码校验 |
 | 声画 | 转化时播放 `AMETHYST_BLOCK_RESONATE` 并生成 `END_ROD` / `REVERSE_PORTAL` 粒子；`VoidEchoItem` 在客户端按低概率生成向上漂的稀疏尾迹。仅通过源码/字节码与服务端运行检查，客户端听感与粒子观感未目测 |
-| 图标 / 模型 | `textures/item/void_echo.png` 是候选 E 的 16×16 透明硬边图标，使用 10 种不透明色（深靛紫/紫晶/薰衣草高光 + 蓝灰、薄荷青/深青回声）；生成器重建结果与 [候选 E](void_echo_candidates/void_echo_e.png) 像素一致；`models/item/void_echo.json` 为 `minecraft:item/generated` 指向自身图标；预览为 `docs/preview/void_echo_icon.png` |
+| 图标 / 模型 | `textures/item/void_echo.png` 是候选 E 的 16×16 透明硬边图标，使用 10 种不透明色（深靛紫/紫晶/薰衣草高光 + 蓝灰、薄荷青/深青回声）；生成器重建结果与 [候选 E](art/void_echo_candidates/void_echo_e.png) 像素一致；`models/item/void_echo.json` 为 `minecraft:item/generated` 指向自身图标；预览为 `docs/preview/void_echo_icon.png` |
 | 设计文档 | [void_echo.md](art_prompts/void_echo.md) 已更新为候选 E 的来源/视觉概念、10 色板、16×16 构图、中英文提示词、negative prompt 与落地流程 |
 | JEI 信息页 | 可选 `AddendaJeiPlugin` 标注 `@JeiPlugin` 并实现 `IModPlugin`；`registerRecipes` 用 `IRecipeRegistration.addItemStackInfo` 给 `new ItemStack(ModItems.VOID_ECHO.get())` 注册 `item.irons_spells_addenda.void_echo.guide`，与 Iron's 原版龙鳞 / 灰烬源质的 JEI guide 同一做法。中英文 guide 已写明获取方式（紫水晶碎片越过世界底部继续下落约 10 格后转化、向上飘回）。`validate_assets.py` 检查类进入 JAR、插件字节码与两条 guide；未安装 JEI 时开发服务端正常启动；安装 JEI 19.25.1.328 后启动成功，冒烟测试 86 项全部通过。 |
 | 静态校验 | 当前 `validate_assets.py` 的 950 项检查中，虚空回响图标/模型/调色板、注册与两个创造页入口、中英文名、tooltip、JEI guide、转换/尾迹字节码、类与资源入 JAR 检查均通过；总计见上方静态校验说明 |
@@ -338,8 +375,8 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - 两套皮肤各有 128×128 杖身图集和 64×64 不透明晶体图集；透明掩膜逐像素一致；
 - 晶体有 18 个顶点、32 个三角面、48 条共享边；22 个观察方向轮廓连续、无孔洞；
 - 右手静止透视中，最宽可见切面上下底边夹角从 **10.88° 降至 0.00°**；
-- 完整报告、清理记录与证据见 [staff_acceptance/README.md](staff_acceptance/README.md)
-  和 [staff_acceptance/evidence/](staff_acceptance/evidence/README.md)。
+- 完整报告、清理记录与证据见 [staff_acceptance/README.md](art/staff_acceptance/README.md)
+  和 [staff_acceptance/evidence/](art/staff_acceptance/evidence/README.md)。
 
 ## 配方、属性与进度验证
 
@@ -394,7 +431,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - **三顶学派皇冠的免疫效果未在游戏内实测**：`CrownImmunityHandler`、`SchoolCrownItem` 的
   `curioTick` / `canWalkOnPowderedSnow` 钩子只验证了编译、JAR 内容和服务端加载，
   仍建议用真实玩家测试火焰/冰冻/中毒来源。
-- **苍雷/神圣/唤魔的新效果未在游戏内实测**：雷雨增伤/移速、`VillagerReputationMixin`
+- **苍雷/神圣/唤魔的新效果未在游戏内实测**：常态/雷雨增伤与移速、`VillagerReputationMixin`
   的村民交易折扣、Curios 时运/抢夺钩子只验证了编译、静态校验、JAR 内容和服务端启动
   （mixin 无注入错误），仍建议用真实玩家验证。
 - **守望者之冠的虚空保护未在游戏内实测**：安全点记录、附近地表回退、60 秒冷却、
@@ -402,7 +439,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
   仍需真实玩家佩戴后坠入虚空、施加漂浮效果并等待冷却结束验证。
 - **堕天使之冠的吸血未在游戏内实测**：`LivingDamageEvent.Post` 的最终伤害读取、
   `FallenAngelCrownItem.LIFESTEAL_FRACTION`（0.15）和 `heal` 路径只验证了编译、
-  静态校验、JAR 内容和服务端加载，仍需真实玩家分别用近战与法术伤害确认；当前没有配方。
+  静态校验、JAR 内容和服务端加载，仍需真实玩家分别用近战与法术伤害确认；配方已在 1.1.1 补齐。
 - **0.4.3 三把 AI 杖 BEWLR 未在游戏客户端目视实测**：当前只完成 body/贴图/槽位专项校验、
   离线预览和开发服务器 RCON 注册检查；蓝宝石呼吸、紫晶摆动、四角星浮动与
   GUI/手持光照、附魔光效建议进客户端确认。
@@ -422,7 +459,7 @@ $env:JAVA_HOME = 'C:\path\to\jdk-21'
 .\gradlew.bat build --offline --no-daemon
 
 # 静态检查
-$jar = 'build\libs\irons_spells_addenda-1.21.1-1.1.0.jar'
+$jar = 'build\libs\irons_spells_addenda-1.21.1-1.1.1.jar'
 python -B tools\validate_assets.py --jar $jar
 python -B tools\validate_ender_scepter.py --jar $jar
 python -B tools\validate_deepseek_staff.py
@@ -447,17 +484,17 @@ python tools\smoke_test_server.py
 
 ## 证据与相关文档
 
-- 花环/落樱验收报告：[staff_acceptance/README.md](staff_acceptance/README.md)
-- 验收证据与测量数据：[staff_acceptance/evidence/](staff_acceptance/evidence/README.md)
+- 花环/落樱验收报告：[staff_acceptance/README.md](art/staff_acceptance/README.md)
+- 验收证据与测量数据：[staff_acceptance/evidence/](art/staff_acceptance/evidence/README.md)
 - Iron's 法杖参考模型：[irons_staff_models/README.md](irons_staff_models/README.md)
 - 代码驱动法杖原理：[irons_staff_models/code_driven_staff_models.md](irons_staff_models/code_driven_staff_models.md)
 - 美术 brief：[art_prompts 索引](art_prompts/README.md)
-- 末影权杖配方/设计记录：[ender_scepter/ender_scepter_recipe_ideas.md](ender_scepter/ender_scepter_recipe_ideas.md)
-- 唤魔学派配方方案集：[evocation_staff/evocation_staff_recipe_ideas.md](evocation_staff/evocation_staff_recipe_ideas.md)
-- 无名魔典 / 魔典法杖设计与实现记录：[evocation_staff/grimoire_staff_design.md](evocation_staff/grimoire_staff_design.md)
+- 末影权杖配方/设计记录：[ender_scepter/ender_scepter_recipe_ideas.md](art/ender_scepter/ender_scepter_recipe_ideas.md)
+- 唤魔学派配方方案集：[evocation_staff/evocation_staff_recipe_ideas.md](art/evocation_staff/evocation_staff_recipe_ideas.md)
+- 无名魔典 / 魔典法杖设计与实现记录：[evocation_staff/grimoire_staff_design.md](art/evocation_staff/grimoire_staff_design.md)
 - 0.4.3 AI 杖设计与模型提示词：
-  [deepseek](ai_chan_staff/deepseek/deepseek_staff_design.md) ·
-  [gpt](ai_chan_staff/gpt/gpt_staff_design.md) ·
-  [gemini](ai_chan_staff/gemini/gemini_staff_design.md)
-- 0.4.3 中间材料选型：[ai_staff_intermediate_ideas.md](ai_chan_staff/ai_staff_intermediate_ideas.md)
+  [deepseek](art/ai_chan_staff/deepseek/deepseek_staff_design.md) ·
+  [gpt](art/ai_chan_staff/gpt/gpt_staff_design.md) ·
+  [gemini](art/ai_chan_staff/gemini/gemini_staff_design.md)
+- 0.4.3 中间材料选型：[ai_staff_intermediate_ideas.md](art/ai_chan_staff/ai_staff_intermediate_ideas.md)
 - 魔网杖胚美术 brief：[weave_staff_blank.md](art_prompts/weave_staff_blank.md)

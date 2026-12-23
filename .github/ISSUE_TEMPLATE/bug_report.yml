@@ -17,7 +17,7 @@ body:
     attributes:
       label: 模组版本 / Mod version
       description: 出问题的 JAR 文件名或版本号。
-      placeholder: 1.1.0
+      placeholder: 1.1.1
     validations:
       required: true
 

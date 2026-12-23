@@ -30,10 +30,10 @@ docs/irons_staff_models/textures/
 docs/irons_staff_models/preview/
 
 # ---- AI 娘设定图（体积过大，不随仓库分发）----
-docs/ai_chan_ref/
+docs/art/ai_chan_ref/
 
 # ---- 纯白终局系列设定图（未公开内容，防止剧透，不随仓库分发）----
-docs/pure_white_witch_ref/
+docs/art/pure_white_witch_ref/
 
 # ---- Python ----
 __pycache__/

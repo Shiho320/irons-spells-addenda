@@ -3,6 +3,77 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 早期版本的日期没有记录，只保留版本号；构建数据来自当时的发布包。
 
+## [1.1.1] - 2026-12-23
+
+> 中英文发布说明：[docs/release_notes/1.1.1.md](docs/release_notes/1.1.1.md)
+
+### Added
+
+- 新增本模组第一棵独立成就树 **「铁魔法：补遗 / Iron's Spells: Addenda」**，共 12 个进度：
+  - 根节点「铁魔法：补遗 / Iron's Spells: Addenda」：没有父节点，进入世界后默认解锁
+    （`minecraft:tick`），描述「把咒语书漏掉的页，补回去。」；
+  - 「折戟沉沙铁未销 / Broken Halberd, Iron Unrusted」：父节点为根节点，
+    获取黯淡皇冠（`irons_spellbooks:tarnished_helmet`）解锁，描述「获取黯淡皇冠。」；
+  - 「自将磨洗认前朝 / Washed and Polished, a Relic of a Bygone Age」：父节点为
+    「折戟沉沙铁未销」，获取闪耀金冠（`irons_spells_addenda:gleaming_gold_crown`）解锁，
+    描述「用金锭和奥术源质让褪色的皇冠重放光芒。」；
+  - 「余烬长燃 / Embers Ever Burning」：父节点为「自将磨洗认前朝」，获取余烬之冠
+    （`irons_spells_addenda:ember_crown`）解锁，描述「用灰烬源质锻造闪耀金冠。」；
+  - 其余七顶学派皇冠各新增一条占位成就（`frost_crown` / `sylvan_crown` / `thunder_crown` /
+    `holy_gold_crown` / `evoker_crown` / `watcher_crown` / `fallen_angel_crown`）：父节点均为
+    「自将磨洗认前朝」，获取对应皇冠解锁；成就名暂用物品名，描述统一为「（暂时还没有想好）」
+    / `Coming soon...`；
+  - 「虚空涟漪 / Ripple in the Void」：父节点为根节点，获取虚空回响
+    （`irons_spells_addenda:void_echo`）解锁，描述
+    「向虚空扔出一块紫水晶碎片，收集来自虚空的回响。」
+  - 除根节点外的 11 条物品进度都用 `minecraft:inventory_changed` 的 `conditions.items` 判定；根节点使用书架背景
+    与书与笔图标，其余节点用对应物品图标。中英文标题与描述均已补齐；两个诗名取自杜牧《赤壁》
+    「折戟沉沙铁未销，自将磨洗认前朝」。
+- 新增合成材料 **绯红金属锭 / Crimson Metal Ingot**
+  （`irons_spells_addenda:crimson_metal_ingot`）：`UNCOMMON`、堆叠 64、无额外效果的纯材料；
+  主创造页与 Iron's materials 页可见。
+  - 工作台 3×3 配方与神圣金锭相对位置相同：4 个奥术源质在四角、4 个铁锭在四边、
+    中心 1 个猩红精华瓶（`irons_spellbooks:blood_vial`）→ 1 个绯红金属锭。
+  - 初版 16×16 图标、`minecraft:item/generated` 模型与 256×256 预览；实装图标采用
+    **候选 B**（与 `docs/art/crimson_metal_ingot_candidates/crimson_metal_ingot_candidate_b.png`
+    逐像素一致）：沿用神圣金锭的斜置锭形，暗绯红金属主体上嵌着奥术洋红/紫红反应带。生成器为
+    `tools/generate_crimson_metal_ingot_assets.py`，设计 brief 与中英文提示词见
+    [docs/art_prompts/crimson_metal_ingot.md](docs/art_prompts/crimson_metal_ingot.md)。
+- 补上**堕天使之冠**的锻造配方：猩红符文（`irons_spellbooks:blood_rune`）+ 闪耀金冠 +
+  绯红金属锭 → 堕天使之冠（`minecraft:smithing_transform`）。绯红金属锭同时也是后续
+  「堕天十字」（猩红法杖）的材料。
+
+### Changed
+
+- 版本号升至 `1.1.1`；`neoforge.mods.toml` 简介、README、内容明细、路线图、设计说明、
+  工具说明与验证记录同步更新，路线图不再保留已完成的 1.1.1 计划内容。
+- `validate_assets.py` 新增绯红金属锭（图标调色板、模型、注册、创造页、语言、配方）、
+  堕天使之冠锻造配方、成就树（父节点、图标、框架、触发条件、中英文案）与 1.1.1 元数据检查，
+  并更新九顶皇冠「全部有配方」的断言；`smoke_test_server.py` 的材料检查加入绯红金属锭；
+  另新增苍雷之冠 20% / 40% 常量、天气切换与中英文 tooltip 检查，
+  以及神圣金锭候选 A 贴图/预览的逐像素与 96 色板检查。
+- 堕天使之冠、皇冠线相关文档与美术 brief 不再写「暂无配方」；诗名用字核对无误。
+- **苍雷之冠效果调整**：常态下移动速度 +20%、造成的全部伤害 +20%；雷雨天两项加成均提升至 +40%
+  （`ThunderCrownItem` 的 `curioTick` 按天气切换移速修饰符并常驻，`ThunderCrownHandler`
+  不再只限雷雨天）。配方（闪电符文 + 闪耀金冠 + 充能核心）、+10% 雷霆法术强度与其他属性不变；
+  中英文 tooltip 已同步。
+- **神圣金锭图标更新**：1.1.1 起采用候选 A「Faceted Holy Light」
+  （`docs/art/holy_gold_ingot_candidates/holy_gold_ingot_candidate_a.png`，与贴图逐像素一致）：
+  沿用配方参考图的斜置锭形与倒角，顶部/短端保持浅圣金与象牙金，长倒角从紫水晶、淡紫、
+  长春花蓝过渡到右端的奥术蓝，96 种不透明色与透明背景。只换图标，配方、数值及黄金十字架图标不变；
+  `tools/generate_material_assets.py` 导入候选生成器的 `make_faceted_holy_light()` 复现贴图，
+  提示词与调色板见 [docs/art_prompts/holy_gold_ingot.md](docs/art_prompts/holy_gold_ingot.md)。
+
+### Build
+
+- JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265（目标 21.1.266）。
+- 2026-12-23 重新打包 `irons_spells_addenda-1.21.1-1.1.1.jar`（含神圣金锭候选 A 图标、12 节点成就树与各项 1.1.1 调整）：
+  266,389 字节 / 286 条目 / 72 个 class。
+- SHA-256：`99f6829423a696756a03c1c905f66fb522fcc5b40d046ee85d303a56d42510b4`。
+- `validate_assets.py --jar ...` 共 1112 项检查全部通过；其余五个专项校验器也全部通过。
+- 开发服务端启动成功，`Loaded 1549 recipes`、`Loaded 1508 advancements`（相比 1.1.0 各 +2 / +12）；
+  `tools/smoke_test_server.py` 89 项全部通过（材料检查新增绯红金属锭 3 项）。
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

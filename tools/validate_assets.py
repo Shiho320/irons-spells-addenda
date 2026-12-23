@@ -11,14 +11,20 @@ Checks performed:
   * the Holy Cross uses a 32x32 staff texture and Iron's staff display transforms
   * both wreath staff skins use the entity shell, baked body and crystal mesh
     with their own textures, and keep their recipes and staff attributes
-  * the 0.2.1 Holy Gold Ingot / Golden Cross icons, models and recipes
+  * the 0.2.1 Holy Gold Ingot (candidate A "Faceted Holy Light" since 1.1.1) /
+    Golden Cross icons, models and recipes
   * the 0.2.2 Wreath / Magic Wreath icons, 32x32 head-model textures, recipes and Curios head slot
   * the 1.1.0 crown family: gleaming gold crown plus eight school crowns, material
-    palettes, 96x96 Iron-layout head textures, smithing recipes (except the deliberately
-    recipe-less Fallen Angel Crown), client renderers, ring-style ward hooks,
-    the thunder/holy/evoker/watcher/lifesteal effects and the reputation mixin
+    palettes, 96x96 Iron-layout head textures, all nine smithing recipes (the Fallen
+    Angel Crown recipe was completed in 1.1.1), client renderers, ring-style ward
+    hooks, the thunder/holy/evoker/watcher/lifesteal effects and the reputation mixin
   * the 1.1.0 Void Echo material: its candidate-E icon, registry wiring,
     amethyst-shard conversion below the void, weightless rise and echo trail
+  * the 1.1.1 Crimson Metal Ingot: candidate B icon/model/pixel match, shaped recipe,
+    registries, language names and its use as the Fallen Angel Crown's smithing addition
+  * the 1.1.1 achievement tree: default-unlocked root, the Tarnished Crown -> Gleaming
+    Gold Crown -> Ember Crown chain, seven placeholder school-crown nodes, the Void Echo
+    branch, icons, frames, triggers and both languages
   * the original mod jar contains 64x64 templates with valid texture UVs
   * every template face is covered by opaque pixels in the local 64x64 atlases
   * texture PNG sizes match the original spellbook / staff format
@@ -33,6 +39,7 @@ Checks performed:
 from __future__ import annotations
 
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -71,6 +78,7 @@ HOLY_GOLD_INGOT = "holy_gold_ingot"
 GOLDEN_CROSS = "golden_cross"
 HIGH_SEAL = "high_seal"
 VOID_ECHO = "void_echo"
+CRIMSON_METAL_INGOT = "crimson_metal_ingot"
 WREATH = "wreath"
 MAGIC_WREATH = "magic_wreath"
 GLEAMING_GOLD_CROWN = "gleaming_gold_crown"
@@ -135,8 +143,9 @@ SCHOOL_CROWNS = {
     FALLEN_ANGEL_CROWN: {
         "en": "Fallen Angel Crown",
         "zh": "堕天使之冠",
+        "rune": "irons_spellbooks:blood_rune",
+        "material": "irons_spells_addenda:crimson_metal_ingot",
         "accent": (183, 76, 96, 255),
-        "recipe": False,
     },
 }
 # The bright inner ramp of the gleaming gold crown.  The school crowns keep the
@@ -471,6 +480,331 @@ def check_void_echo():
         )
 
 
+def check_crimson_metal_ingot():
+    """1.1.1: the Crimson Metal Ingot icon, item wiring and shaped recipe."""
+    item_id = CRIMSON_METAL_INGOT
+    model = load_json(ASSETS / MOD_ID / "models" / "item" / f"{item_id}.json") or {}
+    check(model.get("parent") == "minecraft:item/generated"
+          and model.get("textures", {}).get("layer0") == f"{MOD_ID}:item/{item_id}",
+          f"{item_id}: generated item model points at its own icon")
+    path = texture_path(f"{MOD_ID}:item/{item_id}")
+    check(path.is_file(), f"{item_id}: icon exists")
+    if path.is_file():
+        with Image.open(path) as image:
+            check(image.size == (16, 16), f"{item_id}: icon is 16x16 (got {image.size})")
+            rgba = image.convert("RGBA")
+            alpha = rgba.getchannel("A")
+            check(set(alpha.getdata()) == {0, 255},
+                  f"{item_id}: icon has hard cutout edges")
+            check(alpha.getbbox() is not None, f"{item_id}: icon is not empty")
+            opaque = {colour for _, colour in rgba.getcolors(256) if colour[3] > 0}
+            expected_palette = {
+                (39, 18, 34, 255), (80, 18, 42, 255), (126, 31, 63, 255),
+                (85, 20, 45, 255), (170, 56, 88, 255), (216, 134, 157, 255),
+                (196, 79, 163, 255), (107, 58, 115, 255),
+            }
+            check(opaque == expected_palette,
+                  f"{item_id}: icon uses candidate B's 8-colour crimson / arcane palette")
+            candidate = (
+                ROOT / "docs" / "art" / "crimson_metal_ingot_candidates"
+                / "crimson_metal_ingot_candidate_b.png"
+            )
+            if candidate.is_file():
+                with Image.open(candidate) as candidate_image:
+                    check(rgba.tobytes() == candidate_image.convert("RGBA").tobytes(),
+                          f"{item_id}: shipped icon matches candidate B pixel-for-pixel")
+
+    preview = ROOT / "docs" / "preview" / f"{item_id}_icon.png"
+    check(preview.is_file(), f"{item_id}: preview icon exists")
+    if preview.is_file():
+        with Image.open(preview) as image:
+            check(image.size == (256, 256), f"{item_id}: preview icon is a 16x upscale")
+
+    brief_path = ROOT / "docs" / "art_prompts" / f"{item_id}.md"
+    brief = brief_path.read_text(encoding="utf-8") if brief_path.is_file() else ""
+    check(brief_path.is_file() and "16×16" in brief and "negative prompt" in brief,
+          f"{item_id}: art brief records the 16x16 prompts")
+
+    mod_items = (
+        ROOT / "src/main/java/com/ironpatch/ironsspells/registry/ModItems.java"
+    ).read_text(encoding="utf-8")
+    creative_tabs = (
+        ROOT / "src/main/java/com/ironpatch/ironsspells/registry/ModCreativeTabs.java"
+    ).read_text(encoding="utf-8")
+    check(f'"{item_id}"' in mod_items and "CRIMSON_METAL_INGOT" in mod_items,
+          f"{item_id}: item registry contains the id and deferred item")
+    check(creative_tabs.count("CRIMSON_METAL_INGOT") >= 2,
+          f"{item_id}: main tab and Iron's materials tab expose the item")
+
+    recipe = load_json(RES / "data" / MOD_ID / "recipe" / f"{item_id}.json") or {}
+    check(recipe.get("type") == "minecraft:crafting_shaped",
+          f"{item_id}: recipe is a shaped crafting recipe")
+    check(recipe.get("pattern") == ["AIA", "IBI", "AIA"],
+          f"{item_id}: recipe keeps the Holy Gold Ingot layout with iron / blood vial swapped in")
+    keys = recipe.get("key", {})
+    check(keys.get("A", {}).get("item") == "irons_spellbooks:arcane_essence",
+          f"{item_id}: recipe A = arcane essence")
+    check(keys.get("I", {}).get("item") == "minecraft:iron_ingot",
+          f"{item_id}: recipe I = iron ingot")
+    check(keys.get("B", {}).get("item") == "irons_spellbooks:blood_vial",
+          f"{item_id}: recipe B = Crimson Essence (blood vial)")
+    check(recipe.get("result", {}).get("id") == f"{MOD_ID}:{item_id}"
+          and recipe.get("result", {}).get("count") == 1,
+          f"{item_id}: recipe produces one Crimson Metal Ingot")
+
+    for lang_code, expected_name in (("en_us", "Crimson Metal Ingot"), ("zh_cn", "绯红金属锭")):
+        lang = load_json(ASSETS / MOD_ID / "lang" / f"{lang_code}.json") or {}
+        check(lang.get(f"item.{MOD_ID}.{item_id}") == expected_name,
+              f"{item_id}: {lang_code} name is {expected_name}")
+
+
+def check_addenda_advancements():
+    """1.1.1: the default-unlocked 铁魔法：补遗 advancement tree."""
+    advancement_dir = RES / "data" / MOD_ID / "advancement"
+    advancement_files = sorted(path.stem for path in advancement_dir.glob("*.json"))
+    check(len(advancement_files) == 24,
+          f"advancements: the 12 existing files plus the 12-node Addenda tree (got {len(advancement_files)})")
+
+    root_id = "addenda_root"
+    root = load_json(advancement_dir / f"{root_id}.json") or {}
+    root_display = root.get("display", {})
+    check("parent" not in root,
+          f"{root_id}: root advancement has no parent and forms its own tab")
+    check(root_display.get("icon", {}).get("id") == "minecraft:writable_book",
+          f"{root_id}: root icon is the book and quill")
+    check(root_display.get("background") == "minecraft:textures/block/bookshelf.png",
+          f"{root_id}: root tab uses the bookshelf background")
+    check(root_display.get("frame") == "task",
+          f"{root_id}: root frame is task")
+    root_criteria = root.get("criteria") or {}
+    root_criterion = next(iter(root_criteria.values()), {})
+    check(len(root_criteria) == 1 and root_criterion.get("trigger") == "minecraft:tick"
+          and "conditions" not in root_criterion,
+          f"{root_id}: root is unlocked by an unconditional minecraft:tick criterion")
+
+    def item_predicate_items(advancement):
+        criteria = advancement.get("criteria") or {}
+        if len(criteria) != 1:
+            return None
+        criterion = next(iter(criteria.values()))
+        if criterion.get("trigger") != "minecraft:inventory_changed":
+            return None
+        predicates = criterion.get("conditions", {}).get("items") or []
+        if len(predicates) != 1:
+            return None
+        return predicates[0].get("items")
+
+    expected_nodes = {
+        "tarnished_crown": {
+            "parent": f"{MOD_ID}:{root_id}",
+            "icon": "irons_spellbooks:tarnished_helmet",
+            "item": "irons_spellbooks:tarnished_helmet",
+            "frame": "task",
+        },
+        "gleaming_gold_crown": {
+            "parent": f"{MOD_ID}:tarnished_crown",
+            "icon": f"{MOD_ID}:gleaming_gold_crown",
+            "item": f"{MOD_ID}:gleaming_gold_crown",
+            "frame": "goal",
+        },
+        "ember_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:ember_crown",
+            "item": f"{MOD_ID}:ember_crown",
+            "frame": "goal",
+        },
+        "frost_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:frost_crown",
+            "item": f"{MOD_ID}:frost_crown",
+            "frame": "goal",
+        },
+        "sylvan_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:sylvan_crown",
+            "item": f"{MOD_ID}:sylvan_crown",
+            "frame": "goal",
+        },
+        "thunder_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:thunder_crown",
+            "item": f"{MOD_ID}:thunder_crown",
+            "frame": "goal",
+        },
+        "holy_gold_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:holy_gold_crown",
+            "item": f"{MOD_ID}:holy_gold_crown",
+            "frame": "goal",
+        },
+        "evoker_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:evoker_crown",
+            "item": f"{MOD_ID}:evoker_crown",
+            "frame": "goal",
+        },
+        "watcher_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:watcher_crown",
+            "item": f"{MOD_ID}:watcher_crown",
+            "frame": "goal",
+        },
+        "fallen_angel_crown": {
+            "parent": f"{MOD_ID}:gleaming_gold_crown",
+            "icon": f"{MOD_ID}:fallen_angel_crown",
+            "item": f"{MOD_ID}:fallen_angel_crown",
+            "frame": "goal",
+        },
+        "void_echo": {
+            "parent": f"{MOD_ID}:{root_id}",
+            "icon": f"{MOD_ID}:{VOID_ECHO}",
+            "item": f"{MOD_ID}:{VOID_ECHO}",
+            "frame": "task",
+        },
+    }
+    expected_text = {
+        "addenda_root": {
+            "en_title": "Iron's Spells: Addenda",
+            "en_description": "Fill in the pages the spellbook left out.",
+            "zh_title": "铁魔法：补遗",
+            "zh_description": "把咒语书漏掉的页，补回去。",
+        },
+        "tarnished_crown": {
+            "en_title": "Broken Halberd, Iron Unrusted",
+            "en_description": "Obtain the Tarnished Crown.",
+            "zh_title": "折戟沉沙铁未销",
+            "zh_description": "获取黯淡皇冠。",
+        },
+        "gleaming_gold_crown": {
+            "en_title": "Washed and Polished, a Relic of a Bygone Age",
+            "en_description": "Use a gold ingot and arcane essence to make the tarnished crown gleam again.",
+            "zh_title": "自将磨洗认前朝",
+            "zh_description": "用金锭和奥术源质让褪色的皇冠重放光芒。",
+        },
+        "ember_crown": {
+            "en_title": "Embers Ever Burning",
+            "en_description": "Forge a Gleaming Gold Crown with Cinder Essence.",
+            "zh_title": "余烬长燃",
+            "zh_description": "用灰烬源质锻造闪耀金冠。",
+        },
+        "frost_crown": {
+            "en_title": "Frost Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "寒霜之冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "sylvan_crown": {
+            "en_title": "Sylvan Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "精灵花冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "thunder_crown": {
+            "en_title": "Thunder Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "苍雷之冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "holy_gold_crown": {
+            "en_title": "Holy Gold Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "神圣金冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "evoker_crown": {
+            "en_title": "Evoker Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "唤魔者之冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "watcher_crown": {
+            "en_title": "Watcher Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "守望者之冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "fallen_angel_crown": {
+            "en_title": "Fallen Angel Crown",
+            "en_description": "Coming soon...",
+            "zh_title": "堕天使之冠",
+            "zh_description": "（暂时还没有想好）",
+        },
+        "void_echo": {
+            "en_title": "Ripple in the Void",
+            "en_description": "Throw an amethyst shard into the void and collect the echo it sends back.",
+            "zh_title": "虚空涟漪",
+            "zh_description": "向虚空扔出一块紫水晶碎片，收集来自虚空的回响。",
+        },
+    }
+    en = load_json(ASSETS / MOD_ID / "lang" / "en_us.json") or {}
+    zh = load_json(ASSETS / MOD_ID / "lang" / "zh_cn.json") or {}
+    for adv_id, expected in expected_nodes.items():
+        advancement = load_json(advancement_dir / f"{adv_id}.json") or {}
+        display = advancement.get("display", {})
+        check(advancement.get("parent") == expected["parent"],
+              f"{adv_id}: parent is {expected['parent']}")
+        check(display.get("icon", {}).get("id") == expected["icon"],
+              f"{adv_id}: icon is {expected['icon']}")
+        check(display.get("frame") == expected["frame"],
+              f"{adv_id}: frame is {expected['frame']}")
+        check(item_predicate_items(advancement) == [expected["item"]],
+              f"{adv_id}: inventory_changed unlocks on obtaining {expected['item']}")
+    for adv_id, expected in expected_text.items():
+        advancement = load_json(advancement_dir / f"{adv_id}.json") or {}
+        display = advancement.get("display", {})
+        check(display.get("title", {}).get("translate") == f"advancements.{MOD_ID}.{adv_id}.title"
+              and display.get("description", {}).get("translate") == f"advancements.{MOD_ID}.{adv_id}.description",
+              f"{adv_id}: display title and description use the expected translation keys")
+        check(en.get(f"advancements.{MOD_ID}.{adv_id}.title") == expected["en_title"]
+              and en.get(f"advancements.{MOD_ID}.{adv_id}.description") == expected["en_description"],
+              f"{adv_id}: en_us title and description match the brief")
+        check(zh.get(f"advancements.{MOD_ID}.{adv_id}.title") == expected["zh_title"]
+              and zh.get(f"advancements.{MOD_ID}.{adv_id}.description") == expected["zh_description"],
+              f"{adv_id}: zh_cn title and description match the brief")
+        check(display.get("hidden") is False,
+              f"{adv_id}: advancement is visible in the tree")
+        check(display.get("show_toast") is True and display.get("announce_to_chat") is True,
+              f"{adv_id}: advancement shows a toast and announces in chat")
+
+
+def check_thunder_crown_tuning():
+    """1.1.1 balance: Thunder Crown is +20% by default and +40% in thunderstorms."""
+    item_source = (
+        ROOT / "src/main/java/com/ironpatch/ironsspells/item/ThunderCrownItem.java"
+    ).read_text(encoding="utf-8")
+    handler_source = (
+        ROOT / "src/main/java/com/ironpatch/ironsspells/event/ThunderCrownHandler.java"
+    ).read_text(encoding="utf-8")
+    for constant_name, value in (
+            ("MOVEMENT_SPEED_BONUS", "0.20"),
+            ("THUNDER_MOVEMENT_SPEED_BONUS", "0.40"),
+            ("ALL_DAMAGE_BONUS", "0.20"),
+            ("THUNDER_ALL_DAMAGE_BONUS", "0.40")):
+        check(
+            re.search(rf"\b{constant_name}\s*=\s*{re.escape(value)}D\s*;", item_source) is not None,
+            f"Thunder Crown: {constant_name} = {value}",
+        )
+    check(
+        "entity.level().isThundering()" in item_source
+        and "current.amount() != bonus" in item_source
+        and "updateMovementSpeed(entity, HEAD_SLOT.equals(slotContext.identifier()))" in item_source,
+        "Thunder Crown: curioTick gives +20% speed normally and switches the modifier to +40% in thunderstorms",
+    )
+    check(
+        "wearer.level().isThundering()" in handler_source
+        and "THUNDER_ALL_DAMAGE_BONUS" in handler_source
+        and "ALL_DAMAGE_BONUS" in handler_source
+        and "if (!wearer.level().isThundering())" not in handler_source,
+        "Thunder Crown: handler applies +20% all damage normally and +40% in thunderstorms",
+    )
+    for lang_code, expected in (
+            ("zh_cn", "佩戴后，移动速度 +20%，造成的全部伤害 +20%；雷雨天时这两项加成均提升至 +40%。"),
+            ("en_us", "Grants +20% movement speed and +20% all damage. During thunderstorms, both bonuses rise to +40%.")):
+        lang = load_json(ASSETS / MOD_ID / "lang" / f"{lang_code}.json") or {}
+        check(lang.get(f"tooltip.{MOD_ID}.thunder_crown.effect") == expected,
+              f"Thunder Crown: {lang_code} tooltip states the +20% / +40% bonuses")
+
+
 def check_evoker_spell_book_recipe():
     """0.4.1: the grimoire recipe, the top tag and the lectern integration."""
     recipe = load_json(RES / "data" / MOD_ID / "recipe" / "evoker_spell_book.json") or {}
@@ -534,7 +868,10 @@ def check_evoker_spell_book_recipe():
     check("LecternBlockEntity" in handler_source
           and "message.irons_spells_addenda.nameless_grimoire.unreadable" in handler_source,
           "evoker_spell_book: normal lectern right-click shows the unreadable message")
-    prompt_doc = ROOT / "docs" / "evocation_staff" / "gpt_nameless_grimoire_lectern_model_prompt.md"
+    prompt_doc = (
+        ROOT / "docs" / "art" / "evocation_staff"
+        / "gpt_nameless_grimoire_lectern_model_prompt.md"
+    )
     check(prompt_doc.is_file(),
           "evoker_spell_book: GPT lectern model description exists")
 
@@ -736,8 +1073,11 @@ def main() -> int:
     check_evocation_staff(holy_model.get("display", {}))
     check_high_seal()
     check_void_echo()
+    check_crimson_metal_ingot()
     check_evoker_spell_book_recipe()
     check_eight_school_achievements()
+    check_addenda_advancements()
+    check_thunder_crown_tuning()
     check(holy_model.get("texture_size") == [32, 32], "holy_cross: model declares a 32x32 texture")
     check(holy_model.get("gui_light") == "front", "holy_cross: GUI light is front (Iron's staff style)")
     check(holy_model.get("textures", {}).get("0") == HOLY_CROSS_TEXTURE_REF,
@@ -839,6 +1179,43 @@ def main() -> int:
                         for y in range(16)
                     )
                     check(symmetric, "golden_cross: silhouette is left/right symmetric")
+
+    candidate_a = (
+        ROOT / "docs" / "art" / "holy_gold_ingot_candidates"
+        / "holy_gold_ingot_candidate_a.png"
+    )
+    candidate_a_preview = (
+        ROOT / "docs" / "art" / "holy_gold_ingot_candidates"
+        / "holy_gold_ingot_candidate_a_preview.png"
+    )
+    holy_gold_tex = texture_path(f"{MOD_ID}:item/{HOLY_GOLD_INGOT}")
+    holy_gold_preview = ROOT / "docs" / "preview" / f"{HOLY_GOLD_INGOT}_icon.png"
+    if candidate_a.is_file() and holy_gold_tex.is_file():
+        with Image.open(candidate_a) as expected, Image.open(holy_gold_tex) as shipped:
+            check(
+                expected.size == shipped.size == (16, 16)
+                and expected.convert("RGBA").tobytes() == shipped.convert("RGBA").tobytes(),
+                "holy_gold_ingot: shipped icon matches candidate A (Faceted Holy Light) pixel-for-pixel",
+            )
+            colours = {colour for _, colour in shipped.convert("RGBA").getcolors(256)}
+            opaque_colours = {colour for colour in colours if colour[3] > 0}
+            check(
+                len(opaque_colours) == 96
+                and (255, 229, 148, 255) in colours
+                and (255, 251, 236, 255) in colours
+                and (238, 190, 83, 255) in colours
+                and (87, 155, 226, 255) in colours
+                and (212, 159, 234, 255) in colours
+                and (167, 178, 243, 255) in colours,
+                "holy_gold_ingot: candidate A has 96 opaque colours with the gold-to-amethyst-to-arcane-blue sheen",
+            )
+    if candidate_a_preview.is_file() and holy_gold_preview.is_file():
+        with Image.open(candidate_a_preview) as expected, Image.open(holy_gold_preview) as shipped:
+            check(
+                expected.size == shipped.size == (256, 256)
+                and expected.convert("RGBA").tobytes() == shipped.convert("RGBA").tobytes(),
+                "holy_gold_ingot: preview matches candidate A preview pixel-for-pixel",
+            )
 
     # -------------------------------------------------------- 0.2.2 wreaths --
     for wreath in (WREATH, MAGIC_WREATH):
@@ -987,26 +1364,20 @@ def main() -> int:
                     check(tile.getbbox() is not None,
                           f"{crown_id}: {face} tile is painted")
 
-        if info.get("recipe", True):
-            school_recipe = load_json(
-                RES / "data" / MOD_ID / "recipe" / f"{crown_id}.json") or {}
-            check(school_recipe.get("type") == "minecraft:smithing_transform",
-                  f"{crown_id}: recipe is a smithing transform")
-            check(school_recipe.get("template", {}).get("item") == info["rune"],
-                  f"{crown_id}: template is the school rune")
-            check(school_recipe.get("base", {}).get("item")
-                  == f"{MOD_ID}:{GLEAMING_GOLD_CROWN}",
-                  f"{crown_id}: base is the gleaming gold crown")
-            check(school_recipe.get("addition", {}).get("item") == info["material"],
-                  f"{crown_id}: addition is the school material")
-            check(school_recipe.get("result", {}).get("id")
-                  == f"{MOD_ID}:{crown_id}",
-                  f"{crown_id}: result is the school crown")
-        else:
-            check(
-                not (RES / "data" / MOD_ID / "recipe" / f"{crown_id}.json").exists(),
-                f"{crown_id}: deliberately has no smithing recipe yet",
-            )
+        school_recipe = load_json(
+            RES / "data" / MOD_ID / "recipe" / f"{crown_id}.json") or {}
+        check(school_recipe.get("type") == "minecraft:smithing_transform",
+              f"{crown_id}: recipe is a smithing transform")
+        check(school_recipe.get("template", {}).get("item") == info["rune"],
+              f"{crown_id}: template is the school rune")
+        check(school_recipe.get("base", {}).get("item")
+              == f"{MOD_ID}:{GLEAMING_GOLD_CROWN}",
+              f"{crown_id}: base is the gleaming gold crown")
+        check(school_recipe.get("addition", {}).get("item") == info["material"],
+              f"{crown_id}: addition is the school material")
+        check(school_recipe.get("result", {}).get("id")
+              == f"{MOD_ID}:{crown_id}",
+              f"{crown_id}: result is the school crown")
 
     # ----------------------------------------- 1.1.0 holy crown reputation mixin --
     mixin_config = load_json(RES / "irons_spells_addenda.mixins.json") or {}
@@ -1675,6 +2046,7 @@ def main() -> int:
             f"data/{MOD_ID}/recipe/copper_tome.json",
             f"data/{MOD_ID}/recipe/holy_cross.json",
             f"data/{MOD_ID}/recipe/holy_gold_ingot.json",
+            f"data/{MOD_ID}/recipe/{CRIMSON_METAL_INGOT}.json",
             f"data/{MOD_ID}/recipe/golden_cross.json",
             f"data/{MOD_ID}/recipe/wreath.json",
             f"data/{MOD_ID}/recipe/magic_wreath.json",
@@ -1689,6 +2061,18 @@ def main() -> int:
             f"data/{MOD_ID}/advancement/sakura_wreath_staff.json",
             f"data/{MOD_ID}/advancement/eight_school_books.json",
             f"data/{MOD_ID}/advancement/eight_school_staves.json",
+            f"data/{MOD_ID}/advancement/addenda_root.json",
+            f"data/{MOD_ID}/advancement/tarnished_crown.json",
+            f"data/{MOD_ID}/advancement/gleaming_gold_crown.json",
+            f"data/{MOD_ID}/advancement/ember_crown.json",
+            f"data/{MOD_ID}/advancement/frost_crown.json",
+            f"data/{MOD_ID}/advancement/sylvan_crown.json",
+            f"data/{MOD_ID}/advancement/thunder_crown.json",
+            f"data/{MOD_ID}/advancement/holy_gold_crown.json",
+            f"data/{MOD_ID}/advancement/evoker_crown.json",
+            f"data/{MOD_ID}/advancement/watcher_crown.json",
+            f"data/{MOD_ID}/advancement/fallen_angel_crown.json",
+            f"data/{MOD_ID}/advancement/void_echo.json",
             f"data/{MOD_ID}/recipe/sakura_wreath_staff.json",
             f"data/{MOD_ID}/recipe/wreath_staff_from_sakura.json",
             f"data/{MOD_ID}/tags/item/wreath_flowers.json",
@@ -1769,7 +2153,7 @@ def main() -> int:
             required.append(f"assets/{MOD_ID}/models/item/{crown_id}.json")
             required.append(f"assets/{MOD_ID}/textures/item/{crown_id}.png")
             required.append(f"assets/{MOD_ID}/textures/models/{crown_id}.png")
-        for material in (HOLY_GOLD_INGOT, GOLDEN_CROSS, HIGH_SEAL, VOID_ECHO):
+        for material in (HOLY_GOLD_INGOT, CRIMSON_METAL_INGOT, GOLDEN_CROSS, HIGH_SEAL, VOID_ECHO):
             required.append(f"assets/{MOD_ID}/models/item/{material}.json")
             required.append(f"assets/{MOD_ID}/textures/item/{material}.png")
         required.append(f"data/{MOD_ID}/loot_modifiers/high_seal_from_archevoker.json")
@@ -1824,6 +2208,12 @@ def main() -> int:
         check(
             b"holy_gold_ingot" in mod_items and b"golden_cross" in mod_items,
             "item registry contains the two 0.2.1 material ids",
+        )
+        check(
+            b"crimson_metal_ingot" in mod_items
+            and b"CRIMSON_METAL_INGOT" in mod_items
+            and b"CRIMSON_METAL_INGOT" in creative_tabs,
+            "item registry and creative tab expose the Crimson Metal Ingot",
         )
         check(
             b"spellbook_materials" in creative_tabs
@@ -1984,13 +2374,15 @@ def main() -> int:
             and b"ThunderCrownItem" in thunder_crown_item
             and b"SchoolCrownItem" in thunder_crown_item
             and b"MOVEMENT_SPEED_BONUS" in thunder_crown_item
+            and b"THUNDER_MOVEMENT_SPEED_BONUS" in thunder_crown_item
             and b"ALL_DAMAGE_BONUS" in thunder_crown_item
+            and b"THUNDER_ALL_DAMAGE_BONUS" in thunder_crown_item
             and b"MOVEMENT_SPEED" in thunder_crown_item
             and b"addTransientModifier" in thunder_crown_item
             and b"isThundering" in thunder_crown_item
             and b"onUnequip" in thunder_crown_item
             and b"Equipable" not in thunder_crown_item,
-            "ThunderCrownItem handles the thunderstorm movement modifier and unequip cleanup",
+            "ThunderCrownItem keeps the 20% / 40% speed constants, weather refresh and unequip cleanup",
         )
         check(
             b"ThunderCrownHandler" in main_class
@@ -2000,7 +2392,7 @@ def main() -> int:
             and b"isWornInHeadBy" in thunder_crown_handler
             and b"isThundering" in thunder_crown_handler
             and b"THUNDER_CROWN" in thunder_crown_handler,
-            "ThunderCrownHandler applies the +10% all-damage bonus while thundering",
+            "ThunderCrownHandler applies the weather-dependent +20% / +40% all-damage bonus",
         )
         check(
             b"HolyGoldCrownItem" in mod_items
@@ -2142,7 +2534,7 @@ def main() -> int:
             "CrownImmunityHandler mirrors Fireward Ring: cancels IS_FIRE and clears fire for the Ember Crown",
         )
         check(
-            'version = "1.1.0"' in mods_toml
+            'version = "1.1.1"' in mods_toml
             and "Ember Crown" in mods_toml
             and "Frost Crown" in mods_toml
             and "Sylvan Crown" in mods_toml
@@ -2151,8 +2543,10 @@ def main() -> int:
             and "Evoker Crown" in mods_toml
             and "Watcher Crown" in mods_toml
             and "Void Echo" in mods_toml
+            and "Crimson Metal Ingot" in mods_toml
+            and "advancement tree" in mods_toml
             and "irons_spells_addenda.mixins.json" in mods_toml,
-            "mods.toml reports version 1.1.0, the school crowns and the mixin config",
+            "mods.toml reports version 1.1.1, the school crowns, Crimson Metal Ingot and the advancement tree",
         )
         check(
             b"WREATH" in creative_tabs and b"MAGIC_WREATH" in creative_tabs,

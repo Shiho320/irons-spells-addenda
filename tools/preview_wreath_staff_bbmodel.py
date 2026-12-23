@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # The 0.3.0 Blockbench model is retired from the runtime; preview the archived
 # Java export instead.  The shipped item is previewed by
 # tools/preview_wreath_staff_code_model.py.
-MODEL = ROOT / "docs/wreath_staff/wreath_staff_java/assets/irons_spells_patch/models/item/wreath_staff_botanical.json"
-TEXTURE = ROOT / "docs/wreath_staff/wreath_staff_java/assets/irons_spells_patch/textures/item/wreath_staff_botanical.png"
-DOCS = ROOT / "docs/wreath_staff/wreath_staff_java/legacy"
+MODEL = ROOT / "docs/art/wreath_staff/wreath_staff_java/assets/irons_spells_patch/models/item/wreath_staff_botanical.json"
+TEXTURE = ROOT / "docs/art/wreath_staff/wreath_staff_java/assets/irons_spells_patch/textures/item/wreath_staff_botanical.png"
+DOCS = ROOT / "docs/art/wreath_staff/wreath_staff_java/legacy"
 
 
 def main() -> None:

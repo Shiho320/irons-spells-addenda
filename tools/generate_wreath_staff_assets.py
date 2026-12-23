@@ -3,7 +3,7 @@
 
 The runtime Wreath Staff is code-driven since 0.3.1 (see
 ``docs/irons_staff_models/code_driven_staff_models.md``).  Running *this* script only writes an
-archived copy under ``docs/wreath_staff/wreath_staff_java/legacy15/`` so the retired card
+archived copy under ``docs/art/wreath_staff/wreath_staff_java/legacy15/`` so the retired card
 build stays reproducible; it never touches the shipped resources.
 
 Generate the Wreath Staff model in the style of Hazen's "Blossom of the Enchantress".
@@ -12,7 +12,7 @@ That staff (``ref/hazennstuff-1.4.0.14.jar``) is a 1-wide haft plus *flat alpha
 cards*: one big silhouette card, petal cards fanning around a gem, a star plane
 behind the gem, bandage rings on the grip and a finial at the pommel.  This
 generator rebuilds the Wreath Staff with the same vocabulary while following
-``docs/wreath_staff/reference_wreath_staff_concept.jpg``: thin haft, open vine loop with
+``docs/art/wreath_staff/reference_wreath_staff_concept.jpg``: thin haft, open vine loop with
 petals, floating crystal with a star halo, lavender blossoms.
 
 Output: a 21-element vanilla JSON model + a 64x64 cut-out skin.
@@ -34,7 +34,7 @@ from holy_cross_render import render_model
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "src" / "main" / "resources"
 ASSETS = RES / "assets" / "irons_spells_addenda"
-LEGACY = ROOT / "docs" / "wreath_staff" / "wreath_staff_java" / "legacy15"
+LEGACY = ROOT / "docs" / "art" / "wreath_staff" / "wreath_staff_java" / "legacy15"
 MODEL_PATH = LEGACY / "wreath_staff.json"
 TEXTURE_PATH = LEGACY / "wreath_staff.png"
 TEXTURE_REF = "irons_spells_addenda:item/wreath_staff"
@@ -488,7 +488,7 @@ def main() -> None:
     print(f"Generated {TEXTURE_PATH.relative_to(ROOT)} ({TEXTURE_PATH.stat().st_size} bytes)")
     print(f"Generated {MODEL_PATH.relative_to(ROOT)} "
           f"({len(model['elements'])} elements, {MODEL_PATH.stat().st_size} bytes)")
-    print("Generated docs/wreath_staff/wreath_staff_java/legacy15/preview/*.png")
+    print("Generated docs/art/wreath_staff/wreath_staff_java/legacy15/preview/*.png")
 
 
 if __name__ == "__main__":

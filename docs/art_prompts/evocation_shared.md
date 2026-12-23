@@ -79,7 +79,7 @@
    `tools/generate_evocation_staff_assets.py`。
 2. 保持 UV 在 0–16 模型空间；`texture_size` 与实际 PNG 尺寸一致（64×64）。
 3. 跑 `.\gradlew.bat build --offline` 和
-   `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.0.jar`。
+   `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar`。
 4. 进游戏确认：物品栏图标、GUI 3D 视角、第一/第三人称、地面/展示框、
    右键「你无法解读书上的文字……」提示、打开书页/符文/链条动画。
 5. 新版魔典法杖是混合 BEWLR（book pages/runes code-driven）；
@@ -92,7 +92,7 @@
 > **GPT 交付的是 Minecraft 模型 JSON（以及生成器/渲染器代码），不是图片**；
 > 这两张只作为设计参考，正式提示词见 [无名魔典](nameless_grimoire.md) 与 [魔典法杖](grimoire_staff.md)。
 
-![无名魔典艺术设计（Gemini）](../evocation_staff/reference_nameless_grimoire_art.jpg)
+![无名魔典艺术设计（Gemini）](../art/evocation_staff/reference_nameless_grimoire_art.jpg)
 
 **图1：无名魔典**
 
@@ -100,7 +100,7 @@
 - 正式模型/图标要把它转成 Iron's 原版法术书的像素风：16×16 图标 + 64×64 闭合书本皮肤；
 - 不要照搬写实皮革纹理、烛光/桌面/墨水瓶，也不要把封面上的拉丁文原样画进去（用抽象金色字符代替）。
 
-![魔典法杖艺术设计（Gemini）](../evocation_staff/reference_arcane_grimoire_staff_art.jpg)
+![魔典法杖艺术设计（Gemini）](../art/evocation_staff/reference_arcane_grimoire_staff_art.jpg)
 
 **图2：魔典法杖**
 

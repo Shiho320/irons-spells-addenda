@@ -48,11 +48,12 @@
 | 新增 | 守望者之冠（Watcher Crown） | `watcher_crown` | [watcher_crown.md](watcher_crown.md) |
 | 新增 | 堕天使之冠（Fallen Angel Crown） | `fallen_angel_crown` | [fallen_angel_crown.md](fallen_angel_crown.md) |
 | 12 | 虚空回响（Void Echo） | `void_echo` | [void_echo.md](void_echo.md) |
+| 新增 | 绯红金属锭（Crimson Metal Ingot） | `crimson_metal_ingot` | [crimson_metal_ingot.md](crimson_metal_ingot.md) |
 
 ## 适用范围
 
 - 拆分范围是原 `art-prompts.md` 内的提示词；它没有为落樱手杖或三把 AI 娘化彩蛋法杖单独写提示词，
-  这些物品的设定与设计记录仍见 `docs/ai_chan_staff/`、`docs/wreath_staff/`、`docs/staff_acceptance/`
+  这些物品的设定与设计记录仍见 `docs/art/ai_chan_staff/`、`docs/art/wreath_staff/`、`docs/art/staff_acceptance/`
   等对应目录。
 - `gleaming_gold_crown.md` 同时是八顶学派皇冠的结构底稿；各学派文件只列自己的材质色板、提示词和
   该变体的落地说明，避免在八处重复同一份 UV/模型规范。

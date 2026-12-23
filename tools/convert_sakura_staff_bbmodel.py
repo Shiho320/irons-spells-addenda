@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recreate the legacy Sakura Staff export for comparison.
 
-Archived source: ``docs/sakura_staff/sakura_staff_java/sakura_wreath_staff_all_tender_twigs.bbmodel``
+Archived source: ``docs/art/sakura_staff/sakura_staff_java/sakura_wreath_staff_all_tender_twigs.bbmodel``
 (Blockbench Java Block/Item project, 201 cuboids, two 128x128 embedded atlases).
 
 The Sakura Staff is a skin of the Wreath Staff: identical geometry, identical
@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-BBMODEL = ROOT / "docs" / "sakura_staff" / "sakura_staff_java" / "sakura_wreath_staff_all_tender_twigs.bbmodel"
+BBMODEL = ROOT / "docs" / "art" / "sakura_staff" / "sakura_staff_java" / "sakura_wreath_staff_all_tender_twigs.bbmodel"
 ASSETS = ROOT / "build" / "legacy_sakura" / "assets" / "irons_spells_addenda"
 MODEL_PATH = ASSETS / "models" / "item" / "sakura_wreath_staff.json"
 TEXTURE_DIR = ASSETS / "textures" / "item"
@@ -121,7 +121,7 @@ def main() -> None:
                                  "scale": [0.5, 0.5, 0.5]})
 
     model = {
-        "credit": "Made for Iron's Spells: Addenda (Blockbench project: docs/sakura_staff/sakura_staff_java)",
+        "credit": "Made for Iron's Spells: Addenda (Blockbench project: docs/art/sakura_staff/sakura_staff_java)",
         "texture_size": [width, width],
         "gui_light": "front",
         "textures": textures,

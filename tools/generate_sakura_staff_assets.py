@@ -2,7 +2,7 @@
 
 The original Sakura model has plum wood, yellow-green tender twigs, pink young
 leaves and ivory stamens. Its 201-element UV layout is archived in
-docs/sakura_staff/sakura_staff_java. The current staff shares the 159-element wreath body
+docs/art/sakura_staff/sakura_staff_java. The current staff shares the 159-element wreath body
 and faceted crystal. Use their actual texels as masks for the new materials.
 
 Run with Python and Pillow. Pass --check to compare without writing.

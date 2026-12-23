@@ -14,11 +14,11 @@
   `EvocationStaffOrnaments` / `EvocationStaffClientExtensions`；`ClientSetup` 注册 body 额外模型。
 - **预览**：`docs/preview/evocation_staff_model.png`、`evocation_staff_firstperson.png`、
   `evocation_staff_gui_slot.png`、`evocation_staff_texture.png`、`evocation_staff_pages.png`。
-- **提示词**：[gpt_evocation_staff_model_prompt.md](../evocation_staff/gpt_evocation_staff_model_prompt.md)（见下方「魔典法杖：GPT 模型 JSON 提示词」）。
+- **提示词**：[gpt_evocation_staff_model_prompt.md](../art/evocation_staff/gpt_evocation_staff_model_prompt.md)（见下方「魔典法杖：GPT 模型 JSON 提示词」）。
 
 ## 魔典法杖：GPT 模型 JSON 提示词（混合 BEWLR）
 
-> 完整提示词：[gpt_evocation_staff_model_prompt.md](../evocation_staff/gpt_evocation_staff_model_prompt.md)。
+> 完整提示词：[gpt_evocation_staff_model_prompt.md](../art/evocation_staff/gpt_evocation_staff_model_prompt.md)。
 > 交付物是 `builtin/entity` 外壳 JSON + 静态 body JSON + 代码驱动书页/符文 + 生成器，不是图片。
 > 关键：杖头是**打开的书**；body 无 `display`；书页/符文由 BEWLR 绘制；
 > 不改物品 ID/配方/进度/属性/右键行为/语言键；不加 GeckoLib。

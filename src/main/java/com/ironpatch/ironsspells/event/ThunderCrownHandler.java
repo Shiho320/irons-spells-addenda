@@ -7,12 +7,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
- * Applies the Thunder Crown's +10% all-damage bonus during thunderstorms.
+ * Applies the Thunder Crown's all-damage bonus: +20% normally, rising to +40%
+ * during thunderstorms.
  *
  * <p>Uses {@link LivingDamageEvent.Pre} so the bonus applies to the final
  * outgoing damage of every damage type (melee, spells, projectiles, etc.),
  * rather than only changing the attack-damage attribute. The movement-speed
- * half of the weather effect lives in {@link ThunderCrownItem#curioTick}.</p>
+ * half of the effect lives in {@link ThunderCrownItem#curioTick}.</p>
  */
 public final class ThunderCrownHandler {
     private ThunderCrownHandler() {
@@ -26,13 +27,12 @@ public final class ThunderCrownHandler {
         if (!(sourceEntity instanceof LivingEntity wearer)) {
             return;
         }
-        if (!wearer.level().isThundering()) {
-            return;
-        }
         if (!ModItems.THUNDER_CROWN.get().isWornInHeadBy(wearer)) {
             return;
         }
-        float bonus = (float) ThunderCrownItem.ALL_DAMAGE_BONUS;
+        float bonus = (float) (wearer.level().isThundering()
+                ? ThunderCrownItem.THUNDER_ALL_DAMAGE_BONUS
+                : ThunderCrownItem.ALL_DAMAGE_BONUS);
         event.setNewDamage(event.getNewDamage() * (1.0F + bonus));
     }
 }

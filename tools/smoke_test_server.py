@@ -2,8 +2,8 @@
 """Headless smoke test for the dev server (RCON).
 
 Validates that the Copper-Shell Tome, Thunder Tome, Holy Cross, Wreath Staff,
-Ender Scepter, Holy Gold Ingot, Golden Cross, the nine 1.1.0 crowns, Void Echo,
-Wreath and Magic Wreath are registered, that the tomes and crowns carry their spell
+Ender Scepter, Holy Gold Ingot, Crimson Metal Ingot, Golden Cross, the nine 1.1.0
+crowns, Void Echo, Wreath and Magic Wreath are registered, that the tomes and crowns carry their spell
 containers, that the three staves are part of Iron's
 #irons_spellbooks:staff tag (and not the Curios spellbook/ring tags), that the
 two tomes are part of #curios:spellbook, and that the nine crowns plus both
@@ -180,6 +180,7 @@ def main() -> int:
         # 3) the 0.2.1 materials / 0.2.2 wreaths / 0.3.0 staff are registered
         for item_id, display_name in (
             ("holy_gold_ingot", "Holy Gold Ingot"),
+            ("crimson_metal_ingot", "Crimson Metal Ingot"),
             ("golden_cross", "Golden Cross"),
             ("wreath", "Wreath"),
             ("magic_wreath", "Magic Wreath"),

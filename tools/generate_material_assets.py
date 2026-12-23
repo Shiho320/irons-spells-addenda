@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate the 0.2.1 Holy Gold Ingot and Golden Cross item sprites.
+"""Generate the Holy Gold Ingot and Golden Cross item sprites.
 
 The two items are 16x16 pixel-art crafting materials in Iron's Spells' icon
-style: a pale holy-gold ingot stamped with a small cross, and a gilded Latin
-cross with an emerald at its centre and a short amethyst grip.
+style.  Since 1.1.1 the Holy Gold Ingot ships candidate A, "Faceted Holy
+Light": a pale holy-gold ingot whose long bevel reflects amethyst, lilac and
+arcane blue.  The Golden Cross remains a gilded Latin cross with an emerald
+at its centre and a short amethyst grip.
 
 Run:
     python tools/generate_material_assets.py
@@ -14,6 +16,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from PIL import Image
+
+from generate_holy_gold_ingot_candidates import make_faceted_holy_light
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src" / "main" / "resources" / "assets" / "irons_spells_addenda"
@@ -48,48 +52,12 @@ def _px(image: Image.Image, x: int, y: int, color) -> None:
 
 
 def make_holy_gold_ingot() -> Image.Image:
-    # Hand-authored ingot silhouette (16x16).  Each letter is a palette slot:
-    # A outline, B shadow, C gold, D soft shadow, E light, F pale, G highlight,
-    # H mid tone.
-    rows = (
-        "................",
-        "................",
-        "..........AA....",
-        ".......AAABBA...",
-        "....AAACCCCCCA..",
-        ".AAABCCCCCCCCBD.",
-        "AECCCCCCCCCCEECD",
-        "ABECCCCCCEEECFBD",
-        "ABCECCEEECGFFFBD",
-        "ABCBHECGFFFFGBBD",
-        "AGCBCGFFFFGBBDD.",
-        ".AGBCGFFGGDDD...",
-        "..AGBGGDDD......",
-        "...AADD.........",
-        "................",
-        "................",
-    )
-    palette = {
-        "A": GOLD_DEEP,
-        "B": GOLD_SHADOW,
-        "C": GOLD,
-        "D": GOLD_SHADOW,
-        "E": GOLD_LIGHT,
-        "F": GOLD_PALE,
-        "G": IVORY,
-        "H": GOLD_MID,
-    }
+    """Return candidate A ("Faceted Holy Light"), adopted as the 1.1.1 icon."""
+    pixels = make_faceted_holy_light()
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y, row in enumerate(rows):
-        for x, symbol in enumerate(row):
-            if symbol != ".":
-                _px(image, x, y, palette[symbol])
-
-    # A single pale glint suggests the holy treatment without turning the
-    # ingot into a cross-shaped icon.
-    _px(image, 6, 5, IVORY)
-    _px(image, 7, 5, GOLD_PALE)
-    _px(image, 5, 6, GOLD_LIGHT)
+    for y, row in enumerate(pixels):
+        for x, pixel in enumerate(row):
+            image.putpixel((x, y), pixel)
     return image
 
 

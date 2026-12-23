@@ -1,0 +1,32 @@
+{
+  "parent": "irons_spells_addenda:gleaming_gold_crown",
+  "display": {
+    "icon": {
+      "id": "irons_spells_addenda:holy_gold_crown"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.holy_gold_crown.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.holy_gold_crown.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "irons_spells_addenda:holy_gold_crown"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

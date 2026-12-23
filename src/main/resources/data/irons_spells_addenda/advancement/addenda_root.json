@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.irons_spells_addenda.addenda_root.title"
+    },
+    "description": {
+      "translate": "advancements.irons_spells_addenda.addenda_root.description"
+    },
+    "background": "minecraft:textures/block/bookshelf.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

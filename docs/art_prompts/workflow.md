@@ -27,7 +27,7 @@
 
    ```powershell
    .\gradlew.bat build --offline
-   python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.0.jar
+   python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar
    ```
 
 7. 进游戏验收：

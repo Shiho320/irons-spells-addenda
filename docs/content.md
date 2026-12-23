@@ -7,12 +7,80 @@
 > 按版本从新到旧整理；每个物品下分别列出获取方式、属性、材质/模型与相关成就。
 > 详细配方截图、模型预览和生成脚本见对应小节与本目录。
 
+## 1.1.1：成就树、绯红金属锭与相关调整（已完成）
+
+> 1.1.1 新增本模组第一棵独立的成就树「铁魔法：补遗」，共 12 个成就；
+> 同时实装绯红金属锭，补上堕天使之冠的锻造配方，调整苍雷之冠的常态/雷雨数值，
+> 并把神圣金锭图标换为候选 A「Faceted Holy Light」。
+> 验证记录见 [validation.md](validation.md)，中英文发布说明见
+> [release_notes/1.1.1.md](release_notes/1.1.1.md)。
+
+### 成就树：铁魔法：补遗
+
+根节点「铁魔法：补遗」没有父节点，单独形成进度树标签页，玩家进入世界后由
+`minecraft:tick` 默认解锁。根节点使用原版书架贴图作背景，图标为书与笔
+（`minecraft:writable_book`）；其余节点使用对应物品图标。
+
+| 进度 ID | 成就 | 英文名 | 父节点 | 解锁条件 | 描述（中 / 英） |
+| --- | --- | --- | --- | --- | --- |
+| `addenda_root` | 铁魔法：补遗 | Iron's Spells: Addenda | 无（根节点） | 默认解锁 | 把咒语书漏掉的页，补回去。<br>Fill in the pages the spellbook left out. |
+| `tarnished_crown` | 折戟沉沙铁未销 | Broken Halberd, Iron Unrusted | `addenda_root` | 获取黯淡皇冠（`irons_spellbooks:tarnished_helmet`） | 获取黯淡皇冠。<br>Obtain the Tarnished Crown. |
+| `gleaming_gold_crown` | 自将磨洗认前朝 | Washed and Polished, a Relic of a Bygone Age | `tarnished_crown` | 获取闪耀金冠（`irons_spells_addenda:gleaming_gold_crown`） | 用金锭和奥术源质让褪色的皇冠重放光芒。<br>Use a gold ingot and arcane essence to make the tarnished crown gleam again. |
+| `ember_crown` | 余烬长燃 | Embers Ever Burning | `gleaming_gold_crown` | 获取余烬之冠（`irons_spells_addenda:ember_crown`） | 用灰烬源质锻造闪耀金冠。<br>Forge a Gleaming Gold Crown with Cinder Essence. |
+| `frost_crown` | 寒霜之冠 | Frost Crown | `gleaming_gold_crown` | 获取寒霜之冠（`irons_spells_addenda:frost_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `sylvan_crown` | 精灵花冠 | Sylvan Crown | `gleaming_gold_crown` | 获取精灵花冠（`irons_spells_addenda:sylvan_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `thunder_crown` | 苍雷之冠 | Thunder Crown | `gleaming_gold_crown` | 获取苍雷之冠（`irons_spells_addenda:thunder_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `holy_gold_crown` | 神圣金冠 | Holy Gold Crown | `gleaming_gold_crown` | 获取神圣金冠（`irons_spells_addenda:holy_gold_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `evoker_crown` | 唤魔者之冠 | Evoker Crown | `gleaming_gold_crown` | 获取唤魔者之冠（`irons_spells_addenda:evoker_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `watcher_crown` | 守望者之冠 | Watcher Crown | `gleaming_gold_crown` | 获取守望者之冠（`irons_spells_addenda:watcher_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `fallen_angel_crown` | 堕天使之冠 | Fallen Angel Crown | `gleaming_gold_crown` | 获取堕天使之冠（`irons_spells_addenda:fallen_angel_crown`） | （暂时还没有想好）<br>Coming soon... |
+| `void_echo` | 虚空涟漪 | Ripple in the Void | `addenda_root` | 获取虚空回响（`irons_spells_addenda:void_echo`） | 向虚空扔出一块紫水晶碎片，收集来自虚空的回响。<br>Throw an amethyst shard into the void and collect the echo it sends back. |
+
+- 进度 JSON 位于 `data/irons_spells_addenda/advancement/`；除根节点的 `minecraft:tick` 外，
+  其余 11 条物品条件都是
+  `minecraft:inventory_changed` 的 `conditions.items` 判定，与现有进度一致。
+- 框架：根节点、折戟沉沙铁未销、虚空涟漪为 `task`，自将磨洗认前朝、余烬长燃与
+  七顶学派皇冠的成就为 `goal`；十二条进度都 `hidden: false`、`show_toast: true`、`announce_to_chat: true`。
+- 寒霜之冠、精灵花冠、苍雷之冠、神圣金冠、唤魔者之冠、守望者之冠、堕天使之冠七条成就是占位：
+  成就名暂时直接采用物品名，中英文描述统一为「（暂时还没有想好）」/ `Coming soon...`。
+- 折戟沉沙铁未销、自将磨洗认前朝两个成就名取自杜牧《赤壁》：
+  「折戟沉沙铁未销，自将磨洗认前朝。」原文用字如此。
+- 中英文标题与描述写在 `assets/irons_spells_addenda/lang/zh_cn.json` / `en_us.json`。
+
+### 绯红金属锭（Crimson Metal Ingot，`irons_spells_addenda:crimson_metal_ingot`）
+
+![绯红金属锭图标](preview/crimson_metal_ingot_icon.png)
+
+- `UNCOMMON`、堆叠 64；纯合成材料，不是 Curios / 装备，没有额外效果或法术槽；
+  主创造页与 Iron's materials 页可见。
+- **获取**：工作台 3×3，四角奥术源质、四边铁锭、中心猩红精华瓶；与神圣金锭的相对位置相同：
+
+  ```text
+  奥术源质    铁锭        奥术源质
+  铁锭        猩红精华瓶  铁锭
+  奥术源质    铁锭        奥术源质
+  ```
+
+  `irons_spellbooks:arcane_essence` ×4 + `minecraft:iron_ingot` ×4 +
+  `irons_spellbooks:blood_vial` ×1 → `irons_spells_addenda:crimson_metal_ingot` ×1。
+- **用途**：与猩红符文、闪耀金冠在锻造台合成为**堕天使之冠**：
+  `irons_spellbooks:blood_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spells_addenda:crimson_metal_ingot` → `irons_spells_addenda:fallen_angel_crown`；
+  也是后续「堕天十字」（猩红法杖）的材料。
+- **初版图标（候选 B）**：16×16 硬边像素，沿用神圣金锭的斜置锭形；暗绯红金属主体配
+  酒红阴影、浅玫瑰高光，锭身中部偏右下的受光带里嵌着洋红与紫红色的奥术反应带
+  （`#C44FA3` / `#6B3A73`）；8 种不透明色与透明背景。由
+  `tools/generate_crimson_metal_ingot_assets.py` 生成，预览为
+  [crimson_metal_ingot_icon.png](preview/crimson_metal_ingot_icon.png)；
+  设计 brief、调色板与中英文提示词见
+  [crimson_metal_ingot.md](art_prompts/crimson_metal_ingot.md)。
+
 ## 1.1.0：黯淡皇冠锻造升级与虚空回响（已完成）
 
 > 1.1.0 已实装九顶皇冠：**闪耀金冠**，以及炽焰/冰霜/自然/雷霆/神圣/唤魔/末影/猩红八顶学派皇冠
 > **余烬之冠 / 寒霜之冠 / 精灵花冠 / 苍雷之冠 / 神圣金冠 / 唤魔者之冠 / 守望者之冠 / 堕天使之冠**。
 > 同时已实装材料**虚空回响 / Void Echo**：把紫水晶碎片丢入虚空，它会转化为虚空回响并向上漂浮。
-> 1.1.0 正式版已完成；九冠成就属于后续路线；堕天使之冠当前暂未添加锻造配方。
+> 1.1.0 正式版已完成；当时没有进度、堕天使之冠也没有配方的缺口已在 1.1.1 补齐。
 > 以下只列当前已实装物品，规划见 [roadmap.md](roadmap.md)。
 
 ### 共同规则
@@ -121,8 +189,9 @@
 ![苍雷之冠图标](preview/thunder_crown_icon.png)
 
 - 基础效果 + **+10% 雷霆法术强度**；
-- 专属效果：世界天气为 `thunder` 时，**移动速度 +10%**，且**造成的全部伤害 +10%**
-  （近战、法术、箭矢等全部伤害来源）；非雷雨天气或卸下皇冠后效果消失；
+- 专属效果：佩戴时常态下**移动速度 +20%**，且**造成的全部伤害 +20%**；
+  雷雨天（世界天气为 `thunder`）这两项加成均提升至 **+40%**（近战、法术、箭矢等全部伤害来源）；
+  卸下皇冠后效果消失（1.1.1 平衡调整）；
 - 合成：`irons_spellbooks:lightning_rune` + `irons_spells_addenda:gleaming_gold_crown` +
   `irons_spellbooks:energized_core`（锻造台）；
 - 初版材质：沿用同一剪影和 UV，但**不再保留金色主体**；整套配色取自闪电符文与充能核心：
@@ -184,8 +253,8 @@
   `LivingDamageEvent.Post` 中读取最终实际伤害（已过护甲、药水和其它减伤），
   若伤害来源的实体是佩戴者且目标不是佩戴者本人，就为佩戴者 `heal` 该次伤害的 15%；
   治疗不会超过最大生命值。近战、投射物及能追溯到佩戴者的法术伤害都覆盖；
-- 当前**没有合成配方**：仅可在创造模式物品栏或通过命令获得。配方留待堕天十字
-  （猩红法杖）与猩红线的专属材料确定后再补；
+- **合成**（1.1.1 起）：`irons_spellbooks:blood_rune` + `irons_spells_addenda:gleaming_gold_crown` +
+  `irons_spells_addenda:crimson_metal_ingot`（锻造台）；绯红金属锭的合成见 1.1.1 小节；
 - 初版材质：沿用同一剪影和 UV；整套配色取自 Iron's 的猩红精华（`blood_vial`，
   游戏内显示名「猩红精华瓶」）中的暗红色阶：
   深酒红描边（`#321E21` / `#420000` / `#5B0716` / `#802D4E`）、
@@ -196,9 +265,10 @@
 
 **苍雷、神圣、唤魔、守望者、堕天使的实现**
 
-- **苍雷之冠**：`ThunderCrownItem.curioTick` 在 `head` 槽且 `level.isThundering()` 时给佩戴者
-  添加临时移动速度修饰符，天气转晴或卸下时移除；`ThunderCrownHandler` 在
-  `LivingDamageEvent.Pre` 中检查攻击者是佩戴者且处于雷雨天气，再把该次最终伤害乘以 1.10；
+- **苍雷之冠**：`ThunderCrownItem.curioTick` 在 `head` 槽始终维持临时移动速度修饰符，
+  常态为 +20%，`level.isThundering()` 时切换为 +40%，离开头饰槽或卸下时移除；
+  `ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中检查攻击者是佩戴者，再按天气把该次
+  最终伤害乘以 1.20（雷雨天为 1.40）；
 - **神圣金冠**：`ModAttributes` 注册可同步的玩家属性
   `irons_spells_addenda:villager_reputation`（0–1024），神圣金冠在 Curios `head` 槽以
   `ADD_VALUE` 提供 +75；`VillagerReputationMixin` 在 `Villager#updateSpecialPrices` 中把该属性
@@ -215,7 +285,7 @@
 - **堕天使之冠**：`FallenAngelCrownHandler` 在 `LivingDamageEvent.Post` 中检查最终伤害来源；
   佩戴者造成伤害后回复最终伤害的 15%。`FallenAngelCrownItem` 提供 `LIFESTEAL_FRACTION`
   常量与 `SchoolCrownItem` 的属性接入，+10% 猩红法术强度由 `AttributeRegistry.BLOOD_SPELL_POWER` 提供；
-  该物品没有配方 JSON，不属于任何锻造配方产物。
+  1.1.1 起其配方 JSON 为 `fallen_angel_crown.json`（猩红符文 / 闪耀金冠 / 绯红金属锭）。
 
 ### 虚空回响（Void Echo，`irons_spells_addenda:void_echo`）
 
@@ -237,7 +307,7 @@
   十种不透明色为 `#150C2B` / `#332054` / `#593485` / `#9253C7` / `#D391F6` /
   `#F5DDFF` / `#496588` / `#388480` / `#74CFBA` / `#C3FFDF`。
   图标使用 `minecraft:item/generated` 模型，由 `tools/generate_void_echo_assets.py` 生成；
-  来源为 [候选 E](void_echo_candidates/void_echo_e.png)；正式美术 brief 与设计想法见
+  来源为 [候选 E](art/void_echo_candidates/void_echo_e.png)；正式美术 brief 与设计想法见
   [void_echo.md](art_prompts/void_echo.md)。
 
 ## 0.4.3 AI 娘化彩蛋法杖（已完成）
@@ -313,8 +383,8 @@
   藏青杖身 + 金花印、蓝白螺旋下段、宝石杖尾 + 银色小锚；
 - 环心蓝宝石（2.9×4.0×0.85）由 `DeepseekStaffRenderer` 全亮绘制，呼吸 ±4%；
   宝石不悬浮，金爪留在 body；
-- 设计稿见 [deepseek_staff_design.md](ai_chan_staff/deepseek/deepseek_staff_design.md)，
-  模型提示词见 [gpt_model_prompt.md](ai_chan_staff/deepseek/gpt_model_prompt.md)。
+- 设计稿见 [deepseek_staff_design.md](art/ai_chan_staff/deepseek/deepseek_staff_design.md)，
+  模型提示词见 [gpt_model_prompt.md](art/ai_chan_staff/deepseek/gpt_model_prompt.md)。
 
 ### 白龙应声杖（Staff of the Answering Wyrm，`irons_spells_addenda:gpt_staff`）
 
@@ -341,8 +411,8 @@
 - 乳白双角、Y 形银托、右角白玫瑰与银扣垂下的紫晶短链、淡紫蝙蝠翼、
   黑色编绳握把、深紫杖身 + 两道白缠带、三片淡紫鳞的龙尾钩；
 - 紫晶 + 短链为代码驱动组，绕右角银扣做 ±5° 摆动，全亮渲染；
-- 设计稿见 [gpt_staff_design.md](ai_chan_staff/gpt/gpt_staff_design.md)，
-  模型提示词见 [gpt_model_prompt.md](ai_chan_staff/gpt/gpt_model_prompt.md)。
+- 设计稿见 [gpt_staff_design.md](art/ai_chan_staff/gpt/gpt_staff_design.md)，
+  模型提示词见 [gpt_model_prompt.md](art/ai_chan_staff/gpt/gpt_model_prompt.md)。
 
 ### 双星猫耳杖（Twin-Star Neko Staff，`irons_spells_addenda:gemini_staff`）
 
@@ -371,8 +441,8 @@
   红红金宝石箍、白色螺旋缠带、黑紫圆盘底座 + 发光环、粉紫毛绒猫尾；
 - 四角星（4.2×4.2×0.9）由 `GeminiStaffRenderer` 全亮绘制，上下浮动 ±0.15、
   呼吸 ±3%，不旋转；
-- 设计稿见 [gemini_staff_design.md](ai_chan_staff/gemini/gemini_staff_design.md)，
-  模型提示词见 [gpt_model_prompt.md](ai_chan_staff/gemini/gpt_model_prompt.md)。
+- 设计稿见 [gemini_staff_design.md](art/ai_chan_staff/gemini/gemini_staff_design.md)，
+  模型提示词见 [gpt_model_prompt.md](art/ai_chan_staff/gemini/gpt_model_prompt.md)。
 
 
 ## 0.4.2 八学派收藏成就
@@ -418,7 +488,7 @@
 - 初版生成器 `tools/generate_high_seal_assets.py`；预览 `docs/preview/high_seal_icon.png`；
 - 初版造型：八角形黑石牌 + 厚旧金边 + 金色异文字符 +
   中央大祖母绿 + 右侧小绿宝石 + 顶部紫色多面宝石/环扣 + 金色冠齿；
-- 设计参考：[Gemini 高位法印概念图](evocation_staff/reference_high_seal_art.jpg)；
+- 设计参考：[Gemini 高位法印概念图](art/evocation_staff/reference_high_seal_art.jpg)；
 - 正式美术 brief：[high_seal.md](art_prompts/high_seal.md)；
 - 暂无成就/进度；皇冠线为远期内容，不在 0.4.1 范围。
 
@@ -445,7 +515,7 @@
 顶部二选一标签：`data/irons_spells_addenda/tags/item/evoker_spell_book_top.json`。
 高位唤魔者原本的稀有魔典掉落仍然保留，合成是另一条获取路线。
 
-![唤魔者魔典配方](evocation_staff/reference_evoker_spell_book_recipe.png)
+![唤魔者魔典配方](art/evocation_staff/reference_evoker_spell_book_recipe.png)
 
 ### 讲台 / 雕纹书架
 
@@ -460,7 +530,7 @@
 - 潜行右击会**直接取回无名魔典**，不打开讲台界面，也不发动作栏提示；
 - 雕纹书架：使用无名魔典现有的 `item/generated`/书本模型和标签放置；
 - 早期独立讲台模型的设计稿：
-  [gpt_nameless_grimoire_lectern_model_prompt.md](evocation_staff/gpt_nameless_grimoire_lectern_model_prompt.md)；
+  [gpt_nameless_grimoire_lectern_model_prompt.md](art/evocation_staff/gpt_nameless_grimoire_lectern_model_prompt.md)；
 - 旧 64×32 讲台纹理只作为历史参考，当前渲染路径不使用。
 
 ## 0.4.0 末影学派：末影权杖
@@ -642,8 +712,8 @@
 > 0.4.0 第二阶段已完成：新版美术/BEWLR 已接入并打包；末影权杖与花环/落樱模型已验收，
 > 可正式使用；魔典法杖客户端目视验收待做。
 
-> 艺术设计参考（Gemini）：[无名魔典](evocation_staff/reference_nameless_grimoire_art.jpg)、
-> [魔典法杖](evocation_staff/reference_arcane_grimoire_staff_art.jpg)。
+> 艺术设计参考（Gemini）：[无名魔典](art/evocation_staff/reference_nameless_grimoire_art.jpg)、
+> [魔典法杖](art/evocation_staff/reference_arcane_grimoire_staff_art.jpg)。
 > 法杖参考图里的书是打开的，**杖头就是打开的书**；无名魔典物品本身是合上的书。
 > 两者共用封面/金饰/宝石/书签的设计语言；正式魔典法杖已按 [grimoire_staff.md](art_prompts/grimoire_staff.md) 的混合 BEWLR 提示词制作。
 
@@ -653,7 +723,7 @@
 两杖共用 159 个杖身元素、128×128 杖身图集和 64×64 晶体图集；晶体有 18 顶点、32 三角面。
 两杖模型已验收，可正式使用。
 完整验收数据和证据见 [validation.md](validation.md) 与
-[staff_acceptance/README.md](staff_acceptance/README.md)。
+[staff_acceptance/README.md](art/staff_acceptance/README.md)。
 
 ## 0.3.1 落樱手杖
 
@@ -731,7 +801,7 @@
   两把花环/落樱手杖共用同一渲染器与客户端扩展；
 - `ClientSetup` 通过 `ModelEvent.RegisterAdditional` 注册烘焙杖身；
   晶体顶点、法线和 UV 在 `WreathStaffCrystalMesh` 中直接提交，不需要模型层；
-- 旧的 201 元素 Blockbench 工程保留在 [wreath_staff/wreath_staff_java/](wreath_staff/wreath_staff_java/README.md)
+- 旧的 201 元素 Blockbench 工程保留在 [wreath_staff/wreath_staff_java/](art/wreath_staff/wreath_staff_java/README.md)
   作为存档。
 
 ![花环手杖 3D 模型](preview/wreath_staff_model.png)
@@ -774,9 +844,15 @@
 
 ### 神圣金锭（Holy Gold Ingot，`irons_spells_addenda:holy_gold_ingot`）
 
+![神圣金锭图标](preview/holy_gold_ingot_icon.png)
+
 - **获取**：工作台 3×3，4 奥术源质 + 4 金锭 + 1 神圣珍珠；
 - **属性**：纯材料，无效果；
-- **材质**：16×16 图标，`tools/generate_material_assets.py` 生成。
+- **材质**：16×16 图标，`tools/generate_material_assets.py` 生成。1.1.1 起采用候选 A
+  「Faceted Holy Light」：浅圣金 / 象牙金主体，长倒角由紫水晶、淡紫、长春花蓝过渡到
+  右端的奥术蓝，共 96 种不透明色与透明背景，与
+  [候选 A](art/holy_gold_ingot_candidates/holy_gold_ingot_candidate_a.png) 逐像素一致；
+  设计与提示词见 [holy_gold_ingot.md](art_prompts/holy_gold_ingot.md)。
 
 ### 黄金十字架（Golden Cross，`irons_spells_addenda:golden_cross`）
 

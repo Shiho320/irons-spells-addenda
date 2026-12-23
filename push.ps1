@@ -6,7 +6,7 @@
     Safe defaults for this repository:
       * creates the git repo on `main` if it does not exist yet;
       * refuses to stage .work/, build/, run/, .gradle/, libs/*.jar,
-        docs/ai_chan_ref/, the extracted Iron's assets, __pycache__ and
+        docs/art/ai_chan_ref/, the extracted Iron's assets, __pycache__ and
         GITHUB_UPLOAD_GUIDE.md;
       * refuses files larger than 50 MB;
       * commits, then pushes to origin/main.
@@ -144,8 +144,8 @@ if (-not $SkipChecks) {
             $p -match '^logs/' -or
             $p -match '^\.gradle/' -or
             $p -match '^libs/.+\.jar$' -or
-            $p -match '^docs/ai_chan_ref/' -or
-            $p -match '^docs/pure_white_witch_ref/' -or
+            $p -match '^docs/art/ai_chan_ref/' -or
+            $p -match '^docs/art/pure_white_witch_ref/' -or
             $p -match '^docs/irons_staff_models/(models|textures|preview)/' -or
             $p -match '__pycache__' -or
             $p -eq 'GITHUB_UPLOAD_GUIDE.md') {

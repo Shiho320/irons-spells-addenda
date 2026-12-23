@@ -57,7 +57,7 @@ anti-aliasing, 3D render, photorealistic, readable text, watermark, logo, backgr
 
 ## 无名魔典：GPT 模型 JSON 提示词
 
-> 完整提示词：[gpt_nameless_grimoire_model_prompt.md](../evocation_staff/gpt_nameless_grimoire_model_prompt.md)。
+> 完整提示词：[gpt_nameless_grimoire_model_prompt.md](../art/evocation_staff/gpt_nameless_grimoire_model_prompt.md)。
 > 交付物是 `.json` 模型 + 16×16 图标 + 64×64 皮肤 + 生成器，不是图片。
 > 关键：合上的书；`neoforge:separate_transforms`（`base` 用 Iron's
 > `template_spell_book_model`，`perspectives.gui` 用 16×16 图标）；
@@ -67,6 +67,6 @@ anti-aliasing, 3D render, photorealistic, readable text, watermark, logo, backgr
 
 > 讲台的 HEAD 视角继承 Iron's 的展开模型，书页和封皮共用原版几何，紫金封皮与象牙色书页使用专用贴图。
 > 成品见[讲台对照预览](../preview/nameless_grimoire_open_model.png)。早期独立模型的设计稿见
-> [gpt_nameless_grimoire_lectern_model_prompt.md](../evocation_staff/gpt_nameless_grimoire_lectern_model_prompt.md)。
+> [gpt_nameless_grimoire_lectern_model_prompt.md](../art/evocation_staff/gpt_nameless_grimoire_lectern_model_prompt.md)。
 >
 > 旧的 64×32 讲台纹理和加厚 BookModel 方案保留作历史参考。

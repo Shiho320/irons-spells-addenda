@@ -23,7 +23,7 @@
 
 ## 视觉概念
 
-![高位法印设计参考（Gemini）](../evocation_staff/reference_high_seal_art.jpg)
+![高位法印设计参考（Gemini）](../art/evocation_staff/reference_high_seal_art.jpg)
 
 - **主体**：一块厚重、略旧的**八角形黑石/黑铁法印**（奖章/印信），不是普通宝石或硬币。
 - **结构**：

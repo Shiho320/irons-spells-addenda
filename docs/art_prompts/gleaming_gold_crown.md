@@ -5,7 +5,7 @@
 > 1.1.0 皇冠线的第一步：用奥术源质洗掉黯淡皇冠的负面，再用金锭把它重新镀成
 > **闪耀金冠**；随后用各学派符文与材料把它铸成余烬、寒霜、精灵、苍雷、神圣金、唤魔者、守望者、堕天使八顶学派皇冠。
 > 当前已实现九顶 Curios `head` 头饰、初版 16×16 图标、96×96 头饰贴图、两层冠带模型；
-> 其中闪耀金冠与七顶学派皇冠已有锻造配方，堕天使之冠暂未加配方。
+> 其中闪耀金冠与七顶学派皇冠在 1.1.0 已有锻造配方，堕天使之冠的配方于 1.1.1 补上。
 > 本文件是闪耀金冠的正式美术 brief（原汇总第 11.1–11.6 节），也是八顶学派皇冠共用的结构底稿：
 > 下面的「基底必须保留的特征」「96×96 头饰贴图」的 UV 布局、「模型与渲染规格」和「生成与落地流程」
 > 对八顶学派皇冠同样适用；各学派的材质色板与提示词见各自的文档（文末列表）。
@@ -192,7 +192,7 @@ watermark, logo, multiple items, collage, grid, filled UV canvas
 4. **不要**把铁魔法原版的 `tarnished_crown.png` 或 `tarnished.png` 直接复制进本仓库，
    也不要只做灰色→金色的自动色相替换；正式版应是原创金阶，保留黯淡皇冠的结构记忆。
 5. **校验**：
-   - `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.0.jar`；
+   - `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar`；
    - 确认 16×16/96×96 尺寸、透明通道、8 个图块位置和物品模型 JSON 未被破坏。
 6. **游戏内验收**：
    - 图标在物品栏、掉落物和创造页可读；
@@ -215,4 +215,4 @@ watermark, logo, multiple items, collage, grid, filled UV canvas
 | 神圣 | 神圣金冠（Holy Gold Crown） | 神圣符文 + 神圣金锭 | [holy_gold_crown.md](holy_gold_crown.md) |
 | 唤魔 | 唤魔者之冠（Evoker Crown） | 唤魔符文 + 高位法印 | [evoker_crown.md](evoker_crown.md) |
 | 末影 | 守望者之冠（Watcher Crown） | 末影符文 + 虚空回响（E 版） | [watcher_crown.md](watcher_crown.md) |
-| 猩红 | 堕天使之冠（Fallen Angel Crown） | 猩红精华（`blood_vial`）的暗红色阶；当前无配方 | [fallen_angel_crown.md](fallen_angel_crown.md) |
+| 猩红 | 堕天使之冠（Fallen Angel Crown） | 猩红精华（`blood_vial`）的暗红色阶；1.1.1 起用绯红金属锭锻造 | [fallen_angel_crown.md](fallen_angel_crown.md) |

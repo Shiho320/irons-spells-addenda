@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AIA",
+    "IBI",
+    "AIA"
+  ],
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "irons_spellbooks:blood_vial"
+    }
+  },
+  "result": {
+    "id": "irons_spells_addenda:crimson_metal_ingot",
+    "count": 1
+  }
+}
