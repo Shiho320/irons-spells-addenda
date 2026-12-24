@@ -7,6 +7,12 @@
 > 按版本从新到旧整理；每个物品下分别列出获取方式、属性、材质/模型与相关成就。
 > 详细配方截图、模型预览和生成脚本见对应小节与本目录。
 
+## 1.1.1-hotfix：苍雷之冠调整（2026-12-24）
+
+> 苍雷之冠的专属效果改为常态 +10% 移动速度与 +10% 攻击速度，雷雨天两项均提升至 +20%；
+> 移除 1.1.1 的全部伤害加成。其余内容与 1.1.1 相同，中英文发布说明见
+> [release_notes/1.1.1-hotfix.md](release_notes/1.1.1-hotfix.md)。
+
 ## 1.1.1：成就树、绯红金属锭与相关调整（已完成）
 
 > 1.1.1 新增本模组第一棵独立的成就树「铁魔法：补遗」，共 12 个成就；
@@ -189,9 +195,10 @@
 ![苍雷之冠图标](preview/thunder_crown_icon.png)
 
 - 基础效果 + **+10% 雷霆法术强度**；
-- 专属效果：佩戴时常态下**移动速度 +20%**，且**造成的全部伤害 +20%**；
-  雷雨天（世界天气为 `thunder`）这两项加成均提升至 **+40%**（近战、法术、箭矢等全部伤害来源）；
-  卸下皇冠后效果消失（1.1.1 平衡调整）；
+- 专属效果：佩戴时常态下**移动速度 +10%**、**攻击速度 +10%**；雷雨天（世界天气为 `thunder`）
+  这两项加成均提升至 **+20%**；卸下皇冠后效果消失（1.1.1-hotfix 平衡调整）。
+  攻击速度是与急迫（`haste`）相同的 `Attributes.ATTACK_SPEED` 属性，不是攻击伤害；
+  1.1.1 的“造成的全部伤害 +20% / 雷雨天 +40%”加成已移除；
 - 合成：`irons_spellbooks:lightning_rune` + `irons_spells_addenda:gleaming_gold_crown` +
   `irons_spellbooks:energized_core`（锻造台）；
 - 初版材质：沿用同一剪影和 UV，但**不再保留金色主体**；整套配色取自闪电符文与充能核心：
@@ -265,10 +272,11 @@
 
 **苍雷、神圣、唤魔、守望者、堕天使的实现**
 
-- **苍雷之冠**：`ThunderCrownItem.curioTick` 在 `head` 槽始终维持临时移动速度修饰符，
-  常态为 +20%，`level.isThundering()` 时切换为 +40%，离开头饰槽或卸下时移除；
-  `ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中检查攻击者是佩戴者，再按天气把该次
-  最终伤害乘以 1.20（雷雨天为 1.40）；
+- **苍雷之冠**：`ThunderCrownItem.curioTick` 在 `head` 槽始终维持两条临时属性修饰符：
+  移速用 `Attributes.MOVEMENT_SPEED`（`ADD_MULTIPLIED_BASE`），攻速用与急迫效果相同的
+  `Attributes.ATTACK_SPEED`（`ADD_MULTIPLIED_TOTAL`）。常态为 +10%，`level.isThundering()`
+  时切换为 +20%，天气变化时移除旧修饰符并按新值重加，离开头饰槽或卸下时移除。
+  原有的 `ThunderCrownHandler` 与 `LivingDamageEvent.Pre` 全部伤害加成已移除；
 - **神圣金冠**：`ModAttributes` 注册可同步的玩家属性
   `irons_spells_addenda:villager_reputation`（0–1024），神圣金冠在 Curios `head` 槽以
   `ADD_VALUE` 提供 +75；`VillagerReputationMixin` 在 `Villager#updateSpecialPrices` 中把该属性

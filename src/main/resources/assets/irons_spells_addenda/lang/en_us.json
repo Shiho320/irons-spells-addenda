@@ -20,7 +20,7 @@
   "tooltip.irons_spells_addenda.ember_crown.effect": "Grants fire immunity",
   "tooltip.irons_spells_addenda.frost_crown.effect": "Grants freezing immunity",
   "tooltip.irons_spells_addenda.sylvan_crown.effect": "Grants poison immunity",
-  "tooltip.irons_spells_addenda.thunder_crown.effect": "Grants +20% movement speed and +20% all damage. During thunderstorms, both bonuses rise to +40%.",
+  "tooltip.irons_spells_addenda.thunder_crown.effect": "Grants +10% movement speed and +10% attack speed. During thunderstorms, both bonuses rise to +20%.",
   "tooltip.irons_spells_addenda.holy_gold_crown.effect": "Grants +75 villager reputation",
   "tooltip.irons_spells_addenda.evoker_crown.effect": "Grants +1 Fortune and +1 Looting",
   "tooltip.irons_spells_addenda.watcher_crown.effect": "Grants immunity to Levitation. Falling into the void returns you to safety. 60-second cooldown.",

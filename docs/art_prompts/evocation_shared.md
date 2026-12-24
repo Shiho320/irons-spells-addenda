@@ -79,7 +79,7 @@
    `tools/generate_evocation_staff_assets.py`。
 2. 保持 UV 在 0–16 模型空间；`texture_size` 与实际 PNG 尺寸一致（64×64）。
 3. 跑 `.\gradlew.bat build --offline` 和
-   `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar`。
+   `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`。
 4. 进游戏确认：物品栏图标、GUI 3D 视角、第一/第三人称、地面/展示框、
    右键「你无法解读书上的文字……」提示、打开书页/符文/链条动画。
 5. 新版魔典法杖是混合 BEWLR（book pages/runes code-driven）；

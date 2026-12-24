@@ -768,18 +768,21 @@ def check_addenda_advancements():
 
 
 def check_thunder_crown_tuning():
-    """1.1.1 balance: Thunder Crown is +20% by default and +40% in thunderstorms."""
+    """1.1.1-hotfix balance: Thunder Crown is +10% by default and +20% in thunderstorms."""
     item_source = (
         ROOT / "src/main/java/com/ironpatch/ironsspells/item/ThunderCrownItem.java"
     ).read_text(encoding="utf-8")
-    handler_source = (
-        ROOT / "src/main/java/com/ironpatch/ironsspells/event/ThunderCrownHandler.java"
+    main_source = (
+        ROOT / "src/main/java/com/ironpatch/ironsspells/IronsSpellsAddenda.java"
     ).read_text(encoding="utf-8")
+    removed_handler = (
+        ROOT / "src/main/java/com/ironpatch/ironsspells/event/ThunderCrownHandler.java"
+    )
     for constant_name, value in (
-            ("MOVEMENT_SPEED_BONUS", "0.20"),
-            ("THUNDER_MOVEMENT_SPEED_BONUS", "0.40"),
-            ("ALL_DAMAGE_BONUS", "0.20"),
-            ("THUNDER_ALL_DAMAGE_BONUS", "0.40")):
+            ("MOVEMENT_SPEED_BONUS", "0.10"),
+            ("THUNDER_MOVEMENT_SPEED_BONUS", "0.20"),
+            ("ATTACK_SPEED_BONUS", "0.10"),
+            ("THUNDER_ATTACK_SPEED_BONUS", "0.20")):
         check(
             re.search(rf"\b{constant_name}\s*=\s*{re.escape(value)}D\s*;", item_source) is not None,
             f"Thunder Crown: {constant_name} = {value}",
@@ -787,22 +790,30 @@ def check_thunder_crown_tuning():
     check(
         "entity.level().isThundering()" in item_source
         and "current.amount() != bonus" in item_source
-        and "updateMovementSpeed(entity, HEAD_SLOT.equals(slotContext.identifier()))" in item_source,
-        "Thunder Crown: curioTick gives +20% speed normally and switches the modifier to +40% in thunderstorms",
+        and "updateBonuses(slotContext.entity(), HEAD_SLOT.equals(slotContext.identifier()))" in item_source
+        and "entity.getAttribute(attribute)" in item_source,
+        "Thunder Crown: curioTick keeps +10% normally and switches both bonuses to +20% in thunderstorms",
     )
     check(
-        "wearer.level().isThundering()" in handler_source
-        and "THUNDER_ALL_DAMAGE_BONUS" in handler_source
-        and "ALL_DAMAGE_BONUS" in handler_source
-        and "if (!wearer.level().isThundering())" not in handler_source,
-        "Thunder Crown: handler applies +20% all damage normally and +40% in thunderstorms",
+        "Attributes.MOVEMENT_SPEED" in item_source
+        and "AttributeModifier.Operation.ADD_MULTIPLIED_BASE" in item_source
+        and "Attributes.ATTACK_SPEED" in item_source
+        and "AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL" in item_source
+        and "thunder_crown_attack_speed" in item_source,
+        "Thunder Crown: attack speed uses Haste's ATTACK_SPEED + ADD_MULTIPLIED_TOTAL, alongside movement speed",
+    )
+    check(
+        "ALL_DAMAGE_BONUS" not in item_source
+        and "ThunderCrownHandler" not in main_source
+        and not removed_handler.exists(),
+        "Thunder Crown: the former all-damage handler is removed",
     )
     for lang_code, expected in (
-            ("zh_cn", "佩戴后，移动速度 +20%，造成的全部伤害 +20%；雷雨天时这两项加成均提升至 +40%。"),
-            ("en_us", "Grants +20% movement speed and +20% all damage. During thunderstorms, both bonuses rise to +40%.")):
+            ("zh_cn", "佩戴后，移动速度 +10%，攻击速度 +10%；雷雨天时这两项加成均提升至 +20%。"),
+            ("en_us", "Grants +10% movement speed and +10% attack speed. During thunderstorms, both bonuses rise to +20%.")):
         lang = load_json(ASSETS / MOD_ID / "lang" / f"{lang_code}.json") or {}
         check(lang.get(f"tooltip.{MOD_ID}.thunder_crown.effect") == expected,
-              f"Thunder Crown: {lang_code} tooltip states the +20% / +40% bonuses")
+              f"Thunder Crown: {lang_code} tooltip states the +10% / +20% bonuses")
 
 
 def check_evoker_spell_book_recipe():
@@ -2012,8 +2023,6 @@ def main() -> int:
                 "com/ironpatch/ironsspells/event/FallenAngelCrownHandler.class")
             crown_immunity = jar.read(
                 "com/ironpatch/ironsspells/event/CrownImmunityHandler.class")
-            thunder_crown_handler = jar.read(
-                "com/ironpatch/ironsspells/event/ThunderCrownHandler.class")
             mod_attributes = jar.read(
                 "com/ironpatch/ironsspells/registry/ModAttributes.class")
             villager_mixin = jar.read(
@@ -2035,6 +2044,10 @@ def main() -> int:
             crown_renderer_src = (
                 ROOT / "src/main/java/com/ironpatch/ironsspells/client/CrownCurioRenderer.java"
             ).read_bytes()
+            jar_license = jar.read("LICENSE") if "LICENSE" in names else b""
+            jar_license_assets = (
+                jar.read("LICENSE-ASSETS") if "LICENSE-ASSETS" in names else b""
+            )
         required = [
             "META-INF/neoforge.mods.toml",
             "pack.mcmeta",
@@ -2103,7 +2116,6 @@ def main() -> int:
             "com/ironpatch/ironsspells/event/WatcherCrownHandler.class",
             "com/ironpatch/ironsspells/item/FallenAngelCrownItem.class",
             "com/ironpatch/ironsspells/event/FallenAngelCrownHandler.class",
-            "com/ironpatch/ironsspells/event/ThunderCrownHandler.class",
             "com/ironpatch/ironsspells/registry/ModAttributes.class",
             "com/ironpatch/ironsspells/mixin/VillagerReputationMixin.class",
             "com/ironpatch/ironsspells/item/WreathStaff.class",
@@ -2375,24 +2387,23 @@ def main() -> int:
             and b"SchoolCrownItem" in thunder_crown_item
             and b"MOVEMENT_SPEED_BONUS" in thunder_crown_item
             and b"THUNDER_MOVEMENT_SPEED_BONUS" in thunder_crown_item
-            and b"ALL_DAMAGE_BONUS" in thunder_crown_item
-            and b"THUNDER_ALL_DAMAGE_BONUS" in thunder_crown_item
+            and b"ATTACK_SPEED_BONUS" in thunder_crown_item
+            and b"THUNDER_ATTACK_SPEED_BONUS" in thunder_crown_item
+            and b"ALL_DAMAGE_BONUS" not in thunder_crown_item
             and b"MOVEMENT_SPEED" in thunder_crown_item
+            and b"ATTACK_SPEED" in thunder_crown_item
+            and b"ADD_MULTIPLIED_TOTAL" in thunder_crown_item
+            and b"thunder_crown_attack_speed" in thunder_crown_item
             and b"addTransientModifier" in thunder_crown_item
             and b"isThundering" in thunder_crown_item
             and b"onUnequip" in thunder_crown_item
             and b"Equipable" not in thunder_crown_item,
-            "ThunderCrownItem keeps the 20% / 40% speed constants, weather refresh and unequip cleanup",
+            "ThunderCrownItem keeps the +10% / +20% movement and attack speed bonuses, weather refresh and unequip cleanup",
         )
         check(
-            b"ThunderCrownHandler" in main_class
-            and b"ThunderCrownHandler" in thunder_crown_handler
-            and b"LivingDamageEvent" in thunder_crown_handler
-            and b"setNewDamage" in thunder_crown_handler
-            and b"isWornInHeadBy" in thunder_crown_handler
-            and b"isThundering" in thunder_crown_handler
-            and b"THUNDER_CROWN" in thunder_crown_handler,
-            "ThunderCrownHandler applies the weather-dependent +20% / +40% all-damage bonus",
+            b"ThunderCrownHandler" not in main_class
+            and "com/ironpatch/ironsspells/event/ThunderCrownHandler.class" not in names,
+            "the former all-damage ThunderCrownHandler is no longer registered or packaged",
         )
         check(
             b"HolyGoldCrownItem" in mod_items
@@ -2534,7 +2545,7 @@ def main() -> int:
             "CrownImmunityHandler mirrors Fireward Ring: cancels IS_FIRE and clears fire for the Ember Crown",
         )
         check(
-            'version = "1.1.1"' in mods_toml
+            'version = "1.1.1-hotfix"' in mods_toml
             and "Ember Crown" in mods_toml
             and "Frost Crown" in mods_toml
             and "Sylvan Crown" in mods_toml
@@ -2546,7 +2557,13 @@ def main() -> int:
             and "Crimson Metal Ingot" in mods_toml
             and "advancement tree" in mods_toml
             and "irons_spells_addenda.mixins.json" in mods_toml,
-            "mods.toml reports version 1.1.1, the school crowns, Crimson Metal Ingot and the advancement tree",
+            "mods.toml reports version 1.1.1-hotfix, the school crowns, Crimson Metal Ingot and the advancement tree",
+        )
+        check(
+            jar_license == (ROOT / "LICENSE").read_bytes()
+            and jar_license_assets == (ROOT / "LICENSE-ASSETS").read_bytes()
+            and "LicenseRef-MITNC-1.0" in mods_toml,
+            "jar bundles LICENSE and LICENSE-ASSETS and reports LicenseRef-MITNC-1.0 in mods.toml",
         )
         check(
             b"WREATH" in creative_tabs and b"MAGIC_WREATH" in creative_tabs,

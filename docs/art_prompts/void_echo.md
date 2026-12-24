@@ -134,6 +134,6 @@ multiple items, collage, grid, vanilla echo shard, teal-brown shard
    半透明而改变原版物品图标的硬边与透明背景规则；
 3. 在开发服务端把一组紫水晶碎片丢入虚空，确认它转化为虚空回响、保留数量并且
    无重力向上漂浮；`tools/smoke_test_server.py` 已包含该检查；
-4. 运行 `python -B tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar`，
+4. 运行 `python -B tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`，
    确认 `void_echo` 的模型、贴图、中英文名称、注册与转换逻辑检查通过；
 5. 用主创造页和 Iron's materials 页确认新图标在物品栏、掉落物和创造页中的可读性。

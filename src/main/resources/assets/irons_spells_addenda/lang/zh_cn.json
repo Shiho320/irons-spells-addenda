@@ -20,7 +20,7 @@
   "tooltip.irons_spells_addenda.ember_crown.effect": "佩戴后，免疫火焰伤害。",
   "tooltip.irons_spells_addenda.frost_crown.effect": "佩戴后，免疫冰冻伤害。",
   "tooltip.irons_spells_addenda.sylvan_crown.effect": "佩戴后，免疫中毒伤害。",
-  "tooltip.irons_spells_addenda.thunder_crown.effect": "佩戴后，移动速度 +20%，造成的全部伤害 +20%；雷雨天时这两项加成均提升至 +40%。",
+  "tooltip.irons_spells_addenda.thunder_crown.effect": "佩戴后，移动速度 +10%，攻击速度 +10%；雷雨天时这两项加成均提升至 +20%。",
   "tooltip.irons_spells_addenda.holy_gold_crown.effect": "佩戴后，村民声望 +75。",
   "tooltip.irons_spells_addenda.evoker_crown.effect": "佩戴后，额外获得 1 级时运与抢夺。",
   "tooltip.irons_spells_addenda.watcher_crown.effect": "佩戴后免疫漂浮。坠入虚空时传送回最近的安全位置，触发后冷却 60 秒。",

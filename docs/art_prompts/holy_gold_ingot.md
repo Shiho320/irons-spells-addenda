@@ -107,6 +107,6 @@ text, letters, watermark, logo, skull, face, creature, wing
    `src/main/resources/assets/irons_spells_addenda/textures/item/holy_gold_ingot.png` 与
    [docs/preview/holy_gold_ingot_icon.png](../preview/holy_gold_ingot_icon.png)；
    当前保持 16×16 图标 + `minecraft:item/generated` 模型；
-3. 运行 `python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1.jar`，
+3. 运行 `python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`，
    确认贴图与候选 A 逐像素一致（96 种不透明色、透明背景）以及模型、语言、配方检查全部通过；
 4. 在创造页与 Iron's materials 页确认新图标在物品栏、掉落物中的可读性。

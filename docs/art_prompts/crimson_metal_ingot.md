@@ -112,7 +112,7 @@ text, letters, watermark, logo
    与 [docs/preview/crimson_metal_ingot_icon.png](../preview/crimson_metal_ingot_icon.png)；
 2. 当前实装图标与候选 B 原图逐像素一致，预览为 256×256 最近邻放大；
    当前保持 16×16 图标 + `minecraft:item/generated` 模型，不要为外发光/渐变/半透明破坏原版物品图标规则；
-3. 运行 `python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1.jar`，
+3. 运行 `python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`，
    确认 `crimson_metal_ingot` 的图标调色板、候选 B 像素一致性、模型、中英文名、注册、配方
    与堕天使之冠配方都通过；
 4. 在创造页与 Iron's materials 页确认新图标在物品栏、掉落物中的可读性。

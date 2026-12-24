@@ -245,7 +245,7 @@ public final class ModItems {
                     .stacksTo(1)
                     .rarity(Rarity.RARE));
 
-    /** Thunder Crown: +10% lightning spell power; thunderstorms add speed and all-damage bonuses. */
+    /** Thunder Crown: +10% lightning spell power and movement/attack speed bonuses that rise in thunderstorms. */
     public static final DeferredItem<ThunderCrownItem> THUNDER_CROWN = ITEMS.registerItem(
             "thunder_crown",
             properties -> new ThunderCrownItem(

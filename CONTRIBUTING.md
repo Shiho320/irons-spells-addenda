@@ -53,7 +53,7 @@
 
 请附：
 
-- 模组版本（例如 `irons_spells_addenda-1.21.1-1.1.1.jar`）；
+- 模组版本（例如 `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`）；
 - Iron's Spells、Iron's Lib、Curios、GeckoLib、PlayerAnimator 的版本；
 - NeoForge / Minecraft 版本；
 - `latest.log` 或 `crash-report`；
@@ -79,7 +79,14 @@
 
 ## 许可证
 
-- 代码与数据：MIT，见 [LICENSE](LICENSE)；
+- 代码、数据、构建与工具脚本及文档：MIT + NO CLAUDE License（MITNC-1.0，SPDX：`LicenseRef-MITNC-1.0`），见 [LICENSE](LICENSE)；
 - 美术资源：All Rights Reserved，见 [LICENSE-ASSETS](LICENSE-ASSETS)。
+
+> **MITNC 重要限制：请勿使用 Claude 等 Anthropic 模型与产品。**
+> 本仓库源代码采用 MIT + NO CLAUDE License（MITNC-1.0），该协议明确排除 Anthropic, PBC 及其关联方。
+> 请勿使用 Claude 大模型、Claude Code，以及 ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、
+> anthropic-ai 等其他由 Anthropic 公司开发或运营的模型、产品、爬虫、自动化系统与训练/评测管线，
+> 访问、复制、爬取、修改、生成、训练、评测或再分发本仓库的源代码、文档及其他作品。
+> 完整条款见 [LICENSE](LICENSE) 第 2 节（NO CLAUDE EXCLUSION）。
 
 提交 PR 即表示你同意按上述许可证分发你的贡献。

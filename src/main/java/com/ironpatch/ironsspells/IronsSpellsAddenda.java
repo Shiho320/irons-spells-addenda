@@ -5,7 +5,6 @@ import com.ironpatch.ironsspells.event.FallenAngelCrownHandler;
 import com.ironpatch.ironsspells.event.HolyCrossAdvancementHandler;
 import com.ironpatch.ironsspells.event.HolyCrossLevelHandler;
 import com.ironpatch.ironsspells.event.NamelessGrimoireLecternHandler;
-import com.ironpatch.ironsspells.event.ThunderCrownHandler;
 import com.ironpatch.ironsspells.event.TomeAwakeningHandler;
 import com.ironpatch.ironsspells.event.VoidEchoConversionHandler;
 import com.ironpatch.ironsspells.event.WatcherCrownHandler;
@@ -49,7 +48,6 @@ public final class IronsSpellsAddenda {
         NeoForge.EVENT_BUS.addListener(HolyCrossLevelHandler::onModifySpellLevel);
         NeoForge.EVENT_BUS.addListener(HolyCrossAdvancementHandler::onLivingDamagePost);
         NeoForge.EVENT_BUS.addListener(CrownImmunityHandler::onLivingIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(ThunderCrownHandler::onLivingDamagePre);
         NeoForge.EVENT_BUS.addListener(VoidEchoConversionHandler::onEntityTick);
         NeoForge.EVENT_BUS.addListener(WatcherCrownHandler::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(WatcherCrownHandler::onMobEffectApplicable);

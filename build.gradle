@@ -65,6 +65,8 @@ tasks.named('compileJava', JavaCompile).configure {
 }
 
 tasks.named('jar', Jar).configure {
+    // MITNC-1.0 section 1 requires the notice to travel with copies of the work.
+    from('LICENSE', 'LICENSE-ASSETS')
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,

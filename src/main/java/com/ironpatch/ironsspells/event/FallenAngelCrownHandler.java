@@ -12,8 +12,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
  * <p>Uses {@link LivingDamageEvent.Post}, whose {@code getNewDamage()} is the
  * final damage applied after armour, potion and other reductions. Healing is
  * capped by {@link LivingEntity#heal(float)} (never above maximum health).
- * The source-entity check follows ThunderCrownHandler: it covers melee,
- * projectiles and spells whose damage source resolves back to the wearer.</p>
+ * The source-entity check covers melee, projectiles and spells whose damage
+ * source resolves back to the wearer.</p>
  */
 public final class FallenAngelCrownHandler {
     private FallenAngelCrownHandler() {

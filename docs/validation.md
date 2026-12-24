@@ -8,23 +8,24 @@
 > `irons_spells_addenda`，显示名改为「铁魔法：补遗 / Iron's Spells: Addenda」。
 > 旧存档/旧命令中的 `irons_spells_patch:*` 不再有效；0.4.x 的历史构建记录保留旧命名空间。
 
-## 当前构建（2026-12-23，1.1.1 正式版）
+## 当前构建（2026-12-24，1.1.1-hotfix）
 
 | 项目 | 值 |
 | --- | --- |
-| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.1.1.jar` |
-| 大小 | 266,389 字节 |
-| SHA-256 | `99f6829423a696756a03c1c905f66fb522fcc5b40d046ee85d303a56d42510b4` |
-| JAR 条目 | 286（72 个 class） |
+| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar` |
+| 大小 | 269,007 字节 |
+| SHA-256 | `3c315d8d852b7404c3b8574bd1fdcd0a339f58a7cc16d075ea001c5b13ad1b6b` |
+| JAR 条目 | 287（71 个 class） |
 | 构建环境 | JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265 |
 | 目标环境 | Minecraft 1.21.1、NeoForge 21.1.266、Iron's Spells 1.21.1-3.16.3 |
 
-> 2026-12-23 的 1.1.1 正式版：新增「铁魔法：补遗」成就树（12 个成就，含余烬长燃与七顶学派皇冠占位成就）与**绯红金属锭**，
-> 补上堕天使之冠的锻造配方，调整苍雷之冠数值，并把神圣金锭图标换为候选 A「Faceted Holy Light」；
-> 1.1.0 的九顶皇冠、虚空回响材料与可选 JEI 信息页继续保留。
-> 构建用 `libs/` 的 Iron's 3.16.5 编译，开发服务端运行 `run/mods/` 的 3.16.3。
+> 2026-12-24 的 1.1.1-hotfix：在 1.1.1 基础上把苍雷之冠改为常态 +10% 移动速度与 +10% 攻击速度，
+> 雷雨天两项加成均提升至 +20%，并移除原先的全部伤害加成；1.1.1 的成就树、绯红金属锭、
+> 九顶皇冠、虚空回响与可选 JEI 信息页等其余内容不变。本版源代码许可证为 MITNC-1.0，
+> 构建的 jar 内附带 `LICENSE` 与 `LICENSE-ASSETS`。
+> 构建用 `libs/` 的 Iron 3.16.5 编译，开发服务端运行 `run/mods/` 的 3.16.3。
 > 开发服务端 `Loaded 1549 recipes`、`Loaded 1508 advancements`，`tools/smoke_test_server.py`
-> 89 项全部通过；`validate_assets.py --jar ...` 1112 项全部通过。详见下方「1.1.1」小节。
+> 89 项全部通过；`validate_assets.py --jar ...` 1113 项全部通过。详见下方「1.1.1-hotfix」小节。
 
 当前构建包含 0.4.0 的**末影权杖**：`builtin/entity` 外壳、44 元素 baked body、
 代码驱动的 3×3×3 浮空末影之眼（`EnderScepterRenderer` / `EnderScepterEyeModel`，只做上下浮动）
@@ -57,7 +58,7 @@
 守望者之冠（`watcher_crown`）与堕天使之冠（`fallen_angel_crown`）。
 九顶都是 Curios `head` 头饰、0 护甲、+150 最大法力值 / +25% 法力值恢复 / 1 个法术槽位；
 八顶学派皇冠另有 +10% 对应学派法术强度。余烬/寒霜/精灵的免疫对齐本体戒指；
-苍雷之冠常态下提供 +20% 移速与 +20% 全部伤害，雷雨天两项均提升至 +40%；神圣金冠提供 +75 村民声望；
+苍雷之冠常态下提供 +10% 移速与 +10% 攻速，雷雨天两项均提升至 +20%；神圣金冠提供 +75 村民声望；
 唤魔者之冠提供 +1 时运与 +1 抢夺；守望者之冠提供 +10% 末影法术强度、漂浮免疫与 60 秒冷却的虚空保护；
 堕天使之冠把造成伤害的 15% 回复为生命值；1.1.1 起可用绯红金属锭在锻造台合成。
 每顶都有 16×16 图标、96×96 头饰贴图与两层开口冠带模型，
@@ -78,8 +79,8 @@
 ## 静态与资源验证
 
 ```powershell
-python -B tools/validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar
-python -B tools/validate_ender_scepter.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar
+python -B tools/validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
+python -B tools/validate_ender_scepter.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
 python -B tools/validate_deepseek_staff.py
 python -B tools/validate_gpt_staff.py
 python -B tools/validate_gemini_staff.py
@@ -95,9 +96,10 @@ wreath_staff（Sakura 继承）、deepseek_staff、gpt_staff、gemini_staff 的 
 
 - `validate_assets.py`：JSON / 模型链 / 模板 UV / 贴图尺寸 / 语言键 / 标签 / 配方 / 进度 /
   Curios 数据 / 客户端注册 / 九顶皇冠专项 / 戒指式免疫钩子 / 属性与 mixin / 虚空回响 /
-  绯红金属锭与成就树 / 苍雷之冠数值 / 神圣金锭候选 A / JAR 内容检查共 1112 项：**1112 项全部通过**；
-  相较 1.1.0 的 950 项新增 162 项（绯红金属锭与配方、候选 B 像素一致性、含余烬长燃与七顶占位成就的 12 节点成就树、苍雷之冠 20% / 40% 数值与文案、神圣金锭候选 A 像素/96 色板/预览、九顶皇冠全配方与 1.1.1 元数据），
-  JAR 共 286 个条目（72 个 class）；
+  绯红金属锭与成就树 / 苍雷之冠数值 / 神圣金锭候选 A / JAR 内容检查共 1113 项：**1113 项全部通过**；
+  其中 1.1.1-hotfix 校验了苍雷之冠的 +10% / +20% 移速与攻速常量、急迫同款的
+  `ATTACK_SPEED` + `ADD_MULTIPLIED_TOTAL`、中英文 tooltip、旧 `ThunderCrownHandler` 已移除，
+  以及 `1.1.1-hotfix` 版本与 MITNC 许可证文件已随 JAR 打包；JAR 共 287 个条目（71 个 class）；
 - `validate_ender_scepter.py`：末影权杖专项检查全部通过，包括：
   - `ender_scepter.json` 是 `builtin/entity` 外壳，没有自带几何/贴图；
   - `ender_scepter_body.json` 有 44 个元素、坐标落在 `[-16, 32]`、合法旋转、六面 UV，
@@ -122,7 +124,26 @@ wreath_staff（Sakura 继承）、deepseek_staff、gpt_staff、gemini_staff 的 
 `docs/irons_staff_models/` 中的 8 把原版法杖模型 + 1 个炽金杖身组件、11 张原版贴图也与
 Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时资源。
 
+## 1.1.1-hotfix：苍雷之冠移速与攻速调整
+
+| 检查项 | 结果 |
+| --- | --- |
+| 效果 | 常态移动速度 +10%、攻击速度 +10%；`level.isThundering()` 时两项均切换为 +20%。1.1.1 的全部伤害加成已移除；配方、+10% 雷霆法术强度与其他属性不变。 |
+| 实现 | `ThunderCrownItem`：`MOVEMENT_SPEED_BONUS = 0.10D`、`THUNDER_MOVEMENT_SPEED_BONUS = 0.20D`、`ATTACK_SPEED_BONUS = 0.10D`、`THUNDER_ATTACK_SPEED_BONUS = 0.20D`。`curioTick` 在 `head` 槽维持两条临时属性修饰符：移速用 `Attributes.MOVEMENT_SPEED` + `ADD_MULTIPLIED_BASE`，攻速用与急迫效果相同的 `Attributes.ATTACK_SPEED` + `ADD_MULTIPLIED_TOTAL`（+10% / +20% 对应急迫 I / II 的攻速加成）；天气变化时移除旧值并按新值重加，离开头饰槽或卸下时移除。`ThunderCrownHandler` 及 `LivingDamageEvent.Pre` 注册已删除，JAR 内不再包含该类。 |
+| 中英文 tooltip | zh_cn：`佩戴后，移动速度 +10%，攻击速度 +10%；雷雨天时这两项加成均提升至 +20%。`；en_us：`Grants +10% movement speed and +10% attack speed. During thunderstorms, both bonuses rise to +20%.` |
+| 静态校验 | `validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`：**1113 项全部通过**，含上述 4 个常量、天气切换、急迫同款属性与运算、中英文文案、旧处理器移除和 JAR 的版本/许可证检查；JAR 287 个条目（71 个 class） |
+| 构建 | `build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`：269,007 字节，SHA-256 `3c315d8d852b7404c3b8574bd1fdcd0a339f58a7cc16d075ea001c5b13ad1b6b` |
+| 开发服务端 | `runServer` 启动成功，`Loaded 1549 recipes`、`Loaded 1508 advancements`；`smoke_test_server.py` **89 项全部通过**；日志无配方或进度解析错误 |
+| 其他专项校验 | `validate_ender_scepter.py --jar ...`、`validate_deepseek_staff.py`、`validate_gpt_staff.py`、`validate_gemini_staff.py`、`validate_weave_staff_blank.py` 全部通过 |
+
+**未验证 / 待确认**
+
+- 苍雷之冠的 +10% / +20% 移速与攻速、晴天与雷雨切换、离开头饰槽和卸下后的属性清理
+  已通过编译、静态校验与开发服务端加载，尚未由真实玩家在客户端属性面板中实测。
+
 ## 1.1.1：成就树、绯红金属锭与相关调整
+
+> 以下为 1.1.1 发布时的验证记录；其中苍雷之冠的 +20% / +40% 移速与全部伤害加成已于 1.1.1-hotfix 调整并移除。
 
 | 检查项 | 结果 |
 | --- | --- |
@@ -148,7 +169,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - 绯红金属锭初版图标（候选 B）只做过离线预览与像素校色，未在客户端物品栏 / 创造页目视确认。
 - 神圣金锭新图标（候选 A）只做过离线预览与像素/色板校验，未在客户端物品栏 / 创造页目视确认。
 - 苍雷之冠的常态 +20% / 雷雨天 +40% 移速与伤害由 `validate_assets.py` 做源码常量与文案校验并随包编译，
-  尚未由真实玩家在晴天转雷雨、卸下皇冠等场景中实测数值。
+  尚未由真实玩家在晴天转雷雨、卸下皇冠等场景中实测数值（该数值已被 1.1.1-hotfix 取代）。
 
 ## 1.1.0：黯淡皇冠锻造升级（九顶皇冠，1.1.0 发布时记录）
 
@@ -161,7 +182,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 | Curios | `data/curios/tags/item/head.json` 包含九顶皇冠；客户端注册九套 `CrownCurioRenderer` 与 96×96 贴图 |
 | 配方 | 1.1.0 时有八条 `minecraft:smithing_transform`：黯淡皇冠 → 闪耀金冠；闪耀金冠 → 余烬（炽焰符文 / 灰烬源质）、寒霜（冰霜符文 / 永冻碎片）、精灵花冠（自然符文 / 魔法花环）、苍雷（雷霆符文 / 充能核心）、神圣金冠（神圣符文 / 神圣金锭）、唤魔者之冠（唤魔符文 / 高位法印）、守望者之冠（末影符文 / 虚空回响）。堕天使之冠的配方已在 1.1.1 补齐（猩红符文 / 闪耀金冠 / 绯红金属锭） |
 | 火焰 / 冰冻 / 中毒免疫 | 对齐铁魔法本体戒指：余烬之冠同焰护之戒，`CrownImmunityHandler` 在 `LivingIncomingDamageEvent` 中取消 `#minecraft:is_fire` 并灭火；寒霜之冠同冰护之戒，`curioTick` 每 tick 清零冻结值并允许细雪行走；精灵花冠同毒护之戒，`curioTick` 每 tick 移除中毒效果；仅 Curios `head` 槽位生效，不再使用自建 damage type 标签 |
-| 苍雷之冠 | 1.1.0 时 `curioTick` 仅在 `head` 槽且 `level.isThundering()` 时添加 +10% 临时移动速度修饰符；`ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中把雷雨天该次最终伤害乘以 1.10。**1.1.1 起改为常态 +20%、雷雨天 +40%（移速与全部伤害均是）** |
+| 苍雷之冠 | 1.1.0 时 `curioTick` 仅在 `head` 槽且 `level.isThundering()` 时添加 +10% 临时移动速度修饰符；`ThunderCrownHandler` 在 `LivingDamageEvent.Pre` 中把雷雨天该次最终伤害乘以 1.10。**1.1.1 时改为常态 +20%、雷雨天 +40%（移速与全部伤害均是）；1.1.1-hotfix 已改为移速与攻速 +10% / +20%，并移除全部伤害加成** |
 | 神圣金冠 | `ModAttributes` 注册可同步玩家属性 `irons_spells_addenda:villager_reputation`；Curios `head` 槽以 `ADD_VALUE` 提供 +75；`VillagerReputationMixin` 在 `Villager#updateSpecialPrices` 中把属性值加入交易声望；`neoforge.mods.toml` 注册 `irons_spells_addenda.mixins.json` |
 | 唤魔者之冠 | `EvokerCrownItem` 覆写 Curios 的 `getFortuneLevel` / `getLootingLevel`，`head` 槽各返回 1；Curios 的时运/抢夺 mixin 将两者计入对应附魔等级 |
 | 守望者之冠 | `WatcherCrownItem.curioTick` 移除已生效的漂浮；`WatcherCrownHandler` 用 `PlayerTickEvent.Post` 记录最后安全地面、在低于 `minBuildHeight` 时传送并给皇冠加 60 秒冷却；`MobEffectEvent.Applicable` 拒绝新漂浮；创造/旁观模式不触发，救回带 `CHORUS_FRUIT_TELEPORT` 与 `REVERSE_PORTAL` 表现，救回消息有中英文翻译 |
@@ -193,7 +214,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - 八条配方只做了数据包加载与静态字段校验，未在游戏内用真实玩家通过锻造台合成；
   `ItemStack.transmuteCopy` 只复制基底的组件补丁，护甲属性是黯淡皇冠的物品默认属性，
   因此不会复制到后续金冠；附魔、法术槽位与自定义名称的继承仍待合成验收；
-- 余烬/寒霜/精灵的免疫、苍雷的移速与全部伤害加成（1.1.1 起常态 +20%、雷雨天 +40%）、神圣金冠的村民声望 +75、
+- 余烬/寒霜/精灵的免疫、苍雷的移速与全部伤害加成（1.1.1 时常态 +20%、雷雨天 +40%；1.1.1-hotfix 已调整）、神圣金冠的村民声望 +75、
   唤魔者之冠的时运/抢夺钩子目前只通过编译、静态校验与开发服务端加载/无 mixin 注入错误验证，
   未在游戏内用真实玩家逐项测试；神圣金冠的 `VillagerReputationMixin` 实际交易折扣也待实机确认；
 - 守望者之冠的虚空保护、最后安全地面/附近地表回退、60 秒冷却、漂浮免疫与救回消息只做了
@@ -431,7 +452,7 @@ Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时
 - **三顶学派皇冠的免疫效果未在游戏内实测**：`CrownImmunityHandler`、`SchoolCrownItem` 的
   `curioTick` / `canWalkOnPowderedSnow` 钩子只验证了编译、JAR 内容和服务端加载，
   仍建议用真实玩家测试火焰/冰冻/中毒来源。
-- **苍雷/神圣/唤魔的新效果未在游戏内实测**：常态/雷雨增伤与移速、`VillagerReputationMixin`
+- **苍雷/神圣/唤魔的新效果未在游戏内实测**：常态 / 雷雨天的移速与攻速（1.1.1-hotfix 数值）、`VillagerReputationMixin`
   的村民交易折扣、Curios 时运/抢夺钩子只验证了编译、静态校验、JAR 内容和服务端启动
   （mixin 无注入错误），仍建议用真实玩家验证。
 - **守望者之冠的虚空保护未在游戏内实测**：安全点记录、附近地表回退、60 秒冷却、
@@ -459,7 +480,7 @@ $env:JAVA_HOME = 'C:\path\to\jdk-21'
 .\gradlew.bat build --offline --no-daemon
 
 # 静态检查
-$jar = 'build\libs\irons_spells_addenda-1.21.1-1.1.1.jar'
+$jar = 'build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar'
 python -B tools\validate_assets.py --jar $jar
 python -B tools\validate_ender_scepter.py --jar $jar
 python -B tools\validate_deepseek_staff.py

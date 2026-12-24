@@ -3,6 +3,38 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 早期版本的日期没有记录，只保留版本号；构建数据来自当时的发布包。
 
+## [1.1.1-hotfix] - 2026-12-24
+
+> 中英文发布说明：[docs/release_notes/1.1.1-hotfix.md](docs/release_notes/1.1.1-hotfix.md)
+
+### Changed
+
+- **苍雷之冠效果调整**：常态下移动速度 +10%、攻击速度 +10%，雷雨天两项加成均提升至 +20%；
+  移除原来 +20% / +40% 的“全部伤害”加成。移速与攻速都由 `ThunderCrownItem.curioTick` 的
+  临时属性修饰符提供：移速继续使用 `Attributes.MOVEMENT_SPEED`（`ADD_MULTIPLIED_BASE`），
+  攻速使用急迫（Haste）修改的 `Attributes.ATTACK_SPEED`（`ADD_MULTIPLIED_TOTAL`）；
+  天气变化时移除旧修饰符并按新值重加，离开头饰槽或卸下时移除。`ThunderCrownHandler`
+  及它在 `LivingDamageEvent.Pre` 中施加的全部伤害加成已删除。配方（闪电符文 + 闪耀金冠 + 充能核心）、
+  +10% 雷霆法术强度与其他属性不变；中英文 tooltip 已同步。
+- 版本号升至 `1.1.1-hotfix`；README、内容明细、设计说明、路线图、验证记录与发布说明同步更新。
+  `validate_assets.py` 的苍雷之冠检查改为 +10% / +20% 的移速、攻速（含急迫同款攻速属性）及中英文文案，
+  JAR 检查确认旧的 `ThunderCrownHandler` 不再打包。
+- 源代码许可证由 MIT 改为 **MIT + NO CLAUDE License 1.0（MITNC-1.0，SPDX：`LicenseRef-MITNC-1.0`）**：
+  继续允许使用、修改、合并、发布、分发、再许可和销售，但排除 Anthropic, PBC 及其关联方；
+  美术资源仍为 All Rights Reserved。README、CONTRIBUTING 与 `neoforge.mods.toml` 的许可说明已同步，
+  构建的 jar 也会附带 `LICENSE` 与 `LICENSE-ASSETS`。
+- `CONTRIBUTING.md` 新增贡献提醒：依照 MITNC-1.0，请勿使用 Claude 大模型、Claude Code 等
+  Anthropic 公司开发的模型及产品访问、处理或再分发本仓库作品。
+
+### Build
+
+- JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265（目标 21.1.266）。
+- 2026-12-24 打包 `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`：269,007 字节 / 287 条目 / 71 个 class。
+- SHA-256：`3c315d8d852b7404c3b8574bd1fdcd0a339f58a7cc16d075ea001c5b13ad1b6b`。
+- `validate_assets.py --jar ...` 共 1113 项检查全部通过；其余五个专项校验器也全部通过。
+- 开发服务端启动成功，`Loaded 1549 recipes`、`Loaded 1508 advancements`；
+  `tools/smoke_test_server.py` 89 项全部通过。
+
 ## [1.1.1] - 2026-12-23
 
 > 中英文发布说明：[docs/release_notes/1.1.1.md](docs/release_notes/1.1.1.md)

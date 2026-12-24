@@ -192,7 +192,7 @@ watermark, logo, multiple items, collage, grid, filled UV canvas
 4. **不要**把铁魔法原版的 `tarnished_crown.png` 或 `tarnished.png` 直接复制进本仓库，
    也不要只做灰色→金色的自动色相替换；正式版应是原创金阶，保留黯淡皇冠的结构记忆。
 5. **校验**：
-   - `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1.jar`；
+   - `python tools\validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`；
    - 确认 16×16/96×96 尺寸、透明通道、8 个图块位置和物品模型 JSON 未被破坏。
 6. **游戏内验收**：
    - 图标在物品栏、掉落物和创造页可读；

@@ -8,7 +8,7 @@
   <a href="https://github.com/Shiho320/irons-spells-addenda/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Shiho320/irons-spells-addenda?label=release"></a>
   <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a">
   <img alt="NeoForge" src="https://img.shields.io/badge/NeoForge-21.1.x-f16436">
-  <a href="LICENSE"><img alt="Code license" src="https://img.shields.io/badge/code%20license-MIT-blue"></a>
+  <a href="LICENSE"><img alt="Code license: MITNC-1.0" src="https://img.shields.io/badge/code%20license-MITNC--1.0-red"></a>
   <a href="LICENSE-ASSETS"><img alt="Assets" src="https://img.shields.io/badge/assets-All%20Rights%20Reserved-lightgrey"></a>
 </p>
 
@@ -16,8 +16,8 @@
 > 新增两条覆盖八大学派的收藏挑战成就，外加三把无学派的 AI 娘化彩蛋法杖；
 > 1.1.0 加入闪耀金冠与八顶学派 Curios 头饰，以及虚空回响材料；
 > 1.1.1 新增「铁魔法：补遗」成就树、绯红金属锭，补上堕天使之冠的锻造配方，
-> 把苍雷之冠调整为常态 +20% / 雷雨天 +40% 的移速与全部伤害加成，
-> 并把神圣金锭图标换为候选 A「Faceted Holy Light」。
+> 并把神圣金锭图标换为候选 A「Faceted Holy Light」；
+> 1.1.1-hotfix 把苍雷之冠改为常态 +10%、雷雨天 +20% 的移速与攻击速度加成。
 >
 > *An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) on Minecraft 1.21.1 / NeoForge.*
 > 旧名：铁魔法：补漏 / Iron's Spells: Patch（1.0.0 起改名）。
@@ -36,7 +36,7 @@
 | 神圣 | `holy_gold_ingot` / `golden_cross` → `holy_cross` | 神圣学派重杖，主手时神圣打击等级 +1 |
 | 绯红 | `crimson_metal_ingot` → `fallen_angel_crown` | 铁锭 + 奥术源质 + 猩红精华瓶合成绯红金属锭；配合猩红符文把闪耀金冠锻成堕天使之冠（后续也是堕天十字的材料） |
 | 自然 | `wreath` / `magic_wreath` | Curios 头饰，魔法花环给 +5% 自然法术强度 |
-| 皇冠 | `gleaming_gold_crown` · `ember_crown` · `frost_crown` · `sylvan_crown` · `thunder_crown` · `holy_gold_crown` · `evoker_crown` · `watcher_crown` · `fallen_angel_crown` | 1.1.0：九顶 Curios 头饰；八顶学派皇冠按各自材质来源配色，带 +10% 学派法术强度与专属效果；1.1.1 补齐堕天使之冠配方 |
+| 皇冠 | `gleaming_gold_crown` · `ember_crown` · `frost_crown` · `sylvan_crown` · `thunder_crown` · `holy_gold_crown` · `evoker_crown` · `watcher_crown` · `fallen_angel_crown` | 1.1.0：九顶 Curios 头饰；八顶学派皇冠按各自材质来源配色，带 +10% 学派法术强度与专属效果；1.1.1 补齐堕天使之冠配方；1.1.1-hotfix 调整苍雷之冠为常态 +10% / 雷雨天 +20% 移速与攻速 |
 | 虚空回响 | `void_echo` | 紫水晶碎片丢入虚空后转化并无重力上浮；E 版图标是中空紫晶回声环，已用于锻造守望者之冠 |
 | 自然法杖 | `wreath_staff` / `sakura_wreath_staff` | 锻造台可互转的同一把杖，两个外观 |
 | 末影 | `ender_scepter` | 用龙鳞与紫颂花重铸匠师之杖，杖头浮着末影之眼 |
@@ -57,7 +57,7 @@
 | 其它 | Iron's Spells 自身的前置：Iron's Lib、GeckoLib、PlayerAnimator |
 | JEI（可选） | 19.25.1 或更新；提供「虚空回响」的「用途」信息页 |
 
-1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载 `irons_spells_addenda-1.21.1-1.1.1.jar`；
+1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载 `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`；
 2. 放进 `mods/`；
 3. 客户端与专用服务器使用同一个 jar。
 
@@ -79,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-libs.ps1 -ModsDir 'D:\你的整
 .\gradlew.bat build
 ```
 
-产物：`build/libs/irons_spells_addenda-1.21.1-1.1.1.jar`。
+产物：`build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`。
 
 - 本地依赖已缓存时可加 `--offline`；首次构建需要联网。
 - 如果 Gradle 写不了 `~/.gradle`，把 `GRADLE_USER_HOME` 指到可写目录。
@@ -91,8 +91,8 @@ JEI 是可选运行时依赖，只用于信息页兼容：不安装 JEI 时，�
 ## 校验
 
 ```powershell
-python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1.jar
-python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1.jar
+python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
+python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
 python -B tools/validate_deepseek_staff.py
 python -B tools/validate_gpt_staff.py
 python -B tools/validate_gemini_staff.py
@@ -109,7 +109,7 @@ src/main/java/com/ironpatch/ironsspells/
 ├── IronsSpellsAddenda.java   # @Mod 入口
 ├── item/                     # 22 个物品类，注册 28 件物品（法杖 / 书 / 材料 / 头饰）
 ├── registry/                 # ModItems / ModCreativeTabs / ModTriggers / ModAttributes
-├── event/                    # 觉醒仪式、神圣打击、皇冠免疫与苍雷增伤、虚空回响转化、讲台交互、进度判定
+├── event/                    # 觉醒仪式、神圣打击、皇冠免疫、虚空回响转化、讲台交互、进度判定
 ├── jei/                      # 可选 JEI 信息页插件
 ├── mixin/                    # 村民声望注入（VillagerReputationMixin）
 ├── advancement/              # 自定义 criterion
@@ -141,6 +141,7 @@ libs/        # 编译期依赖（本地复制，不入库）
 ## 文档
 
 - [内容明细：配方、属性、掉落、成就](docs/content.md)
+- [1.1.1-hotfix 发布说明（中英）](docs/release_notes/1.1.1-hotfix.md)
 - [1.1.1 发布说明（中英）](docs/release_notes/1.1.1.md)
 - [更新日志](CHANGELOG.md) · [路线图](docs/roadmap.md)
 - [验证与验收记录](docs/validation.md) · [模型验收报告](docs/art/staff_acceptance/README.md)
@@ -159,10 +160,11 @@ libs/        # 编译期依赖（本地复制，不入库）
 
 ## 状态与已知限制
 
-- **1.1.1 已完成开发**：新增「铁魔法：补遗」成就树（根节点默认解锁，下接折戟沉沙铁未销 →
-  自将磨洗认前朝 → 余烬长燃，自将磨洗认前朝还下接其余七顶学派皇冠的占位成就，以及虚空涟漪）与绯红金属锭；堕天使之冠现在可用猩红符文 + 闪耀金冠 +
-  绯红金属锭在锻造台合成；苍雷之冠改为常态 +20% 移速与 +20% 全部伤害、雷雨天均提升至 +40%
-  （配方与其他属性不变）。神圣金锭图标换为候选 A「Faceted Holy Light」：浅圣金/象牙顶部配
+- **1.1.1-hotfix 已打包**：苍雷之冠现在常态提供 +10% 移动速度与 +10% 攻击速度，雷雨天两项加成均提升至 +20%；
+  原来的全部伤害加成已移除，配方、+10% 雷霆法术强度与其他属性不变。
+- **1.1.1 内容**：新增「铁魔法：补遗」成就树（根节点默认解锁，下接折戟沉沙铁未销 →
+  自将磨洗认前朝 → 余烬长燃，自将磨洗认前朝还下接其余七顶学派皇冠的占位成就，以及虚空涟漪）与绯红金属锭；堕天使之冠可用猩红符文 + 闪耀金冠 +
+  绯红金属锭在锻造台合成；神圣金锭图标换为候选 A「Faceted Holy Light」：浅圣金/象牙顶部配
   紫水晶到奥术蓝的长倒角珠光，只换图标、配方与数值不变。1.1.0 的九顶皇冠与虚空回响材料继续保留；
   绯红金属锭也是后续堕天十字的材料。
 - 物品、配方、进度、标签已通过静态校验与开发服务器 RCON 冒烟测试。
@@ -182,7 +184,9 @@ Issue 与 PR 都欢迎。提交前请：
 
 ## 许可证
 
-- **代码、数据包 JSON 与语言文件**：[MIT](LICENSE)
+- **源码、数据、工具与文档**：[MIT + NO CLAUDE License 1.0（MITNC-1.0）](LICENSE)
+  （SPDX：`LicenseRef-MITNC-1.0`）——MIT 式授权，但明确排除 Anthropic, PBC 及其关联方；
+  这是源码可用（source-available）许可证，不是 OSI 认证的开源许可证。
 - **美术资源（贴图、模型、图标、预览图）**：[All Rights Reserved](LICENSE-ASSETS)
 
 本模组不包含 Iron's Spells 'n Spellbooks 的代码或素材，运行需要自行安装。
