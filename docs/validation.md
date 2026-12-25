@@ -8,20 +8,20 @@
 > `irons_spells_addenda`，显示名改为「铁魔法：补遗 / Iron's Spells: Addenda」。
 > 旧存档/旧命令中的 `irons_spells_patch:*` 不再有效；0.4.x 的历史构建记录保留旧命名空间。
 
-## 当前构建（2026-12-24，1.1.1-hotfix）
+## 当前构建（2026-12-25，1.1.1-hotfix，MITNC-1.1 重新打包）
 
 | 项目 | 值 |
 | --- | --- |
 | 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar` |
-| 大小 | 269,007 字节 |
-| SHA-256 | `3c315d8d852b7404c3b8574bd1fdcd0a339f58a7cc16d075ea001c5b13ad1b6b` |
+| 大小 | 270,163 字节 |
+| SHA-256 | `e0d5d108f88ffee8a65bb0eb7f17d8b5ca7fb4c90cd5a9fdee7770b5d243c18a` |
 | JAR 条目 | 287（71 个 class） |
 | 构建环境 | JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265 |
 | 目标环境 | Minecraft 1.21.1、NeoForge 21.1.266、Iron's Spells 1.21.1-3.16.3 |
 
 > 2026-12-24 的 1.1.1-hotfix：在 1.1.1 基础上把苍雷之冠改为常态 +10% 移动速度与 +10% 攻击速度，
 > 雷雨天两项加成均提升至 +20%，并移除原先的全部伤害加成；1.1.1 的成就树、绯红金属锭、
-> 九顶皇冠、虚空回响与可选 JEI 信息页等其余内容不变。本版源代码许可证为 MITNC-1.0，
+> 九顶皇冠、虚空回响与可选 JEI 信息页等其余内容不变。源代码许可证为 MITNC-1.1（`LicenseRef-MITNC-1.1`），
 > 构建的 jar 内附带 `LICENSE` 与 `LICENSE-ASSETS`。
 > 构建用 `libs/` 的 Iron 3.16.5 编译，开发服务端运行 `run/mods/` 的 3.16.3。
 > 开发服务端 `Loaded 1549 recipes`、`Loaded 1508 advancements`，`tools/smoke_test_server.py`
@@ -125,6 +125,9 @@ wreath_staff（Sakura 继承）、deepseek_staff、gpt_staff、gemini_staff 的 
 Iron's jar 逐字节比对一致；这是参考素材校验，不属于运行时资源。
 
 ## 1.1.1-hotfix：苍雷之冠移速与攻速调整
+
+> 2026-12-24 首次发布时的记录。2026-12-25 源代码许可证升级为 MITNC-1.1 后以同一版本号重新打包，
+> 当前构建的大小与 SHA-256 见顶部「当前构建」。
 
 | 检查项 | 结果 |
 | --- | --- |

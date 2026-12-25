@@ -8,7 +8,7 @@
   <a href="https://github.com/Shiho320/irons-spells-addenda/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Shiho320/irons-spells-addenda?label=release"></a>
   <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a">
   <img alt="NeoForge" src="https://img.shields.io/badge/NeoForge-21.1.x-f16436">
-  <a href="LICENSE"><img alt="Code license: MITNC-1.0" src="https://img.shields.io/badge/code%20license-MITNC--1.0-red"></a>
+  <a href="LICENSE"><img alt="Code license: MITNC-1.1" src="https://img.shields.io/badge/code%20license-MITNC--1.1-red"></a>
   <a href="LICENSE-ASSETS"><img alt="Assets" src="https://img.shields.io/badge/assets-All%20Rights%20Reserved-lightgrey"></a>
 </p>
 
@@ -173,6 +173,8 @@ libs/        # 编译期依赖（本地复制，不入库）
 
 ## 贡献
 
+贡献指南：[简体中文](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md)
+
 Issue 与 PR 都欢迎。提交前请：
 
 1. 运行 `.\gradlew.bat build`；
@@ -184,9 +186,10 @@ Issue 与 PR 都欢迎。提交前请：
 
 ## 许可证
 
-- **源码、数据、工具与文档**：[MIT + NO CLAUDE License 1.0（MITNC-1.0）](LICENSE)
-  （SPDX：`LicenseRef-MITNC-1.0`）——MIT 式授权，但明确排除 Anthropic, PBC 及其关联方；
-  这是源码可用（source-available）许可证，不是 OSI 认证的开源许可证。
+- **源码、数据、工具与文档**：[MIT + No Capture License 1.1（MITNC-1.1）](LICENSE)
+  （SPDX：`LicenseRef-MITNC-1.1`）——向非 Excluded Party 授予 MIT 式权利，并保留文本与数据挖掘权利；
+  Excluded Party 按 [LICENSE](LICENSE) 第 2(a) 条的行为标准定义（如不对称研究限制、不对称 VIP 开放），
+  典型例子是 Anthropic。这是源码可用（source-available）许可证，不是 OSI 认证的开源许可证。
 - **美术资源（贴图、模型、图标、预览图）**：[All Rights Reserved](LICENSE-ASSETS)
 
 本模组不包含 Iron's Spells 'n Spellbooks 的代码或素材，运行需要自行安装。

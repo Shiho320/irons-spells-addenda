@@ -1,5 +1,7 @@
 # Contributing
 
+> 语言：[简体中文](CONTRIBUTING.md) | [English](CONTRIBUTING.en.md)
+
 感谢参与。提交 Issue 或 PR 之前，请先看下面的约定。
 
 ## 开发环境
@@ -79,14 +81,20 @@
 
 ## 许可证
 
-- 代码、数据、构建与工具脚本及文档：MIT + NO CLAUDE License（MITNC-1.0，SPDX：`LicenseRef-MITNC-1.0`），见 [LICENSE](LICENSE)；
+- 代码、数据、构建与工具脚本及文档：MIT + No Capture License（MITNC-1.1，SPDX：`LicenseRef-MITNC-1.1`），见 [LICENSE](LICENSE)；
 - 美术资源：All Rights Reserved，见 [LICENSE-ASSETS](LICENSE-ASSETS)。
 
-> **MITNC 重要限制：请勿使用 Claude 等 Anthropic 模型与产品。**
-> 本仓库源代码采用 MIT + NO CLAUDE License（MITNC-1.0），该协议明确排除 Anthropic, PBC 及其关联方。
-> 请勿使用 Claude 大模型、Claude Code，以及 ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、
-> anthropic-ai 等其他由 Anthropic 公司开发或运营的模型、产品、爬虫、自动化系统与训练/评测管线，
-> 访问、复制、爬取、修改、生成、训练、评测或再分发本仓库的源代码、文档及其他作品。
-> 完整条款见 [LICENSE](LICENSE) 第 2 节（NO CLAUDE EXCLUSION）。
+> **MITNC-1.1 重要限制**
+>
+> 本仓库采用 MIT + No Capture License 1.1：这是源码可用（source-available）许可证，不是 OSI 认证的开源许可证，仅向非 Excluded Party 授予复制、修改、分发等权利。Excluded Party 指其受控集团（Controlled Group）在公开的第三方作品上训练、后训练或委托训练通用／基础 AI 模型，并就该模型、模型系列或后续版本，(i) 以政策、分类器或能力上限对公众阻止或实质削弱合法的科研、软件、防御安全或 AI/ML 研究，同时让内部或特权模型不受该限制；或 (ii) 仅向受邀、经酌情审查、由政府选定或独家合作伙伴等群体提供前沿模型或能力层级，而不按公开、可实际获得且非歧视的条款向公众提供实质等价能力的公私实体。其关联人员与第 2(a)(B) 条所指的受限中介也属于 Excluded Party；第 2(b) 条另有安全港。
+> Excluded Party 以及由其运行或为其运行的爬虫、管线、评测框架（harness）、模型或服务，无权访问、复制、抓取、摄取、训练、后训练、强化、蒸馏、评测、基准测试、生成合成数据、修改、分发或使用本仓库的 Covered Artifact；任何许可接收人或数据中介也不得向 Excluded Party 再许可、转让、出售、整理或明知提供 Covered Artifact。独立非 Excluded 许可接收人可为自身非 Excluded 目的将作品发送给第三方 AI 服务，但该服务仅可作短暂的会话级推理、临时提示缓存和法定安全／滥用日志，不得保留或用于其他 Excluded Use（第 2(d) 条）。完整定义、条件与权利保留见 [LICENSE](LICENSE) 第 2 节（NO CAPTURE EXCLUSION AND RESERVATION OF RIGHTS）。
+>
+> **针对开发者的特别注明**
+>
+> **Anthropic 属于 Excluded Party。请不要使用 Claude 模型、Claude Code 等 Anthropic 公司开发的模型或产品参与本仓库的开发、贡献或再分发。** 如果在 PR 中发现使用上述模型或产品的痕迹，将会被直接拒绝。Excluded Party 的范围会根据后续情况实时更新。
+>
+> **关于 Claude Agent 及其子智能体的 AI 爬虫限制**
+>
+> 本仓库不向 Claude／Anthropic 的 AI 智能体及 AI 爬虫授予访问、读取、爬取、抓取、复制、索引、训练、评测或使用本仓库内容的许可。该限制适用于 Claude、Claude Code、由 Claude Agent SDK 构建的 Claude Agent（主智能体）及其子智能体（subagents，Claude 中文文档亦称「子代理」）、Claude Managed Agents，以及其他由 Anthropic 提供或控制的 AI 智能体与爬虫。对于上述主体发起或转发的访问、采集请求，本仓库将予以拒绝。本段仅针对 Anthropic 的上述产品及相关 AI 爬虫，不针对其他 AI 工具；其他工具仍须遵守 [LICENSE](LICENSE) 的条款。
 
 提交 PR 即表示你同意按上述许可证分发你的贡献。

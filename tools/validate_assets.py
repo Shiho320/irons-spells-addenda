@@ -2562,8 +2562,8 @@ def main() -> int:
         check(
             jar_license == (ROOT / "LICENSE").read_bytes()
             and jar_license_assets == (ROOT / "LICENSE-ASSETS").read_bytes()
-            and "LicenseRef-MITNC-1.0" in mods_toml,
-            "jar bundles LICENSE and LICENSE-ASSETS and reports LicenseRef-MITNC-1.0 in mods.toml",
+            and "LicenseRef-MITNC-1.1" in mods_toml,
+            "jar bundles LICENSE and LICENSE-ASSETS and reports LicenseRef-MITNC-1.1 in mods.toml",
         )
         check(
             b"WREATH" in creative_tabs and b"MAGIC_WREATH" in creative_tabs,

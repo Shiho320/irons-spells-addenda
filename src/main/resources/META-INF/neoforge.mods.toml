@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "LicenseRef-MITNC-1.0 (code) / All Rights Reserved (assets)"
+license = "LicenseRef-MITNC-1.1 (code) / All Rights Reserved (assets)"
 
 [[mods]]
 modId = "${mod_id}"

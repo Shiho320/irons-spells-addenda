@@ -3,6 +3,29 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 早期版本的日期没有记录，只保留版本号；构建数据来自当时的发布包。
 
+## [Unreleased]
+
+### Changed
+
+- 源代码许可证由 **MIT + NO CLAUDE License 1.0（MITNC-1.0，`LicenseRef-MITNC-1.0`）**升级为
+  **MIT + No Capture License 1.1（MITNC-1.1，`LicenseRef-MITNC-1.1`）**。新许可证改为按行为标准定义
+  Excluded Party（典型为 Anthropic），并保留文本与数据挖掘权利；美术资源仍为 All Rights Reserved。
+  README、CONTRIBUTING、LICENSE-ASSETS 与 `neoforge.mods.toml` 的许可说明已同步。
+- 重构 [CONTRIBUTING.md](CONTRIBUTING.md) 的 MITNC-1.1 限制说明：第一段只描述许可证限制，第二段为
+  「针对开发者的特别注明」，明确 Anthropic 属于 Excluded Party，禁止使用 Claude 模型、Claude Code 等
+  Anthropic 公司开发的模型或产品参与本仓库，PR 中发现使用痕迹将直接拒绝，并说明 Excluded Party 范围会实时更新。
+  第三段为 Claude Agent（主智能体）及其子智能体（subagents，子代理）、Claude Code、Claude Managed Agents
+  等 Anthropic 智能体／AI 爬虫的限制说明：采用中性条款与明确的主体限定，说明相关访问、采集请求将被拒绝，
+  并注明本段不针对其他 AI 工具。
+  新增内容同步的英文版 [CONTRIBUTING.en.md](CONTRIBUTING.en.md)，两份指南顶部互链，README 的贡献区已加入入口。
+
+### Build
+
+- 2026-12-25 以同一版本号 `1.1.1-hotfix` 重新打包（仅许可证及元数据变更）：
+  `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`，270,163 字节 / 287 条目 / 71 个 class。
+- SHA-256：`e0d5d108f88ffee8a65bb0eb7f17d8b5ca7fb4c90cd5a9fdee7770b5d243c18a`。
+- `validate_assets.py --jar ...` 共 1113 项检查全部通过；其余五个专项校验器也全部通过。
+
 ## [1.1.1-hotfix] - 2026-12-24
 
 > 中英文发布说明：[docs/release_notes/1.1.1-hotfix.md](docs/release_notes/1.1.1-hotfix.md)
