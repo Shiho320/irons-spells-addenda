@@ -30,6 +30,8 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.COPPER_TOME.get());
                         output.accept(ModItems.THUNDER_SPELL_BOOK.get());
+                        output.accept(ModMachines.THUNDER_CAULDRON_ITEM.get());
+                        output.accept(ModMachines.REDSTONE_INTERFACE_ITEM.get());
                         output.accept(ModItems.HOLY_CROSS.get());
                         output.accept(ModItems.WREATH_STAFF.get());
                         output.accept(ModItems.SAKURA_WREATH_STAFF.get());

@@ -8,7 +8,67 @@
 > `irons_spells_addenda`，显示名改为「铁魔法：补遗 / Iron's Spells: Addenda」。
 > 旧存档/旧命令中的 `irons_spells_patch:*` 不再有效；0.4.x 的历史构建记录保留旧命名空间。
 
-## 当前构建（2026-12-25，1.1.1-hotfix，MITNC-1.1 重新打包）
+## 当前构建（2026-12-29，1.2.0-beta-1 测试预览版）
+
+| 项目 | 值 |
+| --- | --- |
+| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar` |
+| 大小 | 331,624 字节 |
+| SHA-256 | `45953951050b425869a08f7975ebf749d2faf91d67f94f821fb5462941de9b39` |
+| JAR 条目 | 323（87 个 class，未打包 `CauldronServerCheck`） |
+| 构建与实测 | JDK 21.0.13.1、Gradle 9.2.1、Minecraft 1.21.1、NeoForge 21.1.265、Iron's Spells 1.21.1-3.16.5 |
+
+`build --offline` 成功。`validate_assets.py --jar` 全部通过（1175 条 `[ok]`），包括两件方块物品、
+本体炼金锅消耗量、朝向与模型引用、掉落、语言参数、25 个进度、菜单注册、JEI 信息与版本元数据。
+末影权杖、三把 AI 杖和魔网杖胚的专项校验也全部通过。
+
+### 炼金锅与红石接口
+
+2026-12-29 将版本号更新为 `1.2.0-beta-1` 后复跑隔离测试服。[隔离测试服](../tools/validation/cauldron.init.gradle) 从 `libs/` 加载依赖，使用独立世界与配置，
+没有使用 `run/mods/` 中的旧版本体。服务端从开发源集启动，加载 1551 个配方和 1603 个进度。
+[服务器检查](../tools/validation/CauldronServerCheck.java) 在无人登录的隔离服上先触发本体法术配置同步，
+输出 **`CAULDRON PASS: 291 checks`** 后自动关闭。
+离线启动时有 Mojang 公钥和 Iron's Lib 联网失败日志，不涉及配方或进度解析。
+
+- 实际调用原版漏斗推送和抽取逻辑，验证只出成品、不抽输入和空瓶；检查六面标准能力、模拟注入、禁止抽液。
+- 验证九格输入、跨格合计与扣料、切模式后的 Shift 快移、逐槽水桶归属，以及旧两格存档的空瓶和成品槽迁移。
+- 混放不同档墨水与多种材料时，只推进一种可用配方。跳过用量不足、无法到达目标或产物装不下的配方；
+  中途抽走材料换配方后重新计时。输出罐中 750 mB 中间墨水可与瓶装或管道补入的同档 250 mB 合并回流。
+- 走 `BlockItem.place` 验证接口只能水平贴附、朝向正确，不能被物品组件改向。多接口控制仅影响所附主机，
+  通电冻结独立进度但继续装瓶，断电续作；主机拆除时接口解体。
+- 验证取消目标、保留中间品、切换目标后不消耗旧成品、持续供料时回流、重复加工、存档读写和拆放保液。
+  两个 4000 mB 储罐在并行上限 4 和 1 下均完成普通到传说的炼制；按阶段补入材料，共消耗
+  64000 mB 普通墨水、64 铜锭、16 铁锭、4 金锭和 1 紫水晶碎片。
+- 预放各档材料并选「传说」，在并行上限 4 和 1 下，64 瓶普通墨水经过 1000 mB 稀有墨水炼出
+  250 mB 史诗墨水，32 瓶卓越墨水经过 2000 mB 稀有墨水炼出 500 mB 史诗墨水。两组均在稀有阶段
+  存读档，之后按原品质补料直至装出 1 瓶传说墨水，未提前装瓶或扣紫水晶碎片。
+  另验证整组加工中取走预留墨水瓶、跨格补回、存读档恢复进度，以及管道间歇补入 16 罐普通墨水。
+- 验证水瓶、水桶、排水、跨模式保留余水、卷轴首个法术稀有度和本体成功率为 0、1 时的实际消耗。
+  验证清罐缺空瓶或成品槽不足时不扣墨，完整装瓶后只丢弃零头。
+- 在并行上限 1～4 下验证卷轴清洗，覆盖同格堆叠、第五张排队、错峰加入、暂停与存读档、替换卷轴和旧单路存档续洗。
+  成功率设为 50% 时用固定随机序列核对四张卷轴各判定一次，只有成功的卷轴扣水并产墨。
+  验证混合品质分档装瓶、缺水、满罐、成品槽各剩一个空位和完工前取走空瓶，装不下的卷轴不消耗。
+- 替换服务端配方后，750 mB 普通墨水和 1 个绿宝石可炼出 325 mB 稀有墨水，装一瓶后保留 75 mB。
+  多输出、副产物和特殊容器被拒绝；恢复原配方后再次识别铜锭。
+
+### 模型与待验收项
+
+可编辑的 [主机](../src/main/resources/assets/irons_spells_addenda/models/block/thunder_cauldron.json)
+与 [接口](../src/main/resources/assets/irons_spells_addenda/models/block/redstone_interface.json)
+为静态 Java 方块模型，物品继承方块模型。Blockbench 5.2.2 中检查了多角度与物品栏显示，
+并调整了接口第一人称双手的高度。`java-legacy` 结构预检无错误、无警告，父模型与原版材质均已在本地解析。
+
+| 模型 | 编辑体块 | 单状态导出元素 / 声明面 | 原版材质（均 16×16、单帧、不透明） |
+| --- | ---: | ---: | ---: |
+| 雷霆炼金锅 | 13 | 13 / 54 | 5 张，1280 像素 |
+| 红石机器接口 | 3 | 3 / 16 | 3 张，768 像素 |
+
+两件共用磨制黑石材质，不包含自定义动画或额外的原版贴图副本。预览批次与游戏 FPS 未测量。
+**未启动 Minecraft 客户端**，实际手持和放置、GUI 与 JEI 显示、多人同步和第三方管道互操作仍需游戏内确认。
+名称、配方、进度细节和美术音效暂定；本构建为 `1.2.0-beta-1` 测试预览版，
+用于功能测试与反馈收集，正式 1.2.0 发布前仍需继续验收。
+
+## 历史构建（2026-12-25，1.1.1-hotfix，MITNC-1.1 重新打包）
 
 | 项目 | 值 |
 | --- | --- |
@@ -76,7 +136,7 @@
 神圣珍珠换为猩红精华瓶），并补齐堕天使之冠配方（猩红符文 + 闪耀金冠 + 绯红金属锭）。
 神圣金锭图标换为候选 A「Faceted Holy Light」：浅圣金/象牙顶部配紫水晶到奥术蓝的长倒角珠光。
 
-## 静态与资源验证
+## 静态与资源验证（1.1.1-hotfix 历史记录）
 
 ```powershell
 python -B tools/validate_assets.py --jar build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
@@ -483,7 +543,7 @@ $env:JAVA_HOME = 'C:\path\to\jdk-21'
 .\gradlew.bat build --offline --no-daemon
 
 # 静态检查
-$jar = 'build\libs\irons_spells_addenda-1.21.1-1.1.1-hotfix.jar'
+$jar = 'build\libs\irons_spells_addenda-1.21.1-1.2.0-beta-1.jar'
 python -B tools\validate_assets.py --jar $jar
 python -B tools\validate_ender_scepter.py --jar $jar
 python -B tools\validate_deepseek_staff.py
@@ -498,7 +558,15 @@ python -B tools\generate_sakura_staff_assets.py --check
 python -B tools\preview_wreath_staff_crystal.py --verify
 ```
 
-冒烟测试需要开发服务器和 RCON：把依赖 jar 复制到 `run/mods/`，在 `run/eula.txt` 写入
+1.2.0 炼金锅专项测试使用独立目录 `.work/cauldron-test/`，无需 RCON，仅绑定本机，结束后自动停服。
+运行前需已有 `run/eula.txt` 中的许可同意记录，`libs/` 中备齐本体 3.16.5 和前置，并缓存好构建依赖。
+此命令仅用于默认配置的测试世界，不要将正式存档放到该目录中。
+
+```powershell
+.\gradlew.bat --offline --no-daemon --no-configuration-cache -I tools/validation/cauldron.init.gradle -x downloadAssets runServer
+```
+
+原有物品冒烟测试需要单独的开发服务器和 RCON：把依赖 jar 复制到 `run/mods/`，在 `run/eula.txt` 写入
 `eula=true`，在 `run/server.properties` 打开 RCON，然后：
 
 ```powershell

@@ -25,6 +25,8 @@ Checks performed:
   * the 1.1.1 achievement tree: default-unlocked root, the Tarnished Crown -> Gleaming
     Gold Crown -> Ember Crown chain, seven placeholder school-crown nodes, the Void Echo
     branch, icons, frames, triggers and both languages
+  * the 1.2.0 Thunder Cauldron and Redstone Interface: blockstates, models, recipes,
+    drops, menu and JEI translations, advancement and packaged runtime classes
   * the original mod jar contains 64x64 templates with valid texture UVs
   * every template face is covered by opaque pixels in the local 64x64 atlases
   * texture PNG sizes match the original spellbook / staff format
@@ -79,6 +81,9 @@ GOLDEN_CROSS = "golden_cross"
 HIGH_SEAL = "high_seal"
 VOID_ECHO = "void_echo"
 CRIMSON_METAL_INGOT = "crimson_metal_ingot"
+THUNDER_CAULDRON = "thunder_cauldron"
+REDSTONE_INTERFACE = "redstone_interface"
+MACHINE_BLOCKS = (THUNDER_CAULDRON, REDSTONE_INTERFACE)
 WREATH = "wreath"
 MAGIC_WREATH = "magic_wreath"
 GLEAMING_GOLD_CROWN = "gleaming_gold_crown"
@@ -558,12 +563,101 @@ def check_crimson_metal_ingot():
               f"{item_id}: {lang_code} name is {expected_name}")
 
 
+def check_cauldron_resources(en, zh):
+    """1.2.0-beta-1: check the preview models and both crafting-table recipes."""
+    # The vanilla textures come from Minecraft 1.21.1, not the addon jar.
+    vanilla_textures = {
+        "minecraft:block/weathered_copper_bulb_lit", "minecraft:block/copper_block",
+        "minecraft:block/polished_blackstone", "minecraft:block/cauldron_side",
+        "minecraft:block/crying_obsidian", "minecraft:block/chiseled_copper",
+        "minecraft:block/redstone_block",
+    }
+    for block in MACHINE_BLOCKS:
+        block_id = f"{MOD_ID}:{block}"
+        model_id = f"{MOD_ID}:block/{block}"
+        state = load_json(ASSETS / MOD_ID / "blockstates" / f"{block}.json") or {}
+        variants = state.get("variants", {})
+        rotations = {"": 0} if block == THUNDER_CAULDRON else {
+            "facing=north": 0, "facing=east": 90, "facing=south": 180, "facing=west": 270,
+        }
+        check(variants.keys() == rotations.keys()
+              and all(variants[key].get("model") == model_id and variants[key].get("y", 0) == angle
+                      for key, angle in rotations.items()),
+              f"{block}: blockstate variants and rotations match the placement directions")
+        item = load_json(ASSETS / MOD_ID / "models/item" / f"{block}.json") or {}
+        check(item.get("parent") == model_id, f"{block}: item inherits its block model")
+        model = load_json(ASSETS / MOD_ID / "models/block" / f"{block}.json") or {}
+        elements = model.get("elements", [])
+        check(model.get("parent") == "minecraft:block/block" and bool(elements)
+              and all(len(e.get("from", [])) == len(e.get("to", [])) == 3
+                      and all(0 <= lo < hi <= 16 for lo, hi in zip(e["from"], e["to"]))
+                      and bool(e.get("faces")) and set(e["faces"]) <= FACE_NAMES for e in elements),
+              f"{block}: solid model elements fit a single block and use valid face names")
+        textures = model.get("textures", {})
+        refs = [textures.get("particle")] + [face.get("texture") for e in elements
+                                             for face in e.get("faces", {}).values()]
+        check(all(isinstance(ref, str) and ref.startswith("#") and textures.get(ref[1:]) in vanilla_textures
+                  for ref in refs), f"{block}: particle and face texture aliases resolve to 1.21.1 sprites")
+
+        recipe = load_json(RES / "data" / MOD_ID / "recipe" / f"{block}.json") or {}
+        pattern, keys = recipe.get("pattern", []), recipe.get("key", {})
+        symbols = "".join(pattern).replace(" ", "")
+        check(recipe.get("type") == "minecraft:crafting_shaped" and 1 <= len(pattern) <= 3
+              and 1 <= len(pattern[0]) <= 3 and all(len(row) == len(pattern[0]) for row in pattern)
+              and bool(symbols) and set(symbols) == keys.keys()
+              and all(ingredient.get("item") for ingredient in keys.values())
+              and recipe.get("result") == {"id": block_id, "count": 1},
+              f"{block}: valid shaped crafting grid yields one block")
+        if block == THUNDER_CAULDRON:
+            check(sum(keys.get(symbol, {}).get("item") == "irons_spellbooks:alchemist_cauldron"
+                      for symbol in symbols) == 1,
+                  f"{block}: crafting consumes exactly one Iron's Alchemist Cauldron")
+
+        loot = load_json(RES / "data" / MOD_ID / "loot_table/blocks" / f"{block}.json") or {}
+        pools = loot.get("pools", [])
+        entries = pools[0].get("entries", []) if len(pools) == 1 else []
+        check(loot.get("type") == "minecraft:block" and len(entries) == 1 and pools[0].get("rolls") == 1
+              and entries[0].get("type") == "minecraft:item" and entries[0].get("name") == block_id,
+              f"{block}: loot table drops its own block item")
+        if block == THUNDER_CAULDRON:
+            functions = entries[0].get("functions", []) if entries else []
+            check(any(f.get("function") == "minecraft:copy_components" and f.get("source") == "block_entity"
+                      and set(f.get("include", [])) == {"minecraft:block_entity_data", "minecraft:custom_name"}
+                      for f in functions), f"{block}: loot copies fluid data and name, not inventory")
+
+    menu = f"container.{MOD_ID}.{THUNDER_CAULDRON}."
+    labels = ("upgrade wash target cancel ink scroll water water_hint wash_hint material bottles inputs tanks "
+              "progress paused input output empty clear_input clear_output drain drain_hint products intermediate").split()
+    parameters = {"set_target": 1, "invalid": 1, "washes": 1, "example": 4, "batch": 2,
+                  "paused_batch": 2, "tank": 3, "clear_hint": 3, "blocked": 1}
+    for code, lang, names, guide_words in (
+            ("en_us", en, ("Thunder Cauldron", "Redstone Interface"),
+             ("Ink", "Scrolls", "input slot", "bottle", "bucket")),
+            ("zh_cn", zh, ("雷霆炼金锅", "红石机器接口"),
+             ("墨水", "卷轴", "输入格", "空瓶", "水瓶"))):
+        for block, name in zip(MACHINE_BLOCKS, names):
+            check(lang.get(f"block.{MOD_ID}.{block}") == name, f"{block}: {code} block name is {name}")
+        check(all(lang.get(menu + key) for key in labels)
+              and all(lang.get(menu + key, "").count("%s") == n for key, n in parameters.items()),
+              f"{code}: cauldron controls and tooltips are translated with the expected arguments")
+        guide = lang.get(f"jei.{MOD_ID}.{THUNDER_CAULDRON}", "")
+        check(guide.count("%s") == 1 and all(word in guide for word in (*guide_words, "1", "4")),
+              f"{code}: cauldron JEI entry covers both modes, recycle chance and water amounts")
+
+    menu_source = (ROOT / "src/main/java/com/ironpatch/ironsspells/cauldron/InkCauldronMenu.java").read_text(
+        encoding="utf-8")
+    check("INPUT_SLOTS = 9" in menu_source and "GLASS = INPUT_SLOTS" in menu_source
+          and "FIRST_PRODUCT = GLASS + 1" in menu_source and "MACHINE_SLOTS = FIRST_PRODUCT + 5" in menu_source
+          and "insertedBy(machineSlot, inventory.player)" in menu_source,
+          "cauldron menu exposes nine inputs, an independent bottle slot and five product slots")
+
+
 def check_addenda_advancements():
-    """1.1.1: the default-unlocked 铁魔法：补遗 advancement tree."""
+    """The default-unlocked 铁魔法：补遗 tree, including the 1.2.0 cauldron branch."""
     advancement_dir = RES / "data" / MOD_ID / "advancement"
     advancement_files = sorted(path.stem for path in advancement_dir.glob("*.json"))
-    check(len(advancement_files) == 24,
-          f"advancements: the 12 existing files plus the 12-node Addenda tree (got {len(advancement_files)})")
+    check(len(advancement_files) == 25,
+          f"advancements: the 24 previous files plus the cauldron task (got {len(advancement_files)})")
 
     root_id = "addenda_root"
     root = load_json(advancement_dir / f"{root_id}.json") or {}
@@ -595,6 +689,12 @@ def check_addenda_advancements():
         return predicates[0].get("items")
 
     expected_nodes = {
+        THUNDER_CAULDRON: {
+            "parent": f"{MOD_ID}:{root_id}",
+            "icon": f"{MOD_ID}:{THUNDER_CAULDRON}",
+            "item": f"{MOD_ID}:{THUNDER_CAULDRON}",
+            "frame": "task",
+        },
         "tarnished_crown": {
             "parent": f"{MOD_ID}:{root_id}",
             "icon": "irons_spellbooks:tarnished_helmet",
@@ -663,6 +763,12 @@ def check_addenda_advancements():
         },
     }
     expected_text = {
+        THUNDER_CAULDRON: {
+            "en_title": "Think in Ink",
+            "en_description": "Obtain a Thunder Cauldron.",
+            "zh_title": "胸有成墨",
+            "zh_description": "获得雷霆炼金锅。",
+        },
         "addenda_root": {
             "en_title": "Iron's Spells: Addenda",
             "en_description": "Fill in the pages the spellbook left out.",
@@ -989,6 +1095,10 @@ def main() -> int:
     toml = (RES / "META-INF" / "neoforge.mods.toml").read_text(encoding="utf-8")
     for required in ('modId = "${mod_id}"', '${mod_version}', 'irons_spellbooks', 'curios'):
         check(required in toml, f"neoforge.mods.toml contains {required!r}")
+    check("mod_version=1.2.0-beta-1" in (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines(),
+          "gradle.properties sets the preview version to 1.2.0-beta-1")
+    check('versionRange = "[1.21.1-3.16.5,)"' in toml,
+          "neoforge.mods.toml requires Iron's Spells 1.21.1-3.16.5 or later")
 
     original_jars = sorted((ROOT / "libs").glob("*irons_spellbooks*.jar"))
     check(bool(original_jars), "original Iron's Spells jar is available in libs/")
@@ -1041,6 +1151,8 @@ def main() -> int:
 
     if original is not None:
         with original:
+            check(b"Implementation-Version: 1.21.1-3.16.5" in original.read("META-INF/MANIFEST.MF").splitlines(),
+                  "local Iron's Spells jar matches the supported 1.21.1-3.16.5 build")
             for template_ref, element_count in ((BASE_TEMPLATE, 4), (OPEN_TEMPLATE, 6)):
                 template, faces = template_faces(original, template_ref)
                 model_path = template_ref.split(":")[1]
@@ -1599,6 +1711,7 @@ def main() -> int:
     # ---------------------------------------------------------------- lang ---
     en = load_json(ASSETS / MOD_ID / "lang" / "en_us.json") or {}
     zh = load_json(ASSETS / MOD_ID / "lang" / "zh_cn.json") or {}
+    check_cauldron_resources(en, zh)
     for item_id in TOMES:
         check(en.get(f"item.{MOD_ID}.{item_id}"), f"en_us has a name for {item_id}")
         check(zh.get(f"item.{MOD_ID}.{item_id}"), f"zh_cn has a name for {item_id}")
@@ -1984,9 +2097,18 @@ def main() -> int:
         jar_path = ROOT / sys.argv[sys.argv.index("--jar") + 1]
         with zipfile.ZipFile(jar_path) as jar:
             names = jar.namelist()
+            machine_entries = [
+                f"{prefix}/{block}.json"
+                for block in MACHINE_BLOCKS
+                for prefix in (f"assets/{MOD_ID}/blockstates", f"assets/{MOD_ID}/models/block",
+                               f"assets/{MOD_ID}/models/item", f"data/{MOD_ID}/recipe",
+                               f"data/{MOD_ID}/loot_table/blocks")
+            ]
             for entry in (f"assets/{MOD_ID}/models/item/{GRIMOIRE}.json",
                           f"assets/{MOD_ID}/models/item/{GRIMOIRE_OPEN}.json",
-                          f"assets/{MOD_ID}/textures/item/{GRIMOIRE_OPEN}.png"):
+                          f"assets/{MOD_ID}/textures/item/{GRIMOIRE_OPEN}.png",
+                          f"assets/{MOD_ID}/lang/en_us.json", f"assets/{MOD_ID}/lang/zh_cn.json",
+                          f"data/{MOD_ID}/advancement/{THUNDER_CAULDRON}.json", *machine_entries):
                 source = RES / entry
                 check(entry in names and source.is_file() and jar.read(entry) == source.read_bytes(),
                       f"jar matches source: {entry}")
@@ -2052,6 +2174,17 @@ def main() -> int:
             "META-INF/neoforge.mods.toml",
             "pack.mcmeta",
             "irons_spells_addenda.mixins.json",
+            "com/ironpatch/ironsspells/registry/ModMachines.class",
+            "com/ironpatch/ironsspells/cauldron/ThunderCauldronBlock.class",
+            "com/ironpatch/ironsspells/cauldron/RedstoneInterfaceBlock.class",
+            "com/ironpatch/ironsspells/cauldron/InkCauldronBlockEntity.class",
+            "com/ironpatch/ironsspells/cauldron/InkCauldronMenu.class",
+            "com/ironpatch/ironsspells/cauldron/CauldronConfig.class",
+            "com/ironpatch/ironsspells/cauldron/CauldronFluids.class",
+            "com/ironpatch/ironsspells/cauldron/InkBatches.class",
+            "com/ironpatch/ironsspells/cauldron/InkRecipes.class",
+            "com/ironpatch/ironsspells/cauldron/InkRecipes$Upgrade.class",
+            "com/ironpatch/ironsspells/client/InkCauldronScreen.class",
             f"data/curios/tags/item/spellbook.json",
             f"data/curios/tags/item/head.json",
             f"data/irons_spellbooks/tags/item/staff.json",
@@ -2179,6 +2312,16 @@ def main() -> int:
             check(entry in names, f"jar contains {entry}")
         bundled = [n for n in names if n.endswith(".jar")]
         check(not bundled, f"jar bundles no third-party jars ({bundled})")
+        check(not any(n.startswith("com/ironpatch/ironsspells/cauldron/CauldronServerCheck")
+                      and n.endswith(".class") for n in names), "jar excludes the cauldron server test harness")
+        check(b"ModMachines" in main_class and b"CauldronConfig" in main_class
+              and b"THUNDER_CAULDRON_ITEM" in creative_tabs and b"REDSTONE_INTERFACE_ITEM" in creative_tabs
+              and b"InkCauldronScreen" in client_setup,
+              "cauldron registry, server config, creative items and client screen are wired")
+        check(b"THUNDER_CAULDRON_ITEM" in addenda_jei_plugin
+              and f"jei.{MOD_ID}.{THUNDER_CAULDRON}".encode() in addenda_jei_plugin
+              and b"recycleChance" in addenda_jei_plugin,
+              "cauldron JEI information uses the configured scroll recycle chance")
         retired_damage_tags = [
             n for n in names if n.startswith(f"data/{MOD_ID}/tags/damage_type/")
         ]
@@ -2545,7 +2688,10 @@ def main() -> int:
             "CrownImmunityHandler mirrors Fireward Ring: cancels IS_FIRE and clears fire for the Ember Crown",
         )
         check(
-            'version = "1.1.1-hotfix"' in mods_toml
+            'version = "1.2.0-beta-1"' in mods_toml
+            and 'versionRange = "[1.21.1-3.16.5,)"' in mods_toml
+            and "Thunder Cauldron" in mods_toml
+            and "Redstone Interface" in mods_toml
             and "Ember Crown" in mods_toml
             and "Frost Crown" in mods_toml
             and "Sylvan Crown" in mods_toml
@@ -2557,7 +2703,7 @@ def main() -> int:
             and "Crimson Metal Ingot" in mods_toml
             and "advancement tree" in mods_toml
             and "irons_spells_addenda.mixins.json" in mods_toml,
-            "mods.toml reports version 1.1.1-hotfix, the school crowns, Crimson Metal Ingot and the advancement tree",
+            "mods.toml reports 1.2.0-beta-1, both machines, Iron's minimum version, crowns, ingot and advancement tree",
         )
         check(
             jar_license == (ROOT / "LICENSE").read_bytes()

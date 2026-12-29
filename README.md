@@ -12,7 +12,11 @@
   <a href="LICENSE-ASSETS"><img alt="Assets" src="https://img.shields.io/badge/assets-All%20Rights%20Reserved-lightgrey"></a>
 </p>
 
-> **Iron's Spells 'n Spellbooks 的附属模组。** 28 件物品、24 个进度：补齐神圣、自然、末影、唤魔学派的法杖与书卷，
+> **Iron's Spells 'n Spellbooks 的附属模组。** 当前测试预览版 **1.2.0-beta-1** 有 30 件物品（含 2 件方块物品）、25 个进度。
+> 这是 1.2.0 的首个 beta：新增雷霆炼金锅与红石机器接口，可连续升级墨水、清洗卷轴和自动装瓶。
+> 名称、合成与外观仍可能调整；最新正式版为 1.1.1-hotfix。
+>
+> 此前版本补齐神圣、自然、末影、唤魔学派的法杖与书卷，
 > 新增两条覆盖八大学派的收藏挑战成就，外加三把无学派的 AI 娘化彩蛋法杖；
 > 1.1.0 加入闪耀金冠与八顶学派 Curios 头饰，以及虚空回响材料；
 > 1.1.1 新增「铁魔法：补遗」成就树、绯红金属锭，补上堕天使之冠的锻造配方，
@@ -32,6 +36,7 @@
 
 | 系列 | 物品 | 一句话 |
 | --- | --- | --- |
+| 墨水自动化 | `thunder_cauldron` / `redstone_interface` | 1.2.0-beta-1 预览版：双罐炼墨、回收卷轴，五档成品分槽装瓶；侧贴接口收到红石信号时暂停加工 |
 | 书卷 | `copper_tome` → `thunder_spell_book` | 铜壳书卷在雷雨天用充能核心觉醒成 10 法术槽的雷霆卷册 |
 | 神圣 | `holy_gold_ingot` / `golden_cross` → `holy_cross` | 神圣学派重杖，主手时神圣打击等级 +1 |
 | 绯红 | `crimson_metal_ingot` → `fallen_angel_crown` | 铁锭 + 奥术源质 + 猩红精华瓶合成绯红金属锭；配合猩红符文把闪耀金冠锻成堕天使之冠（后续也是堕天十字的材料） |
@@ -42,23 +47,35 @@
 | 末影 | `ender_scepter` | 用龙鳞与紫颂花重铸匠师之杖，杖头浮着末影之眼 |
 | 唤魔 | `high_seal` · `nameless_grimoire` → `evocation_staff` | 高位法印 + 无名魔典可合成唤魔者魔典；无名魔典也能做成魔典法杖 |
 | AI 彩蛋 | `weave_staff_blank` → `deepseek_staff` / `gpt_staff` / `gemini_staff` | 三把无学派彩蛋长杖，共享魔网杖胚基底 |
-| 成就 | 24 个进度 | 1.1.1 新增「铁魔法：补遗」成就树：根节点默认解锁，下接「折戟沉沙铁未销」→「自将磨洗认前朝」→「余烬长燃」；「自将磨洗认前朝」还下接其余七顶学派皇冠的占位成就（暂用物品名与占位描述），另有「虚空涟漪」；以及「魔法图书馆」「万法皆通」两条八学派收藏挑战 |
+| 成就 | 25 个进度 | 1.2.0-beta-1 首次获得雷霆炼金锅解锁「胸有成墨」；另有「铁魔法：补遗」成就树的皇冠、虚空回响分支，以及「魔法图书馆」「万法皆通」两条八学派收藏挑战 |
 
 完整配方、属性、掉落与成就条件见 **[docs/content.md](docs/content.md)**。
+
+### 1.2.0-beta-1 预览版：先试一锅墨水
+
+按本体默认配方，选「稀有」，把 **16 瓶普通墨水、4 个铜锭和 1 个铁锭** 放进左侧九格，位置不限。
+机器先用铜锭炼出 1000 mB 卓越墨水，回流后自动改用铁锭，再用退回的空瓶装出 1 瓶稀有墨水。
+同一时间只运行一个配方，同配方的材料跨格合计，最多并行 4 批。不选目标也能先倒墨。
+
+切到「卷轴清洗」后，同一组九格可放卷轴、水瓶和水桶。默认最多同时清洗 4 张，逐张独立判定，成功才扣水。
+两种模式共用 `parallelBatches` 并行上限、独立的空瓶槽和 5 个分档成品槽。
+双罐默认各 4000 mB，普通直炼传说需要多次补墨。空瓶槽满后要手动取走空瓶，也可改用流体管道供墨。
+详见[机器配方与使用说明](docs/content.md#ink-cauldron)。
 
 ## 安装
 
 | 需要 | 版本 |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| NeoForge | 21.1.x（开发与测试：21.1.265 / 21.1.266） |
-| Iron's Spells 'n Spellbooks | 1.21.1-3.16.3 或更新 |
+| NeoForge | 21.1.x（开发：21.1.265；目标：21.1.266） |
+| Iron's Spells 'n Spellbooks | 1.2.0-beta-1 只保证 `1.21.1-3.16.5` |
 | Curios | 9.0.5+1.21.0 或更新 |
 | 其它 | Iron's Spells 自身的前置：Iron's Lib、GeckoLib、PlayerAnimator |
-| JEI（可选） | 19.25.1 或更新；提供「虚空回响」的「用途」信息页 |
+| JEI（可选） | 19.25.1 或更新；提供虚空回响与雷霆炼金锅信息页 |
 
-1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载 `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`；
-2. 放进 `mods/`；
+1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载正式版或 `1.2.0-beta-1` 测试预览版
+   （`irons_spells_addenda-1.21.1-1.2.0-beta-1.jar`）；没有现成发布包时，可按[从源码构建](#从源码构建)生成；
+2. 把选用的 jar 放进 `mods/`，同一时间只保留一个版本；
 3. 客户端与专用服务器使用同一个 jar。
 
 > **从 0.x 升级**：1.0.0 把 mod id / 命名空间从 `irons_spells_patch` 改为 `irons_spells_addenda`。
@@ -79,20 +96,20 @@ powershell -ExecutionPolicy Bypass -File .\setup-libs.ps1 -ModsDir 'D:\你的整
 .\gradlew.bat build
 ```
 
-产物：`build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`。
+产物：`build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar`。
 
 - 本地依赖已缓存时可加 `--offline`；首次构建需要联网。
 - 如果 Gradle 写不了 `~/.gradle`，把 `GRADLE_USER_HOME` 指到可写目录。
 - 开发环境：`.\gradlew.bat runClient` / `.\gradlew.bat runServer`。
 
-JEI 是可选运行时依赖，只用于信息页兼容：不安装 JEI 时，其余物品与行为仍正常；安装后，
-虚空回响的 JEI「用途」页会显示获取方式。
+JEI 是可选运行时依赖。安装后可查看虚空回响的获取方式与机器的工作模式、回收概率和用水量。
+墨水升级配方仍在本体炼金锅分类中。
 
 ## 校验
 
 ```powershell
-python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
-python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.1.1-hotfix.jar
+python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar
+python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar
 python -B tools/validate_deepseek_staff.py
 python -B tools/validate_gpt_staff.py
 python -B tools/validate_gemini_staff.py
@@ -107,13 +124,14 @@ python -B tools/validate_weave_staff_blank.py
 ```text
 src/main/java/com/ironpatch/ironsspells/
 ├── IronsSpellsAddenda.java   # @Mod 入口
-├── item/                     # 22 个物品类，注册 28 件物品（法杖 / 书 / 材料 / 头饰）
-├── registry/                 # ModItems / ModCreativeTabs / ModTriggers / ModAttributes
+├── item/                     # 28 件非方块物品（法杖 / 书 / 材料 / 头饰）
+├── cauldron/                 # 炼金锅、红石接口、菜单、墨水配方与服务端配置
+├── registry/                 # ModItems / ModMachines / ModCreativeTabs / ModTriggers / ModAttributes
 ├── event/                    # 觉醒仪式、神圣打击、皇冠免疫、虚空回响转化、讲台交互、进度判定
 ├── jei/                      # 可选 JEI 信息页插件
 ├── mixin/                    # 村民声望注入（VillagerReputationMixin）
 ├── advancement/              # 自定义 criterion
-└── client/                   # 法杖 BEWLR、花环与皇冠头饰渲染、讲台书渲染
+└── client/                   # 炼金锅界面、法杖 BEWLR、花环与皇冠头饰渲染、讲台书渲染
 
 src/main/resources/
 ├── assets/irons_spells_addenda/   # 物品模型、贴图、中英文语言
@@ -128,7 +146,8 @@ libs/        # 编译期依赖（本地复制，不入库）
 ## 开发说明
 
 - **命名空间**：`irons_spells_addenda`；Java 包 `com.ironpatch.ironsspells`。物品 ID 一旦发布不再改。
-- **注册**：物品走 `ModItems`；创造页在 `ModCreativeTabs`（自建页 + Iron's 的 equipment / materials 页）；
+- **注册**：物品走 `ModItems`，机器方块、方块物品、方块实体与菜单见 `ModMachines`；
+  创造页在 `ModCreativeTabs`（自建页 + Iron's 的 equipment / materials 页）；
   自定义进度触发器走 `ModTriggers`。
 - **法杖渲染**：带动态部件的法杖统一用「`builtin/entity` 外壳 + baked body + BEWLR」的混合方案，
   不使用 GeckoLib；属性由 `StaffTier` + `ExtendedSwordItem.createAttributes` 生成。
@@ -141,6 +160,8 @@ libs/        # 编译期依赖（本地复制，不入库）
 ## 文档
 
 - [内容明细：配方、属性、掉落、成就](docs/content.md)
+- [1.2.0 设计决策记录](docs/1.2.0_decisions.md)
+- [1.2.0-beta-1 发布说明（中英）](docs/release_notes/1.2.0-beta-1.md)
 - [1.1.1-hotfix 发布说明（中英）](docs/release_notes/1.1.1-hotfix.md)
 - [1.1.1 发布说明（中英）](docs/release_notes/1.1.1.md)
 - [更新日志](CHANGELOG.md) · [路线图](docs/roadmap.md)
@@ -160,6 +181,10 @@ libs/        # 编译期依赖（本地复制，不入库）
 
 ## 状态与已知限制
 
+- **1.2.0-beta-1 测试预览**：主机、接口使用暂定工作台配方，方块外观、界面与音效先用占位方案；
+  正式名称、美术、音效、配方和进度细节仍可能调整。首个 beta 已打包并通过离线构建、静态校验与隔离服务端测试，
+  **尚未启动客户端**，实际手持与放置、GUI 和 JEI 观感、多人同步及第三方管道互操作仍需游戏内确认。
+  机器不替换本体炼金锅，也不自动处理药剂或血瓶。
 - **1.1.1-hotfix 已打包**：苍雷之冠现在常态提供 +10% 移动速度与 +10% 攻击速度，雷雨天两项加成均提升至 +20%；
   原来的全部伤害加成已移除，配方、+10% 雷霆法术强度与其他属性不变。
 - **1.1.1 内容**：新增「铁魔法：补遗」成就树（根节点默认解锁，下接折戟沉沙铁未销 →
@@ -167,7 +192,7 @@ libs/        # 编译期依赖（本地复制，不入库）
   绯红金属锭在锻造台合成；神圣金锭图标换为候选 A「Faceted Holy Light」：浅圣金/象牙顶部配
   紫水晶到奥术蓝的长倒角珠光，只换图标、配方与数值不变。1.1.0 的九顶皇冠与虚空回响材料继续保留；
   绯红金属锭也是后续堕天十字的材料。
-- 物品、配方、进度、标签已通过静态校验与开发服务器 RCON 冒烟测试。
+- 各版本的静态检查和服务端测试范围见[验收记录](docs/validation.md)，旧版本结果不代表新机器的运行情况。
 - 只有中英文两种语言，其它语言回退英文。
 - 1.0.0 是 breaking rename（`irons_spells_patch` → `irons_spells_addenda`）。
 

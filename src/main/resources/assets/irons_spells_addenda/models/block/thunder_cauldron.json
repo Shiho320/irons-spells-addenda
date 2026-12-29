@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#body",
+    "body": "minecraft:block/weathered_copper_bulb_lit",
+    "rim": "minecraft:block/copper_block",
+    "metal": "minecraft:block/polished_blackstone",
+    "lining": "minecraft:block/cauldron_side",
+    "well": "minecraft:block/crying_obsidian"
+  },
+  "elements": [
+    {
+      "name": "Basin", "from": [0, 3, 0], "to": [16, 5, 16],
+      "faces": {
+        "north": { "texture": "#metal", "cullface": "north" },
+        "east": { "texture": "#metal", "cullface": "east" },
+        "south": { "texture": "#metal", "cullface": "south" },
+        "west": { "texture": "#metal", "cullface": "west" },
+        "up": { "texture": "#well" },
+        "down": { "texture": "#metal" }
+      }
+    },
+    {
+      "name": "Foot_NW", "from": [0, 0, 0], "to": [4, 3, 4],
+      "faces": {
+        "north": { "texture": "#metal", "cullface": "north" },
+        "west": { "texture": "#metal", "cullface": "west" },
+        "south": { "texture": "#metal" },
+        "east": { "texture": "#metal" },
+        "down": { "texture": "#metal", "cullface": "down" }
+      }
+    },
+    {
+      "name": "Foot_NE", "from": [12, 0, 0], "to": [16, 3, 4],
+      "faces": {
+        "north": { "texture": "#metal", "cullface": "north" },
+        "east": { "texture": "#metal", "cullface": "east" },
+        "south": { "texture": "#metal" },
+        "west": { "texture": "#metal" },
+        "down": { "texture": "#metal", "cullface": "down" }
+      }
+    },
+    {
+      "name": "Foot_SW", "from": [0, 0, 12], "to": [4, 3, 16],
+      "faces": {
+        "south": { "texture": "#metal", "cullface": "south" },
+        "west": { "texture": "#metal", "cullface": "west" },
+        "north": { "texture": "#metal" },
+        "east": { "texture": "#metal" },
+        "down": { "texture": "#metal", "cullface": "down" }
+      }
+    },
+    {
+      "name": "Foot_SE", "from": [12, 0, 12], "to": [16, 3, 16],
+      "faces": {
+        "south": { "texture": "#metal", "cullface": "south" },
+        "east": { "texture": "#metal", "cullface": "east" },
+        "north": { "texture": "#metal" },
+        "west": { "texture": "#metal" },
+        "down": { "texture": "#metal", "cullface": "down" }
+      }
+    },
+    {
+      "name": "Wall_N", "from": [0, 5, 0], "to": [16, 13, 2],
+      "faces": {
+        "north": { "texture": "#body", "uv": [0, 4, 16, 12], "cullface": "north" },
+        "west": { "texture": "#body", "uv": [14, 4, 16, 12], "cullface": "west" },
+        "east": { "texture": "#body", "uv": [0, 4, 2, 12], "cullface": "east" },
+        "south": { "texture": "#lining" }
+      }
+    },
+    {
+      "name": "Wall_S", "from": [0, 5, 14], "to": [16, 13, 16],
+      "faces": {
+        "south": { "texture": "#body", "uv": [0, 4, 16, 12], "cullface": "south" },
+        "west": { "texture": "#body", "uv": [0, 4, 2, 12], "cullface": "west" },
+        "east": { "texture": "#body", "uv": [14, 4, 16, 12], "cullface": "east" },
+        "north": { "texture": "#lining" }
+      }
+    },
+    {
+      "name": "Wall_W", "from": [0, 5, 2], "to": [2, 13, 14],
+      "faces": {
+        "west": { "texture": "#body", "uv": [2, 4, 14, 12], "cullface": "west" },
+        "east": { "texture": "#lining" }
+      }
+    },
+    {
+      "name": "Wall_E", "from": [14, 5, 2], "to": [16, 13, 14],
+      "faces": {
+        "east": { "texture": "#body", "uv": [2, 4, 14, 12], "cullface": "east" },
+        "west": { "texture": "#lining" }
+      }
+    },
+    {
+      "name": "Rim_N", "from": [0, 13, 0], "to": [16, 16, 2],
+      "faces": {
+        "north": { "texture": "#rim", "cullface": "north" },
+        "west": { "texture": "#rim", "cullface": "west" },
+        "east": { "texture": "#rim", "cullface": "east" },
+        "south": { "texture": "#rim" },
+        "up": { "texture": "#rim", "cullface": "up" }
+      }
+    },
+    {
+      "name": "Rim_S", "from": [0, 13, 14], "to": [16, 16, 16],
+      "faces": {
+        "south": { "texture": "#rim", "cullface": "south" },
+        "west": { "texture": "#rim", "cullface": "west" },
+        "east": { "texture": "#rim", "cullface": "east" },
+        "north": { "texture": "#rim" },
+        "up": { "texture": "#rim", "cullface": "up" }
+      }
+    },
+    {
+      "name": "Rim_W", "from": [0, 13, 2], "to": [2, 16, 14],
+      "faces": {
+        "west": { "texture": "#rim", "cullface": "west" },
+        "east": { "texture": "#rim" },
+        "up": { "texture": "#rim", "cullface": "up" }
+      }
+    },
+    {
+      "name": "Rim_E", "from": [14, 13, 2], "to": [16, 16, 14],
+      "faces": {
+        "east": { "texture": "#rim", "cullface": "east" },
+        "west": { "texture": "#rim" },
+        "up": { "texture": "#rim", "cullface": "up" }
+      }
+    }
+  ]
+}

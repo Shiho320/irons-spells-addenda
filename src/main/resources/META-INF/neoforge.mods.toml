@@ -7,7 +7,9 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "铁魔法：补遗"
 authors = "IronPatch"
-description = '''Iron's Spells: Addenda, an addon for Iron's Spells 'n Spellbooks. 1.1.0 adds the Gleaming Gold Crown and eight school crowns - the Ember Crown, the Frost Crown, the Sylvan Crown, the Thunder Crown, the Holy Gold Crown, the Evoker Crown, the Watcher Crown and the Fallen Angel Crown - alongside the Copper-Shell Tome, the Thunder Tome, the Holy Cross and its Holy Gold Ingot / Golden Cross components, the Wreath / Magic Wreath, the nature-school Wreath and Sakura staves, the Ender Scepter, the evocation-school Nameless Grimoire / Grimoire Staff, the High Seal, the Void Echo and evoker spell book path, the eight-school collection advancements, and the AI-tan staves with their shared Weave Staff Blank: the Whale-Tide Staff, the Staff of the Answering Wyrm and the Twin-Star Neko Staff. 1.1.1 adds the Iron's Spells: Addenda advancement tree (root plus the Tarnished Crown, Gleaming Gold Crown and Void Echo nodes), the Crimson Metal Ingot, and the Fallen Angel Crown's smithing recipe.'''
+description = '''Iron's Spells: Addenda, an addon for Iron's Spells 'n Spellbooks. 1.2.0-beta-1 is the first beta preview: the Thunder Cauldron upgrades ink, recycles scrolls and bottles the output, while a Redstone Interface pauses processing. Names, recipes, models, UI and sounds are still placeholders and may change before the final 1.2.0 release.
+
+1.1.0 adds the Gleaming Gold Crown and eight school crowns - the Ember Crown, the Frost Crown, the Sylvan Crown, the Thunder Crown, the Holy Gold Crown, the Evoker Crown, the Watcher Crown and the Fallen Angel Crown - alongside the Copper-Shell Tome, the Thunder Tome, the Holy Cross and its Holy Gold Ingot / Golden Cross components, the Wreath / Magic Wreath, the nature-school Wreath and Sakura staves, the Ender Scepter, the evocation-school Nameless Grimoire / Grimoire Staff, the High Seal, the Void Echo and evoker spell book path, the eight-school collection advancements, and the AI-tan staves with their shared Weave Staff Blank: the Whale-Tide Staff, the Staff of the Answering Wyrm and the Twin-Star Neko Staff. 1.1.1 adds the Iron's Spells: Addenda advancement tree (root plus the Tarnished Crown, Gleaming Gold Crown and Void Echo nodes), the Crimson Metal Ingot, and the Fallen Angel Crown's smithing recipe.'''
 logoFile = "logo.png"
 
 [[mixins]]
@@ -30,7 +32,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "irons_spellbooks"
 type = "required"
-versionRange = "[1.21.1-3.16.3,)"
+versionRange = "[1.21.1-3.16.5,)"
 ordering = "AFTER"
 side = "BOTH"
 

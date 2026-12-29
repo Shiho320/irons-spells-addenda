@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "irons_spells_addenda:block/redstone_interface" },
+    "facing=east": { "model": "irons_spells_addenda:block/redstone_interface", "y": 90 },
+    "facing=south": { "model": "irons_spells_addenda:block/redstone_interface", "y": 180 },
+    "facing=west": { "model": "irons_spells_addenda:block/redstone_interface", "y": 270 }
+  }
+}

@@ -2,6 +2,7 @@ package com.ironpatch.ironsspells.client;
 
 import com.ironpatch.ironsspells.IronsSpellsAddenda;
 import com.ironpatch.ironsspells.registry.ModItems;
+import com.ironpatch.ironsspells.registry.ModMachines;
 import io.redspace.ironsspellbooks.render.ClientStaffItemExtensions;
 import io.redspace.ironsspellbooks.render.SpellBookCurioRenderer;
 import net.minecraft.client.Minecraft;
@@ -13,6 +14,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
@@ -71,6 +73,11 @@ public final class ClientSetup {
     private static WreathHeadModel magicWreathHeadModel;
 
     private ClientSetup() {
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMachines.MENU.get(), InkCauldronScreen::new);
     }
 
     @SubscribeEvent

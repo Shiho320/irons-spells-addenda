@@ -4,7 +4,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `[Iron的法术与魔法书] irons_spellbooks-1.21.1-3.16.3.jar` | Iron's Spells 'n Spellbooks 本体（提供 `SpellBook` / `AttributeRegistry` 等 API） |
+| `[Iron的法术与魔法书] irons_spellbooks-1.21.1-3.16.5.jar` | Iron's Spells 'n Spellbooks 本体（1.2.0-beta-1 的炼金锅只保证此版本） |
 | `irons_lib-1.21.1-2.3.0.jar` | Iron's Lib（Iron's Spells 的必需前置） |
 | `curios-neoforge-9.5.1+1.21.1.jar` | Curios API（法术书装备栏） |
 | `geckolib-neoforge-1.21.1-4.9.3.jar` | GeckoLib（Iron's Spells 的必需前置） |

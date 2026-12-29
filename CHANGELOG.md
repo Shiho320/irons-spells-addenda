@@ -3,10 +3,29 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 早期版本的日期没有记录，只保留版本号；构建数据来自当时的发布包。
 
-## [Unreleased]
+## [1.2.0-beta-1] - 2026-12-29
+
+> 中英文发布说明：[docs/release_notes/1.2.0-beta-1.md](docs/release_notes/1.2.0-beta-1.md)
+
+### Added
+
+- **1.2.0 首个测试预览版**：新增雷霆炼金锅（`thunder_cauldron`）和红石机器接口（`redstone_interface`）。
+  主机有 9 个通用输入格、1 个独立空瓶槽和 5 个分档成品槽。九格可放墨水瓶和升级材料，切到卷轴清洗后可放卷轴、水瓶和水桶。
+  未选目标也能倒墨；选定目标后一次只运行一个可用的服务端配方，跨格合计匹配材料，最多四批独立计时，中间墨水自动回流。
+  卷轴清洗与墨水升级共用并行上限，默认最多同时洗 4 张。同格堆叠也能并行，每张独立计时、判定成败，成功才扣水。
+  接口只控制所附主机；任一接口收到信号时暂停加工，装瓶与物品、流体输入仍可运行。
+- 新增服务端配置 `[thunderCauldron]`：两罐共用容量 `tankCapacity`、余水上限 `waterCapacity`
+  （默认均为 4000 mB，墨水范围 250～16000，余水范围 250～32000）和并行批数 `parallelBatches`（默认 4，范围 1～4）。
+- 新增首次获得主机的进度「胸有成墨 / Think in Ink」、中英文界面与可选 JEI 信息页。
+  名称、工作台配方与进度均为暂定，方块和界面美术、音效先用占位方案。
+  现有玩法与容量限制见[机器说明](docs/content.md#ink-cauldron)。
 
 ### Changed
 
+- 版本号升至 `1.2.0-beta-1`（1.2.0 首个测试预览版）。本版本用于功能测试与反馈收集，
+  名称、注册 ID、工作台配方、进度细节、模型、界面和音效仍可能调整，正式 1.2.0 发布前继续验收。
+  平台保持 Minecraft 1.21.1 / NeoForge 21.1，
+  Iron's Spells 'n Spellbooks 只保证本地编译使用的 `1.21.1-3.16.5`。
 - 源代码许可证由 **MIT + NO CLAUDE License 1.0（MITNC-1.0，`LicenseRef-MITNC-1.0`）**升级为
   **MIT + No Capture License 1.1（MITNC-1.1，`LicenseRef-MITNC-1.1`）**。新许可证改为按行为标准定义
   Excluded Party（典型为 Anthropic），并保留文本与数据挖掘权利；美术资源仍为 All Rights Reserved。
@@ -21,10 +40,12 @@
 
 ### Build
 
-- 2026-12-25 以同一版本号 `1.1.1-hotfix` 重新打包（仅许可证及元数据变更）：
-  `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`，270,163 字节 / 287 条目 / 71 个 class。
-- SHA-256：`e0d5d108f88ffee8a65bb0eb7f17d8b5ca7fb4c90cd5a9fdee7770b5d243c18a`。
-- `validate_assets.py --jar ...` 共 1113 项检查全部通过；其余五个专项校验器也全部通过。
+- JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265（目标 21.1.266）。
+- 2026-12-29 打包 `irons_spells_addenda-1.21.1-1.2.0-beta-1.jar`：331,624 字节 / 323 条目 / 87 个 class。
+- SHA-256：`45953951050b425869a08f7975ebf749d2faf91d67f94f821fb5462941de9b39`。
+- `validate_assets.py --jar ...` 共 1175 项检查全部通过；其余五个专项校验器也全部通过。
+- 隔离测试服启动成功，`Loaded 1551 recipes`、`Loaded 1603 advancements`，`CAULDRON PASS: 291 checks`。
+  离线启动时有 Mojang 公钥和 Iron's Lib 联网失败日志，不涉及配方或进度解析。
 
 ## [1.1.1-hotfix] - 2026-12-24
 
@@ -57,6 +78,10 @@
 - `validate_assets.py --jar ...` 共 1113 项检查全部通过；其余五个专项校验器也全部通过。
 - 开发服务端启动成功，`Loaded 1549 recipes`、`Loaded 1508 advancements`；
   `tools/smoke_test_server.py` 89 项全部通过。
+- 2026-12-25 以同一版本号 `1.1.1-hotfix` 重新打包（仅许可证及元数据变更）：
+  `irons_spells_addenda-1.21.1-1.1.1-hotfix.jar`，270,163 字节 / 287 条目 / 71 个 class。
+- SHA-256：`e0d5d108f88ffee8a65bb0eb7f17d8b5ca7fb4c90cd5a9fdee7770b5d243c18a`。
+- `validate_assets.py --jar ...` 共 1113 项检查全部通过；其余五个专项校验器也全部通过。
 
 ## [1.1.1] - 2026-12-23
 

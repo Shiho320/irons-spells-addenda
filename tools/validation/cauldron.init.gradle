@@ -1,0 +1,109 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+// ./gradlew -I tools/validation/cauldron.init.gradle --offline runServer
+// This profile never changes the regular server's world, configuration or mods.
+gradle.rootProject { p ->
+    def args = p.gradle.startParameter
+    def script = p.file('tools/validation/cauldron.init.gradle').canonicalFile
+    if (!args.initScripts.any { it.canonicalFile == script } || !args.offline ||
+            !(args.taskNames in [['runServer'], [':runServer']])) {
+        throw new GradleException('Use -I tools/validation/cauldron.init.gradle --offline runServer by itself.')
+    }
+
+    p.afterEvaluate {
+        def game = p.file('.work/cauldron-test')
+        def mods = new File(game, 'mods')
+        def eula = p.file('run/eula.txt')
+        def validation = p.file('tools/validation')
+        if (!new File(validation, 'CauldronServerCheck.java').isFile()) {
+            throw new GradleException('Missing tools/validation/CauldronServerCheck.java.')
+        }
+        def jars = ['*irons_spellbooks-1.21.1-3.16.5.jar', 'curios-neoforge-*.jar',
+                    'geckolib-neoforge-*.jar', 'irons_lib-*.jar', 'player-animation-lib-forge-*.jar'].collect { pattern ->
+            def matches = p.fileTree('libs').matching { include pattern }
+            if (matches.files.size() != 1) {
+                throw new GradleException("Expected exactly one libs/${pattern}. See libs/README.md.")
+            }
+            matches.singleFile
+        }
+
+        // Attach only the check class to this development run, never to the main source set or JAR.
+        def checks = p.sourceSets.create('cauldronCheck')
+        checks.java.setSrcDirs([validation])
+        checks.java.include('CauldronServerCheck.java')
+        checks.compileClasspath = p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+        p.tasks.named(checks.compileJavaTaskName).configure { options.encoding = 'UTF-8' }
+        def resources = checks.output.resourcesDir
+        def moddev = p.extensions.getByName('neoForge')
+        moddev.mods.getByName(p.property('mod_id')).sourceSet(checks)
+        def server = moddev.runs.getByName('server')
+        server.gameDirectory.set(game)
+        server.programArgument('--nogui')
+        server.systemProperty('irons_spells_addenda.cauldronCheck', 'true')
+        server.systemProperty('java.awt.headless', 'true')
+        server.systemProperty('jna.tmpdir', '.')
+        server.systemProperty('jdk.net.hosts.file', 'localhost.hosts')
+        server.jvmArgument('-Xmx3G')
+
+        p.tasks.named('runServer').configure { run ->
+            run.dependsOn(checks.classesTaskName)
+            run.doFirst { task ->
+                if (task.gameDirectory.get().asFile.canonicalFile != game.absoluteFile ||
+                        mods.canonicalFile != mods.absoluteFile) {
+                    throw new GradleException('Refusing to run outside .work/cauldron-test.')
+                }
+                def consent = new Properties()
+                if (eula.isFile()) {
+                    eula.withInputStream { consent.load(it) }
+                }
+                if (consent.getProperty('eula') != 'true') {
+                    throw new GradleException('No existing Minecraft EULA consent in run/eula.txt.')
+                }
+                if (mods.exists() && mods.listFiles().any { !(it.name in jars*.name) }) {
+                    throw new GradleException('Unexpected files in .work/cauldron-test/mods.')
+                }
+
+                resources.mkdirs()
+                Files.createDirectories(mods.toPath())
+                Files.copy(eula.toPath(), new File(game, 'eula.txt').toPath(), StandardCopyOption.REPLACE_EXISTING)
+                jars.each { jar ->
+                    Files.copy(jar.toPath(), new File(mods, jar.name).toPath(), StandardCopyOption.REPLACE_EXISTING)
+                }
+                def writeConfig = { String name, String text ->
+                    def input = new ByteArrayInputStream(text.getBytes('UTF-8'))
+                    Files.copy(input, new File(game, name).toPath(), StandardCopyOption.REPLACE_EXISTING)
+                }
+                writeConfig('localhost.hosts', '127.0.0.1 localhost\n::1 localhost\n')
+                writeConfig('server.properties', '''\
+                    server-ip=127.0.0.1
+                    server-port=0
+                    enable-rcon=false
+                    enable-query=false
+                    enable-status=false
+                    enable-jmx-monitoring=false
+                    white-list=true
+                    enforce-whitelist=true
+                    max-players=1
+                    level-type=minecraft:flat
+                    generator-settings={"layers":[{"block":"minecraft:bedrock","height":1}],"biome":"minecraft:plains"}
+                    level-name=cauldron-check
+                    level-seed=120
+                    generate-structures=false
+                    simulation-distance=3
+                    view-distance=3
+                    spawn-npcs=false
+                    spawn-animals=false
+                    spawn-monsters=false
+                    difficulty=peaceful
+                    '''.stripIndent())
+            }
+            run.doLast {
+                def log = new File(game, 'logs/latest.log')
+                if (!log.isFile() || !log.readLines('UTF-8').any { it.contains('CAULDRON PASS:') }) {
+                    throw new GradleException('Cauldron checks failed. See .work/cauldron-test/logs/latest.log')
+                }
+            }
+        }
+    }
+}

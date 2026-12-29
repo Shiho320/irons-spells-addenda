@@ -1,5 +1,6 @@
 package com.ironpatch.ironsspells;
 
+import com.ironpatch.ironsspells.cauldron.CauldronConfig;
 import com.ironpatch.ironsspells.event.CrownImmunityHandler;
 import com.ironpatch.ironsspells.event.FallenAngelCrownHandler;
 import com.ironpatch.ironsspells.event.HolyCrossAdvancementHandler;
@@ -11,12 +12,14 @@ import com.ironpatch.ironsspells.event.WatcherCrownHandler;
 import com.ironpatch.ironsspells.registry.ModAttributes;
 import com.ironpatch.ironsspells.registry.ModCreativeTabs;
 import com.ironpatch.ironsspells.registry.ModItems;
+import com.ironpatch.ironsspells.registry.ModMachines;
 import com.ironpatch.ironsspells.registry.ModTriggers;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
@@ -37,6 +40,8 @@ public final class IronsSpellsAddenda {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public IronsSpellsAddenda(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.SERVER, CauldronConfig.SPEC);
+        ModMachines.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModTriggers.register(modEventBus);
