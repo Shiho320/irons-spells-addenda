@@ -1,6 +1,7 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
+import com.ironpatch.ironsspells.compat.IronCompat;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import java.util.List;
@@ -15,8 +16,10 @@ import org.jetbrains.annotations.NotNull;
 /**
  * A lightning-school spellbook.
  *
- * <p>While equipped in the Curios {@code spellbook} slot it grants
- * +10% Lightning Spell Power and +200 Max Mana. The item only reuses the public
+ * <p>While equipped in the Curios {@code spellbook} slot it always grants
+ * +200 Max Mana.  The second bonus depends on Iron's Spells:
+ * on 3.x it grants +10% Lightning Spell Power; on 4.0 or newer that bonus is
+ * replaced by +25% Spell Projectile Speed.  The item only reuses the public
  * Iron's Spells API ({@link SpellBook} + {@link AttributeContainer}); the spell
  * container, casting, lectern support and equip sound are inherited from the
  * base spellbook implementation.</p>
@@ -29,19 +32,32 @@ public class ThunderSpellBook extends SpellBook {
     /** Number of spell slots, matching the power level of the school spellbooks. */
     public static final int SPELL_SLOTS = 10;
     public static final double LIGHTNING_SPELL_POWER_BONUS = 0.10D;
+    public static final double SPELL_PROJECTILE_SPEED_BONUS = 0.25D;
     public static final double MAX_MANA_BONUS = 200.0D;
 
     public ThunderSpellBook(Item.Properties properties) {
         super(SPELL_SLOTS, properties);
-        withSpellbookAttributes(
-                new AttributeContainer(
-                        AttributeRegistry.LIGHTNING_SPELL_POWER,
-                        LIGHTNING_SPELL_POWER_BONUS,
-                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(
-                        AttributeRegistry.MAX_MANA,
-                        MAX_MANA_BONUS,
-                        AttributeModifier.Operation.ADD_VALUE));
+        if (IronCompat.isVersion4OrNewer()) {
+            withSpellbookAttributes(
+                    new AttributeContainer(
+                            CompatAttributes.spellProjectileSpeed(),
+                            SPELL_PROJECTILE_SPEED_BONUS,
+                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                    new AttributeContainer(
+                            CompatAttributes.MAX_MANA,
+                            MAX_MANA_BONUS,
+                            AttributeModifier.Operation.ADD_VALUE));
+        } else {
+            withSpellbookAttributes(
+                    new AttributeContainer(
+                            CompatAttributes.LIGHTNING_SPELL_POWER,
+                            LIGHTNING_SPELL_POWER_BONUS,
+                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                    new AttributeContainer(
+                            CompatAttributes.MAX_MANA,
+                            MAX_MANA_BONUS,
+                            AttributeModifier.Operation.ADD_VALUE));
+        }
     }
 
     @Override

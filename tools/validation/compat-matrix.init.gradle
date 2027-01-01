@@ -1,0 +1,128 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+// Cross-version behavioural check for Iron's Spells 3.16.5 and 4.0.1.
+//
+//   ./gradlew -I tools/validation/compat-matrix.init.gradle --offline runServer
+//       -> tests the current libs/ (Iron's 4.0.1 + Skillcasting)
+//
+//   ./gradlew -I tools/validation/compat-matrix.init.gradle --offline \
+//       --project-prop compatSet=legacy --project-prop legacyLibsDir=.work/legacy/libs runServer
+//       -> tests the old jar set from the given directory (never mixed into libs/)
+//
+// This profile only writes throwaway worlds under .work/ and never changes
+// sourceSets.main or the release JAR.
+gradle.rootProject { p ->
+    def args = p.gradle.startParameter
+    def script = p.file('tools/validation/compat-matrix.init.gradle').canonicalFile
+    if (!args.initScripts.any { it.canonicalFile == script } || !args.offline ||
+            !(args.taskNames in [['runServer'], [':runServer']])) {
+        throw new GradleException("Use -I tools/validation/compat-matrix.init.gradle --offline runServer. " +
+                "(offline=${args.offline}, tasks=${args.taskNames}, initScripts=${args.initScripts})")
+    }
+
+    p.afterEvaluate {
+        def set = (p.findProperty('compatSet') ?: 'modern').toString()
+        boolean modern = set == 'modern'
+        if (!modern && set != 'legacy') {
+            throw new GradleException("compatSet must be 'modern' or 'legacy', got '${set}'.")
+        }
+        def game = p.file(modern ? '.work/compat-modern' : '.work/compat-legacy')
+        def jarDir = modern ? p.file('libs') : p.file(
+                (p.findProperty('legacyLibsDir') ?: '.work/legacy/libs').toString())
+        if (!jarDir.isDirectory()) {
+            throw new GradleException("Legacy jar directory not found: ${jarDir}. See libs/README.md.")
+        }
+        def patterns = modern
+                ? ['*irons_spellbooks-1.21.1-4.0.1.jar', 'irons_lib-*.jar', 'skillcasting-*.jar',
+                   'curios-neoforge-*.jar', 'geckolib-neoforge-*.jar', 'player-animation-lib-forge-*.jar']
+                : ['*irons_spellbooks-1.21.1-3.*.jar', 'irons_lib-1.21.1-2.3.0.jar',
+                   'curios-neoforge-*.jar', 'geckolib-neoforge-*.jar', 'player-animation-lib-forge-*.jar']
+        def jars = patterns.collect { pattern ->
+            def matches = p.fileTree(jarDir).matching { include pattern }
+            if (matches.files.size() != 1) {
+                throw new GradleException(
+                        "Expected exactly one ${jarDir}/${pattern} for compatSet=${set}; found ${matches.files*.name}.")
+            }
+            matches.singleFile
+        }
+        def validation = p.file('tools/validation')
+        if (!new File(validation, 'CompatMatrixCheck.java').isFile()) {
+            throw new GradleException('Missing tools/validation/CompatMatrixCheck.java.')
+        }
+        def eula = p.file('run/eula.txt')
+        def checks = p.sourceSets.create('compatCheck')
+        checks.java.setSrcDirs([validation])
+        checks.java.include('CompatMatrixCheck.java')
+        checks.compileClasspath = p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+        p.tasks.named(checks.compileJavaTaskName).configure { options.encoding = 'UTF-8' }
+
+        def moddev = p.extensions.getByName('neoForge')
+        moddev.mods.getByName(p.property('mod_id')).sourceSet(checks)
+        def server = moddev.runs.getByName('server')
+        server.gameDirectory.set(game)
+        server.programArgument('--nogui')
+        server.systemProperty('java.awt.headless', 'true')
+        server.systemProperty('irons_spells_addenda.compatCheck', 'true')
+        server.systemProperty('irons_spells_addenda.compatExpected', modern ? 'modern' : 'legacy')
+        server.systemProperty('jdk.net.hosts.file', 'localhost.hosts')
+        server.jvmArgument('-Xmx3G')
+
+        p.tasks.named('runServer').configure { run ->
+            run.dependsOn(checks.classesTaskName)
+            run.doFirst {
+                if (run.gameDirectory.get().asFile.canonicalFile != game.canonicalFile) {
+                    throw new GradleException('Refusing to run outside the compat-matrix .work directory.')
+                }
+                def consent = new Properties()
+                if (eula.isFile()) {
+                    eula.withInputStream { consent.load(it) }
+                }
+                if (consent.getProperty('eula') != 'true') {
+                    throw new GradleException('No existing Minecraft EULA consent in run/eula.txt.')
+                }
+                def mods = new File(game, 'mods')
+                mods.mkdirs()
+                mods.listFiles()?.each { it.delete() }
+                Files.copy(eula.toPath(), new File(game, 'eula.txt').toPath(), StandardCopyOption.REPLACE_EXISTING)
+                def write = { String name, String text ->
+                    new File(game, name).setText(text, 'UTF-8')
+                }
+                def levelName = modern ? 'compat-modern-check' : 'compat-legacy-check'
+                write('localhost.hosts', '127.0.0.1 localhost\n::1 localhost\n')
+                write('server.properties', """\
+                    server-ip=127.0.0.1
+                    server-port=0
+                    enable-rcon=false
+                    enable-query=false
+                    enable-status=false
+                    enable-jmx-monitoring=false
+                    white-list=true
+                    enforce-whitelist=true
+                    max-players=1
+                    level-type=minecraft:flat
+                    generator-settings={"layers":[{"block":"minecraft:bedrock","height":1}],"biome":"minecraft:plains"}
+                    level-name=${levelName}
+                    level-seed=120
+                    generate-structures=false
+                    simulation-distance=3
+                    view-distance=3
+                    spawn-npcs=false
+                    spawn-animals=false
+                    spawn-monsters=false
+                    difficulty=peaceful
+                    """.stripIndent())
+                jars.each { jar ->
+                    Files.copy(jar.toPath(), new File(mods, jar.name).toPath(), StandardCopyOption.REPLACE_EXISTING)
+                }
+            }
+            run.doLast {
+                def log = new File(game, 'logs/latest.log')
+                if (!log.isFile() || !log.readLines('UTF-8').any { it.contains('COMPAT PASS:') } ||
+                        log.readLines('UTF-8').any { it.contains('COMPAT FAIL') }) {
+                    throw new GradleException("Compat check failed. See ${log}.")
+                }
+            }
+        }
+    }
+}

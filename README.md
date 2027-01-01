@@ -12,8 +12,10 @@
   <a href="LICENSE-ASSETS"><img alt="Assets" src="https://img.shields.io/badge/assets-All%20Rights%20Reserved-lightgrey"></a>
 </p>
 
-> **Iron's Spells 'n Spellbooks 的附属模组。** 当前测试预览版 **1.2.0-beta-1** 有 30 件物品（含 2 件方块物品）、25 个进度。
-> 这是 1.2.0 的首个 beta：新增雷霆炼金锅与红石机器接口，可连续升级墨水、清洗卷轴和自动装瓶。
+> **Iron's Spells 'n Spellbooks 的附属模组。** 当前测试预览版 **1.2.0-beta-2** 有 30 件物品（含 2 件方块物品）、25 个进度。
+> beta-2 适配 Iron's Spells 'n Spellbooks 4.0.1 与 Skillcasting，同时保留同一 JAR 在 3.16.5 上运行的能力；
+> 玩法与 beta-1 相同：雷霆炼金锅与红石机器接口可连续升级墨水、清洗卷轴和自动装瓶。
+> 雷霆卷册在 Iron's 4.x 下改为 +25% Spell Projectile Speed，3.x 保留 +10% 雷霆法术强度。
 > 名称、合成与外观仍可能调整；最新正式版为 1.1.1-hotfix。
 >
 > 此前版本补齐神圣、自然、末影、唤魔学派的法杖与书卷，
@@ -36,8 +38,8 @@
 
 | 系列 | 物品 | 一句话 |
 | --- | --- | --- |
-| 墨水自动化 | `thunder_cauldron` / `redstone_interface` | 1.2.0-beta-1 预览版：双罐炼墨、回收卷轴，五档成品分槽装瓶；侧贴接口收到红石信号时暂停加工 |
-| 书卷 | `copper_tome` → `thunder_spell_book` | 铜壳书卷在雷雨天用充能核心觉醒成 10 法术槽的雷霆卷册 |
+| 墨水自动化 | `thunder_cauldron` / `redstone_interface` | 1.2.0-beta-2 预览版：双罐炼墨、回收卷轴，五档成品分槽装瓶；侧贴接口收到红石信号时暂停加工 |
+| 书卷 | `copper_tome` → `thunder_spell_book` | 铜壳书卷在雷雨天用充能核心觉醒成 10 法术槽的雷霆卷册；4.x 装备加成由 +10% 雷霆法术强度改为 +25% Spell Projectile Speed |
 | 神圣 | `holy_gold_ingot` / `golden_cross` → `holy_cross` | 神圣学派重杖，主手时神圣打击等级 +1 |
 | 绯红 | `crimson_metal_ingot` → `fallen_angel_crown` | 铁锭 + 奥术源质 + 猩红精华瓶合成绯红金属锭；配合猩红符文把闪耀金冠锻成堕天使之冠（后续也是堕天十字的材料） |
 | 自然 | `wreath` / `magic_wreath` | Curios 头饰，魔法花环给 +5% 自然法术强度 |
@@ -47,11 +49,11 @@
 | 末影 | `ender_scepter` | 用龙鳞与紫颂花重铸匠师之杖，杖头浮着末影之眼 |
 | 唤魔 | `high_seal` · `nameless_grimoire` → `evocation_staff` | 高位法印 + 无名魔典可合成唤魔者魔典；无名魔典也能做成魔典法杖 |
 | AI 彩蛋 | `weave_staff_blank` → `deepseek_staff` / `gpt_staff` / `gemini_staff` | 三把无学派彩蛋长杖，共享魔网杖胚基底 |
-| 成就 | 25 个进度 | 1.2.0-beta-1 首次获得雷霆炼金锅解锁「胸有成墨」；另有「铁魔法：补遗」成就树的皇冠、虚空回响分支，以及「魔法图书馆」「万法皆通」两条八学派收藏挑战 |
+| 成就 | 25 个进度 | 1.2.0-beta-2 首次获得雷霆炼金锅解锁「胸有成墨」；另有「铁魔法：补遗」成就树的皇冠、虚空回响分支，以及「魔法图书馆」「万法皆通」两条八学派收藏挑战 |
 
 完整配方、属性、掉落与成就条件见 **[docs/content.md](docs/content.md)**。
 
-### 1.2.0-beta-1 预览版：先试一锅墨水
+### 1.2.0-beta-2 预览版：先试一锅墨水
 
 按本体默认配方，选「稀有」，把 **16 瓶普通墨水、4 个铜锭和 1 个铁锭** 放进左侧九格，位置不限。
 机器先用铜锭炼出 1000 mB 卓越墨水，回流后自动改用铁锭，再用退回的空瓶装出 1 瓶稀有墨水。
@@ -68,15 +70,21 @@
 | --- | --- |
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.x（开发：21.1.265；目标：21.1.266） |
-| Iron's Spells 'n Spellbooks | 1.2.0-beta-1 只保证 `1.21.1-3.16.5` |
-| Curios | 9.0.5+1.21.0 或更新 |
-| 其它 | Iron's Spells 自身的前置：Iron's Lib、GeckoLib、PlayerAnimator |
+| Iron's Spells 'n Spellbooks | **4.x：`1.21.1-4.0.1`；3.x：`1.21.1-3.16.5`**（元数据下限仍为 `1.21.1-3.16.5`，不限制上限） |
+| Skillcasting | Iron's Spells 4.x 必需：`1.21.1-1.0.x`（本构建验证 `1.0.1`）；3.x 不需要 |
+| Iron's Lib | 4.x：`1.21.1-2.5.1`；3.x：`1.21.1-2.3.0` |
+| Curios | 9.0.5+1.21.0 或更新（本构建使用 9.5.1+1.21.1） |
+| 其它 | Iron's Spells 自身的前置：GeckoLib、PlayerAnimator（4.x 使用 4.9.3 / 2.0.4+1.21.1；3.x 使用 4.7.5.1 / 2.0.1+1.21.1） |
 | JEI（可选） | 19.25.1 或更新；提供虚空回响与雷霆炼金锅信息页 |
 
-1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载正式版或 `1.2.0-beta-1` 测试预览版
-   （`irons_spells_addenda-1.21.1-1.2.0-beta-1.jar`）；没有现成发布包时，可按[从源码构建](#从源码构建)生成；
+1. 从 [Releases](https://github.com/Shiho320/irons-spells-addenda/releases) 下载正式版或 `1.2.0-beta-2` 测试预览版
+   （`irons_spells_addenda-1.21.1-1.2.0-beta-2.jar`）；没有现成发布包时，可按[从源码构建](#从源码构建)生成；
 2. 把选用的 jar 放进 `mods/`，同一时间只保留一个版本；
 3. 客户端与专用服务器使用同一个 jar。
+
+> **跨版本兼容**：`1.2.0-beta-2` 只有一份 JAR。它针对 Iron's Spells `1.21.1-4.0.1` 与 Skillcasting `1.21.1-1.0.1` 编译，
+> 启动时检测安装的是 4.x 还是 3.x：4.x 走 Skillcasting 法术容器、`BuildCastContextEvent.Level` 和新的法术伤害源；
+> 3.x 走 `ISpellContainer`、`ModifySpellLevelEvent` 和旧伤害源。4.x 使用 Iron's Lib 2.5.1，3.x 使用 2.3.0，3.x 玩家不需要安装 Skillcasting。
 
 > **从 0.x 升级**：1.0.0 把 mod id / 命名空间从 `irons_spells_patch` 改为 `irons_spells_addenda`。
 > 旧存档里的 0.x 物品会变成无效物品；请开新世界，或用 1.0.0 的 ID 重新获取。
@@ -85,7 +93,7 @@
 
 需要 **JDK 21**。Gradle 使用仓库自带的 wrapper（9.2.1），无需单独安装。
 
-编译期需要 Iron's Spells、Iron's Lib、Curios、GeckoLib、PlayerAnimator 与 JEI 的 jar。项目没有从公共 Maven 拉取这些依赖，
+编译期需要 Iron's Spells 4.0.1、Skillcasting、Iron's Lib、Curios、GeckoLib、PlayerAnimator 与 JEI 的 jar。项目没有从公共 Maven 拉取这些依赖，
 而是直接使用 `libs/` 里的 jar；仓库不包含它们（`libs/*.jar` 已加入 `.gitignore`）。构建前先从整合包实例复制：
 
 ```powershell
@@ -96,7 +104,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-libs.ps1 -ModsDir 'D:\你的整
 .\gradlew.bat build
 ```
 
-产物：`build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar`。
+产物：`build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-2.jar`。
 
 - 本地依赖已缓存时可加 `--offline`；首次构建需要联网。
 - 如果 Gradle 写不了 `~/.gradle`，把 `GRADLE_USER_HOME` 指到可写目录。
@@ -108,12 +116,18 @@ JEI 是可选运行时依赖。安装后可查看虚空回响的获取方式与�
 ## 校验
 
 ```powershell
-python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar
-python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar
+python -B tools/validate_assets.py --jar build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-2.jar
+python -B tools/validate_ender_scepter.py --jar build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-2.jar
 python -B tools/validate_deepseek_staff.py
 python -B tools/validate_gpt_staff.py
 python -B tools/validate_gemini_staff.py
 python -B tools/validate_weave_staff_blank.py
+
+# 4.0.1 + Skillcasting 兼容矩阵（124 项）
+.\gradlew.bat -I tools/validation/compat-matrix.init.gradle --offline runServer
+
+# 用本地旧版依赖复测 3.16.5（默认读取 .work/legacy/libs）
+.\gradlew.bat -I tools/validation/compat-matrix.init.gradle --offline --project-prop compatSet=legacy runServer
 ```
 
 资源生成与预览脚本需要 Python 3.10+ 以及 `Pillow`、`numpy`（`pip install -r tools/requirements.txt`），
@@ -131,6 +145,7 @@ src/main/java/com/ironpatch/ironsspells/
 ├── jei/                      # 可选 JEI 信息页插件
 ├── mixin/                    # 村民声望注入（VillagerReputationMixin）
 ├── advancement/              # 自定义 criterion
+├── compat/                   # Iron's 3.x / 4.x 运行时兼容层（属性、容器、事件、伤害源、附魔/亲和提示）
 └── client/                   # 炼金锅界面、法杖 BEWLR、花环与皇冠头饰渲染、讲台书渲染
 
 src/main/resources/
@@ -161,6 +176,7 @@ libs/        # 编译期依赖（本地复制，不入库）
 
 - [内容明细：配方、属性、掉落、成就](docs/content.md)
 - [1.2.0 设计决策记录](docs/1.2.0_decisions.md)
+- [1.2.0-beta-2 发布说明（中英）](docs/release_notes/1.2.0-beta-2.md)
 - [1.2.0-beta-1 发布说明（中英）](docs/release_notes/1.2.0-beta-1.md)
 - [1.1.1-hotfix 发布说明（中英）](docs/release_notes/1.1.1-hotfix.md)
 - [1.1.1 发布说明（中英）](docs/release_notes/1.1.1.md)
@@ -181,9 +197,10 @@ libs/        # 编译期依赖（本地复制，不入库）
 
 ## 状态与已知限制
 
-- **1.2.0-beta-1 测试预览**：主机、接口使用暂定工作台配方，方块外观、界面与音效先用占位方案；
-  正式名称、美术、音效、配方和进度细节仍可能调整。首个 beta 已打包并通过离线构建、静态校验与隔离服务端测试，
+- **1.2.0-beta-2 测试预览**：主机、接口使用暂定工作台配方，方块外观、界面与音效先用占位方案；
+  正式名称、美术、音效、配方和进度细节仍可能调整。beta-2 已打包并通过离线构建、静态校验与隔离服务端测试，
   **尚未启动客户端**，实际手持与放置、GUI 和 JEI 观感、多人同步及第三方管道互操作仍需游戏内确认。
+  beta-2 已分别通过 4.0.1 + Skillcasting 与 3.16.5 隔离服务端启动、291 项炼金锅行为检查和两套各 124 项兼容矩阵检查。
   机器不替换本体炼金锅，也不自动处理药剂或血瓶。
 - **1.1.1-hotfix 已打包**：苍雷之冠现在常态提供 +10% 移动速度与 +10% 攻击速度，雷雨天两项加成均提升至 +20%；
   原来的全部伤害加成已移除，配方、+10% 雷霆法术强度与其他属性不变。

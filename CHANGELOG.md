@@ -3,6 +3,39 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 早期版本的日期没有记录，只保留版本号；构建数据来自当时的发布包。
 
+## [1.2.0-beta-2] - 2027-01-01
+
+> 中英文发布说明：[docs/release_notes/1.2.0-beta-2.md](docs/release_notes/1.2.0-beta-2.md)
+
+### Changed
+
+- **适配 Iron's Spells 'n Spellbooks 4.0.1**：编译目标更新为 `1.21.1-4.0.1`，
+  并加入 4.0 新增的强制前置 Skillcasting（本构建使用 `1.21.1-1.0.1`）与 Iron's Lib `1.21.1-2.5.1`。
+  属性注册表、法术容器、法术等级事件、法术伤害源、圣击等级钩子与亲和提示均改用 4.x API：
+  冷却缩减/施法时间缩减属性来自 `SkillcastingAttributes`，法术书与皇冠使用 4.x 物品组件，
+  神圣打击等级通过 `BuildCastContextEvent.Level` 调整。
+- **同一 JAR 继续兼容 Iron's Spells 3.16.5**：运行时检测已安装版本，3.x 时走反射调用
+  `ISpellContainer`、`ModifySpellLevelEvent`、旧 `SpellDamageSource` 与旧 `AffinityData`。
+  `neoforge.mods.toml` 的 Iron's 最低版本仍为 `1.21.1-3.16.5` 且不设上限；`skillcasting` 声明为可选依赖，
+  3.x 玩家不需要安装。九顶皇冠在 3.x 仍会在物品原型上得到单格法术容器，首个 tick 只作为旧存档兜底。
+- 雷霆炼金锅的墨水档位、卷轴品质读取与清洗概率，法杖属性，法术书觉醒继承和神圣打击等级/进度判定均沿用原数值与行为；
+  未新增或移除物品、方块、配方与进度。
+- **雷霆卷册按 Iron's 版本切换装备加成**：Iron's 低于 4.0 时保持 +10% 雷霆法术强度与 +200 最大法力值；
+  Iron's 4.0 及以上时移除雷霆法术强度，改为 +25% Spell Projectile Speed 与 +200 最大法力值。
+- 版本号升至 `1.2.0-beta-2`（1.2.0 系列第二个测试预览版）。
+
+### Build
+
+- JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265（目标 21.1.266）；编译依赖：
+  Iron's Spells `1.21.1-4.0.1`、Skillcasting `1.21.1-1.0.1`、Iron's Lib `1.21.1-2.5.1`、
+  GeckoLib 4.9.3、PlayerAnimator 2.0.4+1.21.1、Curios 9.5.1+1.21.1、JEI 19.25.1.328。
+- 2027-01-01 打包 `irons_spells_addenda-1.21.1-1.2.0-beta-2.jar`：345,952 字节 / 331 条目 / 94 个 class。
+- SHA-256：`583dab0c20a1795a25978f72dd9f9257ed678b7c848e7f2dc2cb513a8fb8dad2`。
+- `validate_assets.py --jar ...` 共 1187 条 `[ok]` 全部通过；末影权杖、三把 AI 杖和魔网杖胚的其余五个专项校验器也全部通过。
+- 4.0.1 + Skillcasting 隔离测试服启动成功，加载 1553 个配方与 1606 个进度，
+  `CAULDRON PASS: 291 checks`；新增的跨版本兼容矩阵在 4.0.1 与 3.16.5 上各通过 124 项检查。
+  3.16.5 使用 Iron's Lib 2.3.0、GeckoLib 4.7.5.1、PlayerAnimator 2.0.1、不含 Skillcasting，单独验证旧 api 包的反射路径。
+
 ## [1.2.0-beta-1] - 2026-12-29
 
 > 中英文发布说明：[docs/release_notes/1.2.0-beta-1.md](docs/release_notes/1.2.0-beta-1.md)

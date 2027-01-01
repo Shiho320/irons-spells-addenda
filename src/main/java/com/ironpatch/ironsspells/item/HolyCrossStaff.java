@@ -1,13 +1,11 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.item.curios.AffinityData;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
+import com.ironpatch.ironsspells.compat.IronCompat;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
@@ -27,8 +25,9 @@ import org.jetbrains.annotations.NotNull;
  *
  * <p>While held in the main hand it also grants one extra level to Divine Smite.
  * The level itself is applied by {@code HolyCrossLevelHandler} through Iron's
- * {@code ModifySpellLevelEvent}; the tooltip reuses Iron's affinity line so the
- * presentation matches the Cursed Doll Spellbook.</p>
+ * spell-level hook ({@code ModifySpellLevelEvent} on 3.x,
+ * {@code BuildCastContextEvent.Level} on 4.x); the tooltip reuses Iron's
+ * affinity line so the presentation matches the Cursed Doll Spellbook.</p>
  */
 public class HolyCrossStaff extends StaffItem {
     public static final double HOLY_SPELL_POWER_BONUS = 0.15D;
@@ -48,15 +47,15 @@ public class HolyCrossStaff extends StaffItem {
             ATTACK_DAMAGE_BONUS,
             ATTACK_SPEED_MODIFIER,
             new AttributeContainer(
-                    AttributeRegistry.HOLY_SPELL_POWER,
+                    CompatAttributes.HOLY_SPELL_POWER,
                     HOLY_SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.SPELL_POWER,
+                    CompatAttributes.SPELL_POWER,
                     SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.CAST_TIME_REDUCTION,
+                    CompatAttributes.CAST_TIME_REDUCTION,
                     CAST_TIME_REDUCTION_BONUS,
                     Operation.ADD_MULTIPLIED_BASE));
 
@@ -72,8 +71,7 @@ public class HolyCrossStaff extends StaffItem {
         // Reuse Iron's own affinity description: a yellow "[spell] level +1"
         // line, exactly like the Cursed Doll Spellbook's spell-level display.
         // It is the last flavour line before the vanilla main-hand attribute block.
-        tooltip.addAll(new AffinityData(Map.of(
-                SpellRegistry.DIVINE_SMITE_SPELL.get().getSpellResource(),
-                DIVINE_SMITE_LEVEL_BONUS)).getDescriptionComponent());
+        tooltip.addAll(IronCompat.affinityTooltip(
+                IronCompat.DIVINE_SMITE_ID, DIVINE_SMITE_LEVEL_BONUS));
     }
 }

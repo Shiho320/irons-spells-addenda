@@ -564,7 +564,7 @@ def check_crimson_metal_ingot():
 
 
 def check_cauldron_resources(en, zh):
-    """1.2.0-beta-1: check the preview models and both crafting-table recipes."""
+    """1.2.0-beta-2: check the preview models and both crafting-table recipes."""
     # The vanilla textures come from Minecraft 1.21.1, not the addon jar.
     vanilla_textures = {
         "minecraft:block/weathered_copper_bulb_lit", "minecraft:block/copper_block",
@@ -1095,13 +1095,18 @@ def main() -> int:
     toml = (RES / "META-INF" / "neoforge.mods.toml").read_text(encoding="utf-8")
     for required in ('modId = "${mod_id}"', '${mod_version}', 'irons_spellbooks', 'curios'):
         check(required in toml, f"neoforge.mods.toml contains {required!r}")
-    check("mod_version=1.2.0-beta-1" in (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines(),
-          "gradle.properties sets the preview version to 1.2.0-beta-1")
+    check("mod_version=1.2.0-beta-2" in (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines(),
+          "gradle.properties sets the preview version to 1.2.0-beta-2")
     check('versionRange = "[1.21.1-3.16.5,)"' in toml,
           "neoforge.mods.toml requires Iron's Spells 1.21.1-3.16.5 or later")
 
     original_jars = sorted((ROOT / "libs").glob("*irons_spellbooks*.jar"))
     check(bool(original_jars), "original Iron's Spells jar is available in libs/")
+    check(len(original_jars) == 1,
+          "libs/ contains exactly one Iron's Spells jar (no mixed 3.x/4.x compile classpath)")
+    skill_jars = sorted((ROOT / "libs").glob("skillcasting-*.jar"))
+    check(any(j.name.startswith("skillcasting-1.21.1-1.") for j in skill_jars),
+          "Skillcasting 1.0.x jar is available for the 4.x compile classpath")
     original = zipfile.ZipFile(original_jars[0]) if original_jars else None
 
     # ----------------------------------------------------------- item models --
@@ -1151,8 +1156,8 @@ def main() -> int:
 
     if original is not None:
         with original:
-            check(b"Implementation-Version: 1.21.1-3.16.5" in original.read("META-INF/MANIFEST.MF").splitlines(),
-                  "local Iron's Spells jar matches the supported 1.21.1-3.16.5 build")
+            check(b"Implementation-Version: 1.21.1-4.0.1" in original.read("META-INF/MANIFEST.MF").splitlines(),
+                  "local Iron's Spells jar matches the 1.21.1-4.0.1 compile target")
             for template_ref, element_count in ((BASE_TEMPLATE, 4), (OPEN_TEMPLATE, 6)):
                 template, faces = template_faces(original, template_ref)
                 model_path = template_ref.split(":")[1]
@@ -2127,6 +2132,21 @@ def main() -> int:
             wreath_model = jar.read("com/ironpatch/ironsspells/client/WreathHeadModel.class")
             crown_item = jar.read(
                 "com/ironpatch/ironsspells/item/GleamingGoldCrownItem.class")
+            thunder_spell_book = jar.read(
+                "com/ironpatch/ironsspells/item/ThunderSpellBook.class")
+            iron_compat = jar.read("com/ironpatch/ironsspells/compat/IronCompat.class")
+            modern_bridge = jar.read(
+                "com/ironpatch/ironsspells/compat/ModernBridge.class")
+            compat_attributes = jar.read(
+                "com/ironpatch/ironsspells/compat/CompatAttributes.class")
+            legacy_containers = jar.read(
+                "com/ironpatch/ironsspells/compat/IronCompat$LegacyContainers.class")
+            legacy_damage = jar.read(
+                "com/ironpatch/ironsspells/compat/IronCompat$LegacyDamage.class")
+            legacy_affinity = jar.read(
+                "com/ironpatch/ironsspells/compat/IronCompat$LegacyAffinity.class")
+            legacy_level = jar.read(
+                "com/ironpatch/ironsspells/compat/IronCompat$LegacyLevel.class")
             school_crown_item = jar.read(
                 "com/ironpatch/ironsspells/item/SchoolCrownItem.class")
             thunder_crown_item = jar.read(
@@ -2229,6 +2249,13 @@ def main() -> int:
             "com/ironpatch/ironsspells/event/TomeAwakeningHandler.class",
             "com/ironpatch/ironsspells/event/HolyCrossLevelHandler.class",
             "com/ironpatch/ironsspells/event/HolyCrossAdvancementHandler.class",
+            "com/ironpatch/ironsspells/compat/IronCompat.class",
+            "com/ironpatch/ironsspells/compat/IronCompat$LegacyContainers.class",
+            "com/ironpatch/ironsspells/compat/IronCompat$LegacyDamage.class",
+            "com/ironpatch/ironsspells/compat/IronCompat$LegacyAffinity.class",
+            "com/ironpatch/ironsspells/compat/IronCompat$LegacyLevel.class",
+            "com/ironpatch/ironsspells/compat/ModernBridge.class",
+            "com/ironpatch/ironsspells/compat/CompatAttributes.class",
             "com/ironpatch/ironsspells/advancement/HolyCrossTrigger.class",
             "com/ironpatch/ironsspells/registry/ModTriggers.class",
             "com/ironpatch/ironsspells/jei/AddendaJeiPlugin.class",
@@ -2312,8 +2339,10 @@ def main() -> int:
             check(entry in names, f"jar contains {entry}")
         bundled = [n for n in names if n.endswith(".jar")]
         check(not bundled, f"jar bundles no third-party jars ({bundled})")
-        check(not any(n.startswith("com/ironpatch/ironsspells/cauldron/CauldronServerCheck")
-                      and n.endswith(".class") for n in names), "jar excludes the cauldron server test harness")
+        check(not any((n.startswith("com/ironpatch/ironsspells/cauldron/CauldronServerCheck")
+                       or n.startswith("com/ironpatch/ironsspells/cauldron/CompatMatrixCheck"))
+                      and n.endswith(".class") for n in names),
+              "jar excludes the cauldron and compatibility server test harnesses")
         check(b"ModMachines" in main_class and b"CauldronConfig" in main_class
               and b"THUNDER_CAULDRON_ITEM" in creative_tabs and b"REDSTONE_INTERFACE_ITEM" in creative_tabs
               and b"InkCauldronScreen" in client_setup,
@@ -2383,12 +2412,17 @@ def main() -> int:
             "HolyCrossStaff applies the three school attributes",
         )
         check(
-            b"AffinityData" in holy_staff and b"DIVINE_SMITE" in holy_staff,
-            "HolyCrossStaff reuses Iron's affinity tooltip for Divine Smite",
+            b"IronCompat" in holy_staff
+            and b"affinityTooltip" in holy_staff
+            and b"DIVINE_SMITE" in holy_staff,
+            "HolyCrossStaff reuses Iron's affinity tooltip for Divine Smite through the compat layer",
         )
         check(
-            b"DIVINE_SMITE" in holy_level and b"ModifySpellLevelEvent" in holy_level,
-            "HolyCrossLevelHandler watches Divine Smite through ModifySpellLevelEvent",
+            b"IronCompat" in holy_level
+            and b"registerLevelListener" in holy_level
+            and b"ModifySpellLevelEvent" in legacy_level
+            and b"BuildCastContextEvent" in modern_bridge,
+            "HolyCrossLevelHandler registers the 3.x ModifySpellLevelEvent and 4.x BuildCastContextEvent hooks",
         )
         check(b"HolyCrossLevelHandler" in main_class,
               "mod registers the Holy Cross spell-level handler")
@@ -2398,8 +2432,11 @@ def main() -> int:
         )
         check(
             b"LivingDamageEvent" in holy_adv
-            and b"SpellDamageSource" in holy_adv,
-            "HolyCrossAdvancementHandler checks melee hits and Divine Smite damage",
+            and b"IronCompat" in holy_adv
+            and b"spellDamageSpellId" in holy_adv
+            and b"SpellDamageSource" in legacy_damage
+            and b"SpellDamageSource" in modern_bridge,
+            "HolyCrossAdvancementHandler checks melee hits and Divine Smite damage in both damage-source packages",
         )
         check(
             b"LivingDeathEvent" not in holy_adv and b"Enemy" not in holy_adv,
@@ -2441,7 +2478,6 @@ def main() -> int:
         )
         check(
             b"ICurioItem" in crown_item
-            and b"IPresetSpellContainer" in crown_item
             and b"MAX_MANA" in crown_item
             and b"MANA_REGEN" in crown_item
             and b"ADD_VALUE" in crown_item
@@ -2451,8 +2487,43 @@ def main() -> int:
             "GleamingGoldCrownItem is a Curios-only head item with the Tarnished Crown positives",
         )
         check(
-            b"ISpellContainer" in crown_item and b"initializeSpellContainer" in crown_item,
-            "GleamingGoldCrownItem presets the single Tarnished Crown spell slot",
+            b"ensureImbuedSpellContainer" in crown_item
+            and b"inventoryTick" in crown_item
+            and b"IMBUED_SPELL_CONTAINER" in modern_bridge
+            and b"ImbuedContainer" in modern_bridge
+            and b"ISpellContainer" in legacy_containers,
+            "GleamingGoldCrownItem gets the 4.x imbued container and installs the 3.x single-spell fallback lazily",
+        )
+        check(
+            b"crownProperties" in mod_items
+            and b"withImbuedSpellContainer" in mod_items
+            and b"staffAttributes" in mod_items
+            and b"CompatAttributes" in mod_items,
+            "ModItems uses the compat attribute holders, staff attribute factory and crown container helper",
+        )
+        check(
+            b"ScrollContainer" in modern_bridge
+            and b"SpellbookContainer" in modern_bridge
+            and b"AffinityData" in modern_bridge
+            and b"BuildCastContextEvent" in modern_bridge
+            and b"SpellContainer" in legacy_containers
+            and b"AffinityData" in legacy_affinity
+            and b"SpellDamageSource" in legacy_damage
+            and b"ModifySpellLevelEvent" in legacy_level
+            and b"isModern" in iron_compat
+            and b"isVersion4OrNewer" in iron_compat
+            and b"spellProjectileSpeed" in compat_attributes,
+            "compat layer contains the 3.x reflective paths and the 4.x direct Skillcasting paths",
+        )
+        check(
+            b"LIGHTNING_SPELL_POWER_BONUS" in thunder_spell_book
+            and b"SPELL_PROJECTILE_SPEED_BONUS" in thunder_spell_book
+            and b"MAX_MANA_BONUS" in thunder_spell_book
+            and b"isVersion4OrNewer" in thunder_spell_book
+            and b"spellProjectileSpeed" in thunder_spell_book
+            and b"ADD_MULTIPLIED_BASE" in thunder_spell_book
+            and b"withSpellbookAttributes" in thunder_spell_book,
+            "Thunder Tome keeps +10% Lightning Spell Power on 3.x and switches to +25% Spell Projectile Speed on 4.0+",
         )
         check(
             b"GleamingGoldCrownItem" in mod_items and b"GleamingGoldCrownItem" in crown_item,
@@ -2688,8 +2759,10 @@ def main() -> int:
             "CrownImmunityHandler mirrors Fireward Ring: cancels IS_FIRE and clears fire for the Ember Crown",
         )
         check(
-            'version = "1.2.0-beta-1"' in mods_toml
+            'version = "1.2.0-beta-2"' in mods_toml
             and 'versionRange = "[1.21.1-3.16.5,)"' in mods_toml
+            and 'modId = "skillcasting"' in mods_toml
+            and 'type = "optional"' in mods_toml
             and "Thunder Cauldron" in mods_toml
             and "Redstone Interface" in mods_toml
             and "Ember Crown" in mods_toml
@@ -2703,7 +2776,7 @@ def main() -> int:
             and "Crimson Metal Ingot" in mods_toml
             and "advancement tree" in mods_toml
             and "irons_spells_addenda.mixins.json" in mods_toml,
-            "mods.toml reports 1.2.0-beta-1, both machines, Iron's minimum version, crowns, ingot and advancement tree",
+            "mods.toml reports 1.2.0-beta-2, both machines, Iron's minimum version, optional Skillcasting, crowns, ingot and advancement tree",
         )
         check(
             jar_license == (ROOT / "LICENSE").read_bytes()

@@ -1,6 +1,6 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
@@ -39,19 +39,19 @@ public class EnderScepter extends StaffItem {
             ATTACK_DAMAGE_BONUS,
             ATTACK_SPEED_MODIFIER,
             new AttributeContainer(
-                    AttributeRegistry.ENDER_SPELL_POWER,
+                    CompatAttributes.ENDER_SPELL_POWER,
                     ENDER_SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.SPELL_POWER,
+                    CompatAttributes.SPELL_POWER,
                     SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.SPELL_RESIST,
+                    CompatAttributes.SPELL_RESIST,
                     SPELL_RESIST_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.CAST_TIME_REDUCTION,
+                    CompatAttributes.CAST_TIME_REDUCTION,
                     CAST_TIME_REDUCTION_BONUS,
                     Operation.ADD_MULTIPLIED_BASE));
 

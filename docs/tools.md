@@ -43,6 +43,15 @@
 
 用法见 [validation.md](validation.md) 的「复现命令」。
 
+## 跨版本兼容矩阵
+
+`tools/validation/CompatMatrixCheck.java` 与 `compat-matrix.init.gradle` 用同一份测试代码分别验证
+Iron's Spells 3.16.5 和 4.0.1：皇冠法术容器、法杖属性（含 4.x 移到 `skillcasting:*` 的施法时间与冷却缩减）、
+雷霆卷册按版本切换的装备属性、五档墨水和卷轴品质、法术书觉醒继承、神圣打击等级事件、法术伤害源与亲和提示。默认测试 `libs/` 的 4.0.1，
+加 `--project-prop compatSet=legacy` 测试 `--project-prop legacyLibsDir=<目录>` 指定的旧版 jar 组合。
+详细命令和当前结果见 [validation.md](validation.md)。炼金锅专项的 `cauldron.init.gradle` 与
+`CauldronServerCheck.java` 则默认测试 4.0.1 + Skillcasting。
+
 ## 软件渲染 / 预览
 
 | 脚本 | 作用 |

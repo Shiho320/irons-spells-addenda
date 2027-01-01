@@ -1,6 +1,6 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
@@ -17,8 +17,8 @@ import org.jetbrains.annotations.NotNull;
 public class GeminiStaff extends StaffItem {
     public static final StaffTier TIER = new StaffTier(
             4.0F, -3.0F,
-            new AttributeContainer(AttributeRegistry.SPELL_POWER, 0.10D, Operation.ADD_MULTIPLIED_BASE),
-            new AttributeContainer(AttributeRegistry.SPELL_RESIST, 0.10D, Operation.ADD_MULTIPLIED_BASE),
+            new AttributeContainer(CompatAttributes.SPELL_POWER, 0.10D, Operation.ADD_MULTIPLIED_BASE),
+            new AttributeContainer(CompatAttributes.SPELL_RESIST, 0.10D, Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(Attributes.MOVEMENT_SPEED, 0.10D, Operation.ADD_MULTIPLIED_BASE));
 
     public GeminiStaff(Item.Properties properties) {

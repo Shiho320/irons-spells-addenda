@@ -1,6 +1,6 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
@@ -40,15 +40,15 @@ public class WreathStaff extends StaffItem {
             ATTACK_DAMAGE_BONUS,
             ATTACK_SPEED_MODIFIER,
             new AttributeContainer(
-                    AttributeRegistry.NATURE_SPELL_POWER,
+                    CompatAttributes.NATURE_SPELL_POWER,
                     NATURE_SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.SPELL_POWER,
+                    CompatAttributes.SPELL_POWER,
                     SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.MANA_REGEN,
+                    CompatAttributes.MANA_REGEN,
                     MANA_REGEN_BONUS,
                     Operation.ADD_MULTIPLIED_BASE));
 

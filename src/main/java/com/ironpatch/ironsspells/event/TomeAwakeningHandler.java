@@ -2,9 +2,7 @@ package com.ironpatch.ironsspells.event;
 
 import com.ironpatch.ironsspells.item.ThunderSpellBook;
 import com.ironpatch.ironsspells.registry.ModItems;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
-import io.redspace.ironsspellbooks.api.spells.SpellSlot;
+import com.ironpatch.ironsspells.compat.IronCompat;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import java.util.Optional;
@@ -129,21 +127,7 @@ public final class TomeAwakeningHandler {
     }
 
     private static void carryOverSpells(ItemStack source, ItemStack target) {
-        if (!ISpellContainer.isSpellContainer(source)) {
-            return;
-        }
-        ISpellContainer sourceContainer = ISpellContainer.get(source);
-        if (sourceContainer == null || sourceContainer.getActiveSpellCount() <= 0) {
-            return;
-        }
-        ISpellContainerMutable newContainer =
-                ISpellContainer.create(ThunderSpellBook.SPELL_SLOTS, true, true).mutableCopy();
-        for (SpellSlot slot : sourceContainer.getActiveSpells()) {
-            if (slot.getSpell() != null) {
-                newContainer.addSpell(slot.getSpell(), slot.getLevel(), true);
-            }
-        }
-        ISpellContainer.set(target, newContainer.toImmutable());
+        IronCompat.carryOverSpells(source, target, ThunderSpellBook.SPELL_SLOTS);
     }
 
     private static void consumeCore(Player player, PlayerInteractEvent.RightClickBlock event) {

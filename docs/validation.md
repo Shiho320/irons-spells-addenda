@@ -8,26 +8,47 @@
 > `irons_spells_addenda`，显示名改为「铁魔法：补遗 / Iron's Spells: Addenda」。
 > 旧存档/旧命令中的 `irons_spells_patch:*` 不再有效；0.4.x 的历史构建记录保留旧命名空间。
 
-## 当前构建（2026-12-29，1.2.0-beta-1 测试预览版）
+## 当前构建（2027-01-01，1.2.0-beta-2 兼容性预览版）
 
 | 项目 | 值 |
 | --- | --- |
-| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar` |
-| 大小 | 331,624 字节 |
-| SHA-256 | `45953951050b425869a08f7975ebf749d2faf91d67f94f821fb5462941de9b39` |
-| JAR 条目 | 323（87 个 class，未打包 `CauldronServerCheck`） |
-| 构建与实测 | JDK 21.0.13.1、Gradle 9.2.1、Minecraft 1.21.1、NeoForge 21.1.265、Iron's Spells 1.21.1-3.16.5 |
+| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-2.jar` |
+| 大小 | 345,952 字节 |
+| SHA-256 | `583dab0c20a1795a25978f72dd9f9257ed678b7c848e7f2dc2cb513a8fb8dad2` |
+| JAR 条目 | 331（94 个 class，未打包 `CauldronServerCheck` 与 `CompatMatrixCheck`） |
+| 构建与实测 | JDK 21.0.13.1、Gradle 9.2.1、Minecraft 1.21.1、NeoForge 21.1.265、Iron's Spells 1.21.1-4.0.1 + Skillcasting 1.21.1-1.0.1、Iron's Lib 1.21.1-2.5.1 |
 
-`build --offline` 成功。`validate_assets.py --jar` 全部通过（1175 条 `[ok]`），包括两件方块物品、
+`build --offline` 成功。`validate_assets.py --jar` 全部通过（1187 条 `[ok]`），包括两件方块物品、
 本体炼金锅消耗量、朝向与模型引用、掉落、语言参数、25 个进度、菜单注册、JEI 信息与版本元数据。
 末影权杖、三把 AI 杖和魔网杖胚的专项校验也全部通过。
 
+### Iron's Spells 4.x 与 3.x 兼容性
+
+2027-01-01：`libs/` 已更新为 Iron's Spells `1.21.1-4.0.1`、Skillcasting `1.21.1-1.0.1`、
+Iron's Lib `1.21.1-2.5.1` 与 GeckoLib 4.9.3，旧版 3.16.5 及其旧前置只保存在 `.work/` 下的隔离测试目录中，
+不再进入编译类路径。`src/main/java/com/ironpatch/ironsspells/compat/` 负责单 JAR 的双版本运行：
+`ModernBridge` 直接调用 4.x / Skillcasting，`IronCompat` 的嵌套 legacy 类只通过反射访问 3.x API，
+因此 3.x 运行时不会加载任何 4.x 专属类。
+
+- **4.0.1 + Skillcasting**：隔离测试服加载 Iron's Spells 4.0.1、Skillcasting 1.0.1、Iron's Lib 2.5.1、
+  GeckoLib 4.9.3、PlayerAnimator 2.0.4 与 Curios 9.5.1，`Loaded 1553 recipes`、`Loaded 1606 advancements`；
+  炼金锅行为检查输出 **`CAULDRON PASS: 291 checks`**，兼容矩阵输出 **`COMPAT PASS: 124 checks`**。
+- **3.16.5**：隔离测试服加载 Iron's Spells 3.16.5、Iron's Lib 2.3.0、GeckoLib 4.7.5.1、PlayerAnimator 2.0.1 与 Curios，**不安装 Skillcasting**；
+  启动日志确认走到 `3.x (legacy spell containers)` 分支，兼容矩阵同样输出 **`COMPAT PASS: 124 checks`**。
+- [跨版本兼容矩阵](../tools/validation/CompatMatrixCheck.java) 覆盖：五档墨水瓶/流体识别与叠复概率；九顶皇冠在物品原型上就带有单格、需装备、进入法术轮盘的法术容器；
+  八把法杖的攻击力/攻速与全部学派属性（4.x 的冷却缩减与施法时间缩减必须解析到 `skillcasting:*` 属性 ID）；
+  雷霆卷册按版本切换的 +10% 雷霆法术强度 / +25% Spell Projectile Speed 属性与 +200 最大法力值；
+  卷轴首个法术品质；铜壳书卷觉醒到雷霆卷册的法术、等级与锁定继承；神圣打击 +1 等级事件；
+  `SpellDamageSource` 法术 ID 识别；以及亲和提示文本。两个版本各 124 项全部通过。
+- 运行命令与依赖选择见 [libs/README.md](../libs/README.md) 和 [compat-matrix.init.gradle](../tools/validation/compat-matrix.init.gradle)。
+  旧版测试目录通过 `--project-prop legacyLibsDir=.work/legacy/libs` 指定，不与 `libs/` 混用。
+
 ### 炼金锅与红石接口
 
-2026-12-29 将版本号更新为 `1.2.0-beta-1` 后复跑隔离测试服。[隔离测试服](../tools/validation/cauldron.init.gradle) 从 `libs/` 加载依赖，使用独立世界与配置，
-没有使用 `run/mods/` 中的旧版本体。服务端从开发源集启动，加载 1551 个配方和 1603 个进度。
-[服务器检查](../tools/validation/CauldronServerCheck.java) 在无人登录的隔离服上先触发本体法术配置同步，
-输出 **`CAULDRON PASS: 291 checks`** 后自动关闭。
+2027-01-01 将版本号更新为 `1.2.0-beta-2` 后复跑隔离测试服。[隔离测试服](../tools/validation/cauldron.init.gradle) 从 `libs/` 加载依赖，使用独立世界与配置，
+没有使用 `run/mods/` 中的旧版本体。服务端从开发源集启动，加载 1553 个配方和 1606 个进度。
+  [服务器检查](../tools/validation/CauldronServerCheck.java) 在无人登录的隔离服上先触发本体法术配置同步，
+ 输出 **`CAULDRON PASS: 291 checks`** 后自动关闭。
 离线启动时有 Mojang 公钥和 Iron's Lib 联网失败日志，不涉及配方或进度解析。
 
 - 实际调用原版漏斗推送和抽取逻辑，验证只出成品、不抽输入和空瓶；检查六面标准能力、模拟注入、禁止抽液。
@@ -65,8 +86,22 @@
 
 两件共用磨制黑石材质，不包含自定义动画或额外的原版贴图副本。预览批次与游戏 FPS 未测量。
 **未启动 Minecraft 客户端**，实际手持和放置、GUI 与 JEI 显示、多人同步和第三方管道互操作仍需游戏内确认。
-名称、配方、进度细节和美术音效暂定；本构建为 `1.2.0-beta-1` 测试预览版，
-用于功能测试与反馈收集，正式 1.2.0 发布前仍需继续验收。
+ 名称、配方、进度细节和美术音效暂定；本构建为 `1.2.0-beta-2` 测试预览版，
+ 用于功能测试与反馈收集，正式 1.2.0 发布前仍需继续验收。
+
+## 历史构建（2026-12-29，1.2.0-beta-1 测试预览版）
+
+| 项目 | 值 |
+| --- | --- |
+| 构建产物 | `build/libs/irons_spells_addenda-1.21.1-1.2.0-beta-1.jar` |
+| 大小 | 331,624 字节 |
+| SHA-256 | `45953951050b425869a08f7975ebf749d2faf91d67f94f821fb5462941de9b39` |
+| JAR 条目 | 323（87 个 class） |
+| 构建环境 | JDK 21.0.13.1、Gradle 9.2.1、NeoForge 21.1.265、Iron's Spells 1.21.1-3.16.5 |
+
+该版本只针对 Iron's 3.16.5 编译，`validate_assets.py --jar` 的 1175 条 `[ok]` 全部通过，
+隔离服务端 `Loaded 1551 recipes`、`Loaded 1603 advancements`、`CAULDRON PASS: 291 checks`。
+构建产物仍保留在本地 `build/libs/`，但不代表当前 4.x 兼容性；当前结果见上方。
 
 ## 历史构建（2026-12-25，1.1.1-hotfix，MITNC-1.1 重新打包）
 
@@ -543,7 +578,7 @@ $env:JAVA_HOME = 'C:\path\to\jdk-21'
 .\gradlew.bat build --offline --no-daemon
 
 # 静态检查
-$jar = 'build\libs\irons_spells_addenda-1.21.1-1.2.0-beta-1.jar'
+$jar = 'build\libs\irons_spells_addenda-1.21.1-1.2.0-beta-2.jar'
 python -B tools\validate_assets.py --jar $jar
 python -B tools\validate_ender_scepter.py --jar $jar
 python -B tools\validate_deepseek_staff.py
@@ -556,10 +591,16 @@ Get-FileHash -Algorithm SHA256 -LiteralPath $jar
 python -B tools\generate_wreath_staff_crystal.py --check
 python -B tools\generate_sakura_staff_assets.py --check
 python -B tools\preview_wreath_staff_crystal.py --verify
+
+# Iron's 4.0.1 + Skillcasting 兼容矩阵
+.\gradlew.bat --offline --no-daemon --no-configuration-cache -I tools/validation/compat-matrix.init.gradle runServer
+
+# 用本地旧版依赖复测 3.16.5（默认读取 .work/legacy/libs）
+.\gradlew.bat --offline --no-daemon --no-configuration-cache -I tools/validation/compat-matrix.init.gradle --project-prop compatSet=legacy runServer
 ```
 
 1.2.0 炼金锅专项测试使用独立目录 `.work/cauldron-test/`，无需 RCON，仅绑定本机，结束后自动停服。
-运行前需已有 `run/eula.txt` 中的许可同意记录，`libs/` 中备齐本体 3.16.5 和前置，并缓存好构建依赖。
+运行前需已有 `run/eula.txt` 中的许可同意记录，`libs/` 中备齐本体 4.0.1、Skillcasting 和前置，并缓存好构建依赖。
 此命令仅用于默认配置的测试世界，不要将正式存档放到该目录中。
 
 ```powershell

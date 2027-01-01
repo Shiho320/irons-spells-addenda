@@ -1,6 +1,6 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
@@ -16,8 +16,8 @@ import org.jetbrains.annotations.NotNull;
 public class GptStaff extends StaffItem {
     public static final StaffTier TIER = new StaffTier(
             4.0F, -3.0F,
-            new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, 0.15D, Operation.ADD_MULTIPLIED_BASE),
-            new AttributeContainer(AttributeRegistry.COOLDOWN_REDUCTION, 0.05D, Operation.ADD_MULTIPLIED_BASE));
+            new AttributeContainer(CompatAttributes.CAST_TIME_REDUCTION, 0.15D, Operation.ADD_MULTIPLIED_BASE),
+            new AttributeContainer(CompatAttributes.COOLDOWN_REDUCTION, 0.05D, Operation.ADD_MULTIPLIED_BASE));
 
     public GptStaff(Item.Properties properties) {
         super(properties);

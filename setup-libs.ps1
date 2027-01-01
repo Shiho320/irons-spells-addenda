@@ -20,6 +20,7 @@ if (-not (Test-Path -LiteralPath $ModsDir)) {
 $wanted = @{
     'irons_spellbooks'          = 'irons_spellbooks-*.jar'
     'irons_lib'                 = 'irons_lib-*.jar'
+    'skillcasting'              = 'skillcasting-*.jar'
     'curios'                    = 'curios-neoforge-*.jar'
     'geckolib'                  = 'geckolib-neoforge-*.jar'
     'playeranimator'            = 'player-animation-lib-*.jar'
@@ -30,6 +31,7 @@ foreach ($name in $wanted.Keys) {
     $pattern = $wanted[$name]
     $found = Get-ChildItem -LiteralPath $ModsDir -Filter $pattern -File -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -notlike '*sources*' -and $_.Name -notlike '*.disabled' } |
+        Sort-Object LastWriteTime -Descending |
         Select-Object -First 1
     if ($found) {
         Copy-Item -LiteralPath $found.FullName -Destination (Join-Path $libs $found.Name) -Force

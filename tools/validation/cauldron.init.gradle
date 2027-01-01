@@ -19,8 +19,9 @@ gradle.rootProject { p ->
         if (!new File(validation, 'CauldronServerCheck.java').isFile()) {
             throw new GradleException('Missing tools/validation/CauldronServerCheck.java.')
         }
-        def jars = ['*irons_spellbooks-1.21.1-3.16.5.jar', 'curios-neoforge-*.jar',
-                    'geckolib-neoforge-*.jar', 'irons_lib-*.jar', 'player-animation-lib-forge-*.jar'].collect { pattern ->
+        def jars = ['*irons_spellbooks-1.21.1-4.0.1.jar', 'curios-neoforge-*.jar',
+                    'geckolib-neoforge-*.jar', 'irons_lib-*.jar', 'skillcasting-*.jar',
+                    'player-animation-lib-forge-*.jar'].collect { pattern ->
             def matches = p.fileTree('libs').matching { include pattern }
             if (matches.files.size() != 1) {
                 throw new GradleException("Expected exactly one libs/${pattern}. See libs/README.md.")

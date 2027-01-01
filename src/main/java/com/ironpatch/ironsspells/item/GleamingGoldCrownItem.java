@@ -3,18 +3,19 @@ package com.ironpatch.ironsspells.item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.ironpatch.ironsspells.IronsSpellsAddenda;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
+import com.ironpatch.ironsspells.compat.IronCompat;
 import java.util.UUID;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -26,10 +27,13 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
  * <p>It keeps the Tarnished Crown's positive effects (+150 maximum mana, +25%
  * mana regeneration and one spell slot) and drops its -15% attack damage
  * penalty.  It is deliberately not {@code Equipable} and has no armor value, so
- * it never takes the helmet slot.  The spell slot is the same preset container
- * Iron's Spells uses for its own Tarnished Crown.</p>
+ * it never takes the helmet slot.  The single spell slot matches Iron's Spells'
+ * own Tarnished Crown: on 4.x it is a default {@code IMBUED_SPELL_CONTAINER}
+ * component and on 3.x the equivalent legacy {@code SPELL_CONTAINER}
+ * component, both installed on the item prototype at registration.  A server
+ * tick fallback repairs any stack that predates the prototype component.</p>
  */
-public class GleamingGoldCrownItem extends Item implements ICurioItem, IPresetSpellContainer {
+public class GleamingGoldCrownItem extends Item implements ICurioItem {
     public static final String HEAD_SLOT = "head";
     public static final double MAX_MANA_BONUS = 150.0D;
     public static final double MANA_REGEN_BONUS = 0.25D;
@@ -47,13 +51,13 @@ public class GleamingGoldCrownItem extends Item implements ICurioItem, IPresetSp
         }
         return ImmutableMultimap.<Holder<Attribute>, AttributeModifier>builder()
                 .put(
-                        AttributeRegistry.MAX_MANA,
+                        CompatAttributes.MAX_MANA,
                         new AttributeModifier(
                                 id.withSuffix("_max_mana"),
                                 MAX_MANA_BONUS,
                                 AttributeModifier.Operation.ADD_VALUE))
                 .put(
-                        AttributeRegistry.MANA_REGEN,
+                        CompatAttributes.MANA_REGEN,
                         new AttributeModifier(
                                 id.withSuffix("_mana_regen"),
                                 MANA_REGEN_BONUS,
@@ -72,14 +76,17 @@ public class GleamingGoldCrownItem extends Item implements ICurioItem, IPresetSp
                 stack);
     }
 
+    /**
+     * Safety net for legacy stacks without the prototype container.  4.x is a
+     * no-op here because the item prototype already carries the component.
+     */
     @Override
-    public void initializeSpellContainer(ItemStack stack) {
-        if (stack == null) {
-            return;
+    public void inventoryTick(
+            ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+        if (!level.isClientSide) {
+            IronCompat.ensureImbuedSpellContainer(stack, SPELL_SLOTS);
         }
-        if (!ISpellContainer.isSpellContainer(stack)) {
-            ISpellContainer.set(stack, ISpellContainer.create(SPELL_SLOTS, true, true));
-        }
+        super.inventoryTick(stack, level, entity, slotId, isSelected);
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.ironpatch.ironsspells;
 
 import com.ironpatch.ironsspells.cauldron.CauldronConfig;
+import com.ironpatch.ironsspells.compat.IronCompat;
 import com.ironpatch.ironsspells.event.CrownImmunityHandler;
 import com.ironpatch.ironsspells.event.FallenAngelCrownHandler;
 import com.ironpatch.ironsspells.event.HolyCrossAdvancementHandler;
@@ -50,14 +51,15 @@ public final class IronsSpellsAddenda {
 
         NeoForge.EVENT_BUS.addListener(TomeAwakeningHandler::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(NamelessGrimoireLecternHandler::onRightClickBlock);
-        NeoForge.EVENT_BUS.addListener(HolyCrossLevelHandler::onModifySpellLevel);
+        HolyCrossLevelHandler.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(HolyCrossAdvancementHandler::onLivingDamagePost);
         NeoForge.EVENT_BUS.addListener(CrownImmunityHandler::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(VoidEchoConversionHandler::onEntityTick);
         NeoForge.EVENT_BUS.addListener(WatcherCrownHandler::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(WatcherCrownHandler::onMobEffectApplicable);
         NeoForge.EVENT_BUS.addListener(FallenAngelCrownHandler::onLivingDamagePost);
-        LOGGER.info("Iron's Spells: Addenda loaded");
+        LOGGER.info("Iron's Spells: Addenda loaded (Iron's compatibility: {})",
+                IronCompat.versionLabel());
     }
 
     public static ResourceLocation id(String path) {

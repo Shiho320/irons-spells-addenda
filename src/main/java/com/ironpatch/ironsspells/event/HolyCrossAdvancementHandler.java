@@ -2,9 +2,9 @@ package com.ironpatch.ironsspells.event;
 
 import com.ironpatch.ironsspells.registry.ModItems;
 import com.ironpatch.ironsspells.registry.ModTriggers;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.damage.SpellDamageSource;
+import com.ironpatch.ironsspells.compat.IronCompat;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,12 +42,13 @@ public final class HolyCrossAdvancementHandler {
             return;
         }
         boolean staffInMainHand = player.getMainHandItem().is(ModItems.HOLY_CROSS.get());
+        ResourceLocation spellId = IronCompat.spellDamageSpellId(source);
 
         // Melee hit with the Holy Cross: direct player damage, no projectiles,
         // explosions or spell damage, and at least some damage was delivered.
         if (staffInMainHand
                 && source.getDirectEntity() == player
-                && !(source instanceof SpellDamageSource)
+                && spellId == null
                 && !source.is(DamageTypeTags.IS_PROJECTILE)
                 && !source.is(DamageTypeTags.IS_EXPLOSION)
                 && event.getBlockedDamage() <= 0.0F
@@ -55,10 +56,10 @@ public final class HolyCrossAdvancementHandler {
             ModTriggers.HOLY_CROSS_MELEE.get().trigger(player);
         }
 
-        if (!(source instanceof SpellDamageSource spellSource)) {
+        if (spellId == null) {
             return;
         }
-        if (!spellSource.spell().getSpellResource().equals(SpellRegistry.DIVINE_SMITE_SPELL.get().getSpellResource())) {
+        if (!IronCompat.DIVINE_SMITE_ID.equals(spellId)) {
             return;
         }
         if (!staffInMainHand) {

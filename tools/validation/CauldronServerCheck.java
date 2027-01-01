@@ -2,12 +2,12 @@ package com.ironpatch.ironsspells.cauldron;
 
 import com.ironpatch.ironsspells.IronsSpellsAddenda;
 import com.ironpatch.ironsspells.registry.ModMachines;
-import io.redspace.ironsspellbooks.api.config.SpellConfigManager;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.config.spell_config.SpellConfigManager;
+import io.redspace.ironsspellbooks.item.spell_containers.ScrollContainer;
 import io.redspace.ironsspellbooks.config.ServerConfigs;
 import io.redspace.ironsspellbooks.recipe_types.alchemist_cauldron.BrewAlchemistCauldronRecipe;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -414,7 +414,7 @@ public final class CauldronServerCheck {
 
     private static ItemStack scroll(int level) {
         var stack = new ItemStack(ItemRegistry.SCROLL.get());
-        ISpellContainer.createScrollContainer(SpellRegistry.FIREBOLT_SPELL.get(), level, stack);
+        ScrollContainer.set(stack, SpellRegistry.FIREBOLT_SPELL.get(), level);
         return stack;
     }
 

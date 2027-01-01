@@ -3,8 +3,8 @@ package com.ironpatch.ironsspells.item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.ironpatch.ironsspells.IronsSpellsAddenda;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
 import io.redspace.ironslib.registry.IronsLibRegistries;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import java.util.UUID;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -46,7 +46,7 @@ public class WreathItem extends Item implements ICurioItem {
         }
         return ImmutableMultimap.<Holder<Attribute>, AttributeModifier>builder()
                 .put(
-                        AttributeRegistry.NATURE_SPELL_POWER,
+                        CompatAttributes.NATURE_SPELL_POWER,
                         new AttributeModifier(
                                 IronsSpellsAddenda.id("magic_wreath_curio_nature"),
                                 NATURE_SPELL_POWER_BONUS,

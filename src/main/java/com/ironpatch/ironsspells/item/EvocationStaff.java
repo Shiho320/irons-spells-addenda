@@ -1,6 +1,6 @@
 package com.ironpatch.ironsspells.item;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import com.ironpatch.ironsspells.compat.CompatAttributes;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
@@ -42,15 +42,15 @@ public class EvocationStaff extends StaffItem {
             ATTACK_DAMAGE_BONUS,
             ATTACK_SPEED_MODIFIER,
             new AttributeContainer(
-                    AttributeRegistry.EVOCATION_SPELL_POWER,
+                    CompatAttributes.EVOCATION_SPELL_POWER,
                     EVOCATION_SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.SPELL_POWER,
+                    CompatAttributes.SPELL_POWER,
                     SPELL_POWER_BONUS,
                     Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(
-                    AttributeRegistry.COOLDOWN_REDUCTION,
+                    CompatAttributes.COOLDOWN_REDUCTION,
                     COOLDOWN_REDUCTION_BONUS,
                     Operation.ADD_MULTIPLIED_BASE));
 
